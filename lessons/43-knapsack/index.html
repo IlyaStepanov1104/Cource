@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Динамическое программирование — глава 9</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+        name="viewport" />
+    <link href="/utils/css/reveal.css" rel="stylesheet" />
+    <link href="/utils/lib/css/animate.css" rel="stylesheet" />
+    <link href="/utils/css/theme/night.css" id="theme" rel="stylesheet" />
+    <link href="/utils/lib/css/zenburn.css" rel="stylesheet" />
+    <link href="/utils/css/custom-base.css" rel="stylesheet" />
+    <link href="css-custom/custom.css" rel="stylesheet" />
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? '/utils/css/print/pdf.css'
+            : '/utils/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- lesson-time: 0 -->
+            <section>
+                <h1 class="animated">Динамика</h1>
+                <p style="text-align:center;opacity:.5">Рюкзак · ограничения модели · строки и последовательности</p>
+            </section>
+            <!-- lesson-time: 0 -->
+            <section>
+                <section>
+                    <h2>Вспоминаем и идём дальше</h2>
+                    <div class="timeline">
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">1.</div>
+                            <div class="timeline-content">Вспомним, когда жадный выбор работает.</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">2.</div>
+                            <div class="timeline-content">Разберём рюкзак, где одного выбора недостаточно.</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">3.</div>
+                            <div class="timeline-content">Пройдём главу 9: рюкзак, ограничения модели, подстроки и
+                                подпоследовательности.</div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Один кабинет — много занятий</h2>
+                    <p>Хотим провести как можно больше занятий без пересечений.</p>
+                    <div class="schedule">
+                        <div class="axis"><span></span>
+                            <div><b style="left:0%">8:00</b><b style="left:25%">9:00</b><b style="left:50%">10:00</b><b
+                                    style="left:75%">11:00</b><b style="left:100%">12:00</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Рисование</span>
+                            <div><b class="" style="left:0%;width:50%">08:00–10:00</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Английский</span>
+                            <div><b class="" style="left:12.5%;width:50%">08:30–10:30</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Математика</span>
+                            <div><b class="" style="left:50%;width:25%">10:00–11:00</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Информатика</span>
+                            <div><b class="" style="left:62.5%;width:25%">10:30–11:30</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Музыка</span>
+                            <div><b class="" style="left:75%;width:25%">11:00–12:00</b></div>
+                        </div>
+                    </div>
+                    <div class="fragment opinion">Следующее занятие может начаться ровно в момент окончания предыдущего.
+                        Что выберем первым?</div>
+                </section>
+                <section>
+                    <h2>Сначала то, что раньше закончится</h2>
+                    <div class="schedule">
+                        <div class="axis"><span></span>
+                            <div><b style="left:0%">8:00</b><b style="left:25%">9:00</b><b style="left:50%">10:00</b><b
+                                    style="left:75%">11:00</b><b style="left:100%">12:00</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Рисование</span>
+                            <div><b class="chosen" style="left:0%;width:50%">08:00–10:00</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Английский</span>
+                            <div><b class="" style="left:12.5%;width:50%">08:30–10:30</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Математика</span>
+                            <div><b class="chosen" style="left:50%;width:25%">10:00–11:00</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Информатика</span>
+                            <div><b class="" style="left:62.5%;width:25%">10:30–11:30</b></div>
+                        </div>
+                        <div class="schedule-row"><span>Музыка</span>
+                            <div><b class="chosen" style="left:75%;width:25%">11:00–12:00</b></div>
+                        </div>
+                    </div>
+                    <p class="fragment">Рисование → математика → музыка: <mark>3 занятия</mark>.</p>
+                    <div class="fragment opinion">После каждого выбора рассматриваем только занятия, которые ещё
+                        помещаются в расписание.</div>
+                </section>
+                <section>
+                    <h2>Почему это правило работает?</h2>
+                    <p>Возьмём расписание с максимальным числом занятий.</p>
+                    <ul>
+                        <li class="fragment">Заменим его первое занятие на то, которое заканчивается раньше всех.</li>
+                        <li class="fragment">Остальные занятия по-прежнему помещаются: кабинет освободился не позже.
+                        </li>
+                        <li class="fragment">Для оставшегося времени повторим тот же довод.</li>
+                    </ul>
+                    <div class="fragment opinion">Значит, такой выбор не уменьшает максимально возможное число занятий.
+                    </div>
+                </section>
+                <section>
+                    <h2>ДЗ 8.1: заполняем грузовик</h2>
+                    <p>Жадное правило: сначала самая большая коробка.</p>
+                    <p>Кузов длиной 10. Коробки длиной 6, 5 и 5 имеют одинаковое сечение и размещаются вдоль кузова.</p>
+                    <div class="load-row"><span>Жадно</span>
+                        <div class="load-bar">
+                            <div class="load-0" style="width:60.0%">6</div>
+                        </div>
+                    </div>
+                    <div class="fragment">
+                        <div class="load-row"><span>Другой набор</span>
+                            <div class="load-bar">
+                                <div class="load-0" style="width:50.0%">5</div>
+                                <div class="load-1" style="width:50.0%">5</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fragment opinion">Получили 6 вместо 10. Это контрпример для правила «сначала самая
+                        большая».</div>
+                </section>
+                <section>
+                    <h2>ДЗ 8.2: семь дней в поездке</h2>
+                    <p>Хотим набрать больше впечатлений. Время на дорогу уже включено.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Место</th>
+                                <th>Дней</th>
+                                <th>Баллов</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>A</td>
+                                <td>6</td>
+                                <td>10</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>B</td>
+                                <td>4</td>
+                                <td>7</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>C</td>
+                                <td>3</td>
+                                <td>6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="fragment opinion">Сначала самое ценное: A → 10 баллов.<br />Но B + C занимают 7 дней и
+                        дают <mark>13 баллов</mark>.</div>
+                </section>
+                <section>
+                    <h2>ДЗ 8.3: быстрая сортировка</h2>
+                    <p>Является ли выбор опорного элемента жадным выбором?</p>
+                    <div class="arch-flow fragment">
+                        <div class="arch-box">1, 2</div><span>←</span>
+                        <div class="arch-box">Опорный 3</div><span>→</span>
+                        <div class="arch-box">4</div>
+                    </div>
+                    <p class="fragment">Исходный список: <code>[3, 1, 4, 2]</code>. После разделения нужно отсортировать
+                        <strong>обе части</strong>.
+                    </p>
+                    <div class="fragment opinion">Это «разделяй и властвуй». Мы не выбираем один самый выгодный вариант
+                        вместо остальных.</div>
+                </section>
+            </section>
+            <!-- lesson-time: 12 -->
+            <section>
+                <section>
+                    <h2>Вернёмся к рюкзаку</h2>
+                    <p>Можно унести не больше <mark>35 фунтов</mark>. Хотим получить максимальную стоимость.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Предмет</th>
+                                <th>Вес</th>
+                                <th>Стоимость</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>Магнитофон</td>
+                                <td>30</td>
+                                <td>$3000</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Ноутбук</td>
+                                <td>20</td>
+                                <td>$2000</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Гитара</td>
+                                <td>15</td>
+                                <td>$1500</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="fragment opinion">Каждый предмет есть в одном экземпляре. Делить его нельзя; заполнять
+                        рюкзак до конца необязательно.</div>
+                </section>
+                <section>
+                    <h2>Самый дорогой предмет мешает</h2>
+                    <div class="load-row"><span>$3000</span>
+                        <div class="load-bar">
+                            <div class="load-0" style="width:85.71428571428571%">Магнитофон · 30</div>
+                        </div>
+                    </div>
+                    <div class="fragment">
+                        <div class="load-row"><span>$3500</span>
+                            <div class="load-bar">
+                                <div class="load-0" style="width:57.14285714285714%">Ноутбук · 20</div>
+                                <div class="load-1" style="width:42.857142857142854%">Гитара · 15</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="fragment">После магнитофона остаётся 5 фунтов — ни один другой предмет не помещается.</p>
+                    <div class="fragment opinion">Ноутбук с гитарой стоят больше. Надо сравнить наборы, прежде чем
+                        окончательно выбрать предмет.</div>
+                </section>
+                <section>
+                    <h2>Можно перебрать все наборы</h2>
+                    <p>Для каждого предмета есть два решения: взять или не взять.</p>
+                    <div class="choice-tree">
+                        <div>Магнитофон?</div>
+                        <div class="fragment">Не брать ↙     ↘ Взять</div>
+                        <div class="fragment">В каждой ветви: ноутбук? → гитара?</div>
+                    </div>
+                    <p class="fragment">Три предмета: <mark>2 × 2 × 2 = 8</mark> наборов.<br />Тридцать предметов: уже
+                        больше миллиарда.</p>
+                    <div class="fragment opinion">Попробуем решать задачи для меньшего числа предметов и сохранять
+                        ответы.</div>
+                </section>
+                <section>
+                    <h2>Решаем, брать ли гитару</h2>
+                    <p>Гитару рассматриваем последней: она весит 15 и стоит $1500.</p>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Не берём гитару</h3>
+                            <p>Выбираем из магнитофона и ноутбука.</p>
+                            <p>Лимит: <strong>35</strong>.</p>
+                            <p>Лучший ответ: $3000.</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Берём гитару</h3>
+                            <p>Выбираем из тех же двух предметов.</p>
+                            <p>Осталось: <strong>35 − 15 = 20</strong>.</p>
+                            <p>Лучший ответ: $2000.</p>
+                        </div>
+                    </div>
+                    <div class="fragment opinion">Сравниваем $3000 и $1500 + $2000. Выбираем <mark>$3500</mark>.</div>
+                </section>
+                <section>
+                    <h2>Какую маленькую задачу запомним?</h2>
+                    <p>«Сколько стоят лучшие вещи из первых двух предметов, если можно унести не больше 20?»</p>
+                    <p class="fragment"><code>dp[2][20] = 2000</code></p>
+                    <ul>
+                        <li class="fragment"><code>2</code> — сколько первых предметов нам доступно.</li>
+                        <li class="fragment"><code>20</code> — ограничение по весу.</li>
+                        <li class="fragment"><code>2000</code> — максимальная стоимость, а не вес и не список вещей.
+                        </li>
+                    </ul>
+                    <div class="fragment opinion">Такой точно описанный вопрос называют <strong>состоянием</strong>.
+                    </div>
+                </section>
+                <section>
+                    <h2>Две координаты ответа</h2>
+                    <p><code>dp[i][c]</code> — лучшая стоимость из первых <code>i</code> предметов при весе не больше
+                        <code>c</code>.
+                    </p>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Меняем предметы</h3>
+                            <p>dp[1][20] = 0</p>
+                            <p>dp[2][20] = 2000</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Меняем вместимость</h3>
+                            <p>dp[2][20] = 2000</p>
+                            <p>dp[2][35] = 3000</p>
+                        </div>
+                    </div>
+                    <div class="fragment opinion">Для всего рюкзака нужен <code>dp[3][35]</code>. Порядок предметов:
+                        магнитофон, ноутбук, гитара.</div>
+                </section>
+            </section>
+            <!-- lesson-time: 22 -->
+            <section>
+                <section>
+                    <h2>Разместим ответы в таблице</h2>
+                    <p>В каждой новой строке разрешаем использовать ещё один предмет.</p>
+                    <table class="dp-table">
+                        <tr>
+                            <th>Предметы</th>
+                            <th>0</th>
+                            <th>15</th>
+                            <th>20</th>
+                            <th>30</th>
+                            <th>35</th>
+                        </tr>
+                        <tr>
+                            <th>Без предметов</th>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                        </tr>
+                        <tr>
+                            <th>+ Магнитофон</th>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                        </tr>
+                        <tr>
+                            <th>+ Ноутбук</th>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                        </tr>
+                        <tr>
+                            <th>+ Гитара</th>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>?</td>
+                        </tr>
+                    </table>
+                    <div class="fragment opinion">В программе есть все столбцы от 0 до 35. На схеме показываем каждый
+                        пятый: веса всех наших вещей кратны пяти.</div>
+                </section>
+                <section>
+                    <h2>С чего начать?</h2>
+                    <table class="dp-table">
+                        <thead>
+                            <tr>
+                                <th>Предметы</th>
+                                <th>0</th>
+                                <th>15</th>
+                                <th>20</th>
+                                <th>30</th>
+                                <th>35</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Без предметов</th>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li class="fragment">Нет предметов → максимальная стоимость равна 0.</li>
+                        <li class="fragment">Нет свободного веса → тоже 0: все предметы имеют положительный вес.</li>
+                    </ul>
+                    <div class="fragment opinion">Ничего не брать разрешено. Поэтому ответ существует даже для пустого
+                        рюкзака.</div>
+                </section>
+                <section>
+                    <h2>Пока доступен только магнитофон</h2>
+                    <p>Магнитофон: вес 30, стоимость $3000.</p>
+                    <table class="dp-table">
+                        <thead>
+                            <tr>
+                                <th>Предметы</th>
+                                <th>0</th>
+                                <th>15</th>
+                                <th>20</th>
+                                <th>30</th>
+                                <th>35</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Без предметов</th>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                            </tr>
+                            <tr>
+                                <th>+ Магнитофон</th>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="answer">3000</td>
+                                <td class="answer">3000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li class="fragment">При лимите меньше 30 предмет не помещается: остаётся 0.</li>
+                        <li class="fragment">При лимите 30 или 35 можно взять магнитофон: получаем 3000.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Теперь разрешён ноутбук</h2>
+                    <p>Ноутбук: вес 20, стоимость $2000.</p>
+                    <table class="dp-table">
+                        <thead>
+                            <tr>
+                                <th>Предметы</th>
+                                <th>0</th>
+                                <th>15</th>
+                                <th>20</th>
+                                <th>30</th>
+                                <th>35</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Без предметов</th>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                            </tr>
+                            <tr>
+                                <th>+ Магнитофон</th>
+                                <td class="">0</td>
+                                <td class="source">0</td>
+                                <td class="">0</td>
+                                <td class="">3000</td>
+                                <td class="source">3000</td>
+                            </tr>
+                            <tr>
+                                <th>+ Ноутбук</th>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">2000</td>
+                                <td class="">3000</td>
+                                <td class="answer">3000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Без ноутбука</h3>
+                            <p>dp[1][35] = 3000</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>С ноутбуком</h3>
+                            <p>2000 + dp[1][15] = 2000</p>
+                        </div>
+                    </div>
+                    <div class="fragment opinion">При лимите 35 оставляем 3000. При лимите 20 ноутбук уже улучшил ответ
+                        до 2000.</div>
+                </section>
+                <section>
+                    <h2>Гитара: сравним две вместимости</h2>
+                    <p>Гитара: вес 15, стоимость $1500.</p>
+                    <table class="dp-table">
+                        <thead>
+                            <tr>
+                                <th>Предметы</th>
+                                <th>0</th>
+                                <th>15</th>
+                                <th>20</th>
+                                <th>30</th>
+                                <th>35</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Без предметов</th>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                            </tr>
+                            <tr>
+                                <th>+ Магнитофон</th>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">0</td>
+                                <td class="">3000</td>
+                                <td class="">3000</td>
+                            </tr>
+                            <tr>
+                                <th>+ Ноутбук</th>
+                                <td class="">0</td>
+                                <td class="source">0</td>
+                                <td class="source">2000</td>
+                                <td class="source">3000</td>
+                                <td class="source">3000</td>
+                            </tr>
+                            <tr>
+                                <th>+ Гитара</th>
+                                <td class="">0</td>
+                                <td class="">1500</td>
+                                <td class="">2000</td>
+                                <td class="answer">3000</td>
+                                <td class="answer">3500</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">Лимит 30: <strong>max(3000, 1500 + 0) = 3000</strong>.</p>
+                    <p class="fragment">Лимит 35: <strong>max(3000, 1500 + 2000) = 3500</strong>.</p>
+                    <div class="fragment opinion">Жёлтые ячейки дают готовые ответы; зелёные — результаты сравнения.
+                    </div>
+                </section>
+                <section>
+                    <h2>Откуда берётся 3500?</h2>
+                    <p>Добавляем гитару, лимит — 35.</p>
+                    <div class="dependency">
+                        <div class="dependency-input fragment" data-fragment-index="0">Предыдущая строка, лимит
+                            35<br /><strong>3000</strong><br />Не брать гитару</div>
+                        <div class="dependency-input fragment" data-fragment-index="1">Предыдущая строка, лимит
+                            20<br /><strong>2000 + 1500</strong><br />Взять гитару</div>
+                        <div class="dependency-arrow fragment" data-fragment-index="1">↘       ↙</div>
+                        <div class="dependency-result fragment" data-fragment-index="2">Максимум: <strong>3500</strong>
+                        </div>
+                    </div>
+                    <div class="fragment opinion">Оба исходных ответа относятся только к магнитофону и ноутбуку. Гитару
+                        добавляем ровно один раз.</div>
+                </section>
+                <section>
+                    <h2>Запишем общее правило</h2>
+                    <p>У нового предмета вес <code>w</code> и стоимость <code>v</code>. Лимит — <code>c</code>.</p>
+                    <ul>
+                        <li class="fragment">Если <code>w &gt; c</code>, предмет не помещается. Ответ берём из
+                            <code>dp[i − 1][c]</code>.
+                        </li>
+                        <li class="fragment">Иначе сравниваем две возможности:</li>
+                    </ul>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Не брать</h3>
+                            <p><code>dp[i − 1][c]</code></p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Взять</h3>
+                            <p><code>v + dp[i − 1][c − w]</code></p>
+                        </div>
+                    </div>
+                    <div class="fragment opinion"><code>dp[i][c]</code> — максимум из этих двух стоимостей.</div>
+                </section>
+                <section>
+                    <h2>Почему именно предыдущая строка?</h2>
+                    <p>Есть только одна гитара: вес 15, стоимость $1500. Лимит — 30.</p>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Правильно</h3>
+                            <p>1500 + ответ <strong>без гитары</strong> при лимите 15.</p>
+                            <p>1500 + 0 = <mark>1500</mark>.</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Если взять текущую строку</h3>
+                            <p>В ответе при лимите 15 уже может быть гитара.</p>
+                            <p>1500 + 1500 = 3000 — взяли её дважды.</p>
+                        </div>
+                    </div>
+                    <div class="fragment opinion">Переход в предыдущую строку исключает повторное использование текущего
+                        предмета.</div>
+                </section>
+                <section>
+                    <h2>Почему мы не пропустили лучший набор?</h2>
+                    <ul>
+                        <li class="fragment">В любом допустимом наборе новый предмет либо есть, либо его нет. Других
+                            случаев нет.</li>
+                        <li class="fragment">Если его нет, достаточно лучшего ответа предыдущей строки при том же
+                            лимите.</li>
+                        <li class="fragment">Если он есть, убираем его: остаётся задача для предыдущих предметов с
+                            меньшим лимитом.</li>
+                        <li class="fragment">Мы сравнили лучшие ответы обоих случаев — значит, получили лучший ответ для
+                            новой ячейки.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Это и есть динамическое программирование</h2>
+                    <p>Большую задачу решаем через ответы меньших задач и сохраняем эти ответы.</p>
+                    <div class="timeline">
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">Описали, что означает одна ячейка.</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">Нашли начальные ответы.</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">Выразили новый ответ через уже вычисленные.</div>
+                        </div>
+                    </div>
+                    <div class="fragment opinion">Вместо перебора всех наборов вычисляем каждое состояние один раз.
+                    </div>
+                </section>
+            </section>
+
+            <section>
+                <section>
+                    <h2>Границы модели рюкзака</h2>
+                    <p>Мы уже умеем выбирать лучший набор, если каждый предмет можно только <strong>взять целиком или не
+                            брать</strong></p>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Модель подходит</h3>
+                            <p>Предметы независимы<br />Каждый используется не более одного раза<br />Вес и ценность
+                                известны</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Что проверим дальше</h3>
+                            <p>Добавление предмета<br />Дробные веса<br />Делимые предметы<br />Зависимости между
+                                предметами</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">Алгоритм верен не «вообще», а для точно заданной модели задачи</div>
+                </section>
+                <section>
+                    <h2>Добавили предмет — добавили строку</h2>
+                    <p>В исходной таблице были магнитофон, ноутбук и гитара. Добавим iPhone: вес 1 фунт, стоимость $2000
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Лимит</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>3</th>
+                                <th>4</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>До iPhone</th>
+                                <td>1500</td>
+                                <td>1500</td>
+                                <td>2000</td>
+                                <td>3500</td>
+                            </tr>
+                            <tr class="fragment">
+                                <th>С iPhone</th>
+                                <td>2000</td>
+                                <td>3500</td>
+                                <td>3500</td>
+                                <td>4000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">Для лимита 4: iPhone + лучший набор при лимите 3 = 2000 + 2000 =
+                        <mark>4000</mark>
+                    </p>
+                    <div class="opinion fragment">Новая строка использует предыдущую таблицу; уже найденные ответы
+                        остаются полезными</div>
+                </section>
+                <section>
+                    <h2>Дробный вес не означает делимый предмет</h2>
+                    <p>Пусть ожерелье весит 0,5 фунта. Его всё ещё нельзя разрезать на части</p>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Что изменилось?</h3>
+                            <p>Вес предмета может быть дробным</p>
+                            <p>Шаг таблицы 1 фунт уже недостаточен</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Как исправить?</h3>
+                            <p>Выбрать меньшую единицу — 0,5 фунта</p>
+                            <p>Ожерелье = 1 единица, вместимость 4 фунта = 8 единиц</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">Меняем масштаб измерения, но не правило «взять целиком / не брать»
+                    </div>
+                </section>
+                <section>
+                    <h2>Если предмет можно делить</h2>
+                    <p>В продуктовом магазине можно отсыпать часть мешка. Стоимость пропорциональна весу</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Продукт</th>
+                                <th>Цена за фунт</th>
+                                <th>Запас</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Киноа</td>
+                                <td>$6</td>
+                                <td>2 фунта</td>
+                            </tr>
+                            <tr>
+                                <td>Чечевица</td>
+                                <td>$3</td>
+                                <td>3 фунта</td>
+                            </tr>
+                            <tr>
+                                <td>Рис</td>
+                                <td>$2</td>
+                                <td>5 фунтов</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">Вместимость — 4 фунта: 2 фунта киноа + 2 фунта чечевицы = <mark>$18</mark></p>
+                    <p class="fragment">Теперь сравниваем ценность <strong>одного фунта</strong>, а не целого предмета
+                    </p>
+                </section>
+                <section>
+                    <h2>Почему здесь работает жадный алгоритм?</h2>
+                    <div class="timeline">
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">Предположим, мы взяли часть дешёвого продукта, хотя дорогой
+                                ещё остался</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">Заменим равный вес дешёвого продукта на дорогой</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">Общий вес не изменится, а стоимость вырастет</div>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">Значит, оптимально сначала брать продукт с максимальной ценой за фунт
+                    </div>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <h2>Рюкзак превращается в расписание</h2>
+                    <p>В Лондоне есть два дня. У каждой достопримечательности — длительность и оценка</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Место</th>
+                                <th>Время</th>
+                                <th>Оценка</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Вестминстерское аббатство</td>
+                                <td>½ дня</td>
+                                <td>7</td>
+                            </tr>
+                            <tr>
+                                <td>Театр «Глобус»</td>
+                                <td>½ дня</td>
+                                <td>6</td>
+                            </tr>
+                            <tr>
+                                <td>Национальная галерея</td>
+                                <td>1 день</td>
+                                <td>9</td>
+                            </tr>
+                            <tr>
+                                <td>Британский музей</td>
+                                <td>2 дня</td>
+                                <td>9</td>
+                            </tr>
+                            <tr>
+                                <td>Собор Св. Павла</td>
+                                <td>½ дня</td>
+                                <td>8</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">Время — это вес, оценка — стоимость, два дня — вместимость</p>
+                </section>
+                <section>
+                    <h2>Та же задача о выборе набора</h2>
+                    <p>Одна единица таблицы — полдня. Бюджет времени — 4 единицы</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Добавили место</th>
+                                <th>½ дня</th>
+                                <th>1 день</th>
+                                <th>1½ дня</th>
+                                <th>2 дня</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Аббатство</th>
+                                <td>7</td>
+                                <td>7</td>
+                                <td>7</td>
+                                <td>7</td>
+                            </tr>
+                            <tr>
+                                <th>Глобус</th>
+                                <td>7</td>
+                                <td>13</td>
+                                <td>13</td>
+                                <td>13</td>
+                            </tr>
+                            <tr>
+                                <th>Галерея</th>
+                                <td>7</td>
+                                <td>13</td>
+                                <td>16</td>
+                                <td>22</td>
+                            </tr>
+                            <tr>
+                                <th>Музей</th>
+                                <td>7</td>
+                                <td>13</td>
+                                <td>16</td>
+                                <td>22</td>
+                            </tr>
+                            <tr>
+                                <th>Собор</th>
+                                <td>8</td>
+                                <td>15</td>
+                                <td>21</td>
+                                <td>24</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">Лучший набор: аббатство + галерея + собор = ½ + 1 + ½ дня, оценка
+                        <mark>24</mark>
+                    </p>
+                </section>
+                <section>
+                    <h2>Но что, если места связаны?</h2>
+                    <p>Добавим Париж. Переезд из Лондона занимает полдня. В Париже каждый музей — ещё один день</p>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Считаем отдельно</h3>
+                            <p>Эйфелева башня: 1½ дня</p>
+                            <p>Лувр: 1½ дня</p>
+                            <p><strong>Итого 3 дня</strong></p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Учитываем общий переезд</h3>
+                            <p>Переезд: ½ дня</p>
+                            <p>Башня: 1 день</p>
+                            <p>Лувр: 1 день</p>
+                            <p><strong>Итого 2½ дня</strong></p>
+                        </div>
+                    </div>
+                    <p class="fragment">Второй музей становится «дешевле», если мы уже приехали в Париж</p>
+                </section>
+                <section>
+                    <h2>Почему прежняя таблица не справится?</h2>
+                    <p><code>dp[i][c]</code> хранит только число доступных мест и оставшееся время</p>
+                    <ul>
+                        <li class="fragment">В состоянии не записано, были ли мы уже в Париже</li>
+                        <li class="fragment">Поэтому таблица не может понять, нужно ли снова платить за переезд</li>
+                        <li class="fragment">Две подзадачи оказываются зависимыми друг от друга</li>
+                    </ul>
+                    <div class="opinion fragment">Если для решения не хватает информации о прошлом выборе, состояние
+                        нужно расширить. Если зависимости нельзя корректно учесть — эта модель DP не подходит</div>
+                </section>
+                <section>
+                    <h2>Проверка применимости DP</h2>
+                    <div class="timeline">
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">Что именно оптимизируем?</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">Какие ограничения задают допустимые решения?</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">Что означает одна ячейка и достаточно ли информации в
+                                состоянии?</div>
+                        </div>
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">4</div>
+                            <div class="timeline-content">Можно ли выразить ответ через уже решённые подзадачи?</div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section>
+                <!-- lesson-time: 58 -->
+                <section>
+                    <h2>Найти слово по опечатке</h2>
+
+                    <p>Пользователь вводит слово в поисковую строку</p>
+
+                    <div
+                        style="border: 2px solid #777; border-radius: 12px; padding: 15px 25px; width: 65%; margin: 30px auto; text-align: left;">
+                        🔍 &nbsp; hish<span style="opacity: .5">|</span>
+                    </div>
+
+                    <div class="fragment">
+                        <p style="opacity: .6">Возможные варианты из словаря</p>
+
+                        <div class="compare">
+                            <div class="compare-block">
+                                <h3>fish</h3>
+                                <p>Рыба</p>
+                            </div>
+
+                            <div class="compare-block">
+                                <h3>vista</h3>
+                                <p>Вид, перспектива</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Как определить, какое слово больше похоже на введённое?
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Оценим сходство слов</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>hish и fish</h3>
+
+                            <div style="font-family: monospace; font-size: 1.8em; line-height: 1.6;">
+                                h<mark>ish</mark><br>
+                                f<mark>ish</mark>
+                            </div>
+
+                            <div class="fragment">
+                                <p>Общий фрагмент: <code>ish</code></p>
+                                <h2><mark>3</mark></h2>
+                            </div>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>hish и vista</h3>
+
+                            <div style="font-family: monospace; font-size: 1.8em; line-height: 1.6;">
+                                h<mark>is</mark>h<br>
+                                v<mark>is</mark>ta
+                            </div>
+
+                            <div class="fragment">
+                                <p>Общий фрагмент: <code>is</code></p>
+                                <h2><mark>2</mark></h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        По этому критерию слово <mark>fish</mark> ближе к введённому
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Наибольшая общая подстрока</h2>
+
+                    <p style="opacity: .6">Longest Common Substring</p>
+
+                    <p>
+                        Самый длинный непрерывный фрагмент,
+                        присутствующий в обеих строках
+                    </p>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 30px;">
+                        a b <mark>c d e</mark> f<br>
+                        x y <mark>c d e</mark> z
+                    </div>
+
+                    <div class="compare fragment">
+                        <div class="compare-block">
+                            <h3>Подстрока</h3>
+                            <p><mark>cde</mark></p>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>Длина</h3>
+                            <p><mark>3</mark></p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Символы должны идти подряд, без пропусков
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Как найти общую подстроку?</h2>
+
+                    <div style="font-family: monospace; font-size: 1.6em; line-height: 1.8;">
+                        h i s h<br>
+                        f i s h
+                    </div>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Полный перебор</h3>
+
+                            <p>Перебираем подстроки</p>
+
+                            <div style="font-family: monospace; line-height: 1.8;">
+                                h, i, s, h<br>
+                                hi, is, sh<br>
+                                his, ish<br>
+                                hish
+                            </div>
+
+                            <p>Проверяем каждую во второй строке</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Динамика</h3>
+
+                            <p>Сравниваем пары символов</p>
+
+                            <div style="font-family: monospace; line-height: 1.8;">
+                                i → 1<br>
+                                is → 2<br>
+                                ish → 3
+                            </div>
+
+                            <p>Используем уже найденные совпадения</p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Зачем заново искать <code>ish</code>, если мы уже нашли <code>is</code>?
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Наращиваем совпадение</h2>
+
+                    <div
+                        style="display: flex; justify-content: center; align-items: center; gap: 30px; margin: 40px 0;">
+
+                        <div class="fragment">
+                            <div style="font-family: monospace; font-size: 1.5em;">
+                                h<mark>i</mark>sh<br>
+                                f<mark>i</mark>sh
+                            </div>
+
+                            <p>Длина: <mark>1</mark></p>
+                        </div>
+
+                        <span class="fragment" style="font-size: 1.5em;">→</span>
+
+                        <div class="fragment">
+                            <div style="font-family: monospace; font-size: 1.5em;">
+                                h<mark>is</mark>h<br>
+                                f<mark>is</mark>h
+                            </div>
+
+                            <p>Длина: <mark>2</mark></p>
+                        </div>
+
+                        <span class="fragment" style="font-size: 1.5em;">→</span>
+
+                        <div class="fragment">
+                            <div style="font-family: monospace; font-size: 1.5em;">
+                                h<mark>ish</mark><br>
+                                f<mark>ish</mark>
+                            </div>
+
+                            <p>Длина: <mark>3</mark></p>
+                        </div>
+
+                    </div>
+
+                    <div class="opinion fragment">
+                        Каждый следующий совпадающий символ увеличивает длину подстроки на 1
+                    </div>
+                </section>
+
+                <section>
+                    <h2>А если символы не совпали?</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Продолжение</h3>
+
+                            <div style="font-family: monospace; font-size: 1.6em; line-height: 1.6;">
+                                h<mark>is</mark><span style="color: #80c080;">h</span><br>
+                                f<mark>is</mark><span style="color: #80c080;">h</span>
+                            </div>
+
+                            <h3 class="fragment">2 + 1 = <mark>3</mark></h3>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>Разрыв</h3>
+
+                            <div style="font-family: monospace; font-size: 1.6em; line-height: 1.6;">
+                                h<mark>is</mark><span style="color: #e57373;">h</span><br>
+                                v<mark>is</mark><span style="color: #e57373;">t</span>
+                            </div>
+
+                            <h3 class="fragment">2 → <mark>0</mark></h3>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        При несовпадении текущая общая подстрока обрывается,
+                        но найденный ранее максимум сохраняется
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Построим таблицу</h2>
+
+                    <p>
+                        Каждая строка и каждый столбец соответствуют символам слов
+                    </p>
+
+                    <table class="string-table" style="margin: 30px auto;">
+                        <thead>
+                            <tr>
+                                <th>↓ / →</th>
+                                <th>f</th>
+                                <th>i</th>
+                                <th>s</th>
+                                <th>h</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>h</th>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>i</th>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>s</th>
+                                <td>·</td>
+                                <td>·</td>
+                                <td class="answer">?</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="opinion fragment">
+                        Что должно храниться в ячейке на пересечении двух символов?
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Определяем состояние</h2>
+
+                    <h3><mark>dp[i][j]</mark></h3>
+
+                    <p>
+                        Длина общей подстроки, заканчивающейся
+                        на i-м символе первой строки
+                        и j-м символе второй строки
+                    </p>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.6; margin: 30px;">
+                        h <mark>i s</mark> h<br>
+                        f <mark>i s</mark> h
+                    </div>
+
+                    <div class="compare fragment">
+                        <div class="compare-block">
+                            <h3>Состояние</h3>
+                            <p><code>dp[3][3]</code></p>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>Общее окончание</h3>
+                            <p><code>is</code></p>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>Значение</h3>
+                            <p><mark>2</mark></p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Индексы фиксируют конец подстроки, а не её начало
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Начальные условия</h2>
+
+                    <p>Добавим пустой префикс к каждой строке</p>
+
+                    <table class="string-table">
+                        <thead>
+                            <tr>
+                                <th>↓ / →</th>
+                                <th>∅</th>
+                                <th>f</th>
+                                <th>i</th>
+                                <th>s</th>
+                                <th>h</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="color: #e7ad52;">
+                                <th>∅</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td style="color: #e7ad52;">0</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>i</th>
+                                <td style="color: #e7ad52;">0</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>s</th>
+                                <td style="color: #e7ad52;">0</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td style="color: #e7ad52;">0</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="fragment">
+                        <p><code>dp[0][j] = 0</code></p>
+                        <p><code>dp[i][0] = 0</code></p>
+                    </div>
+
+                    <div class="opinion fragment">
+                        У пустой строки нет непустых общих подстрок с другими строками
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Откуда брать предыдущий результат?</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <div style="font-family: monospace; font-size: 1.6em; line-height: 1.6;">
+                                h<mark>i</mark><span style="color: #80c080;">s</span>h<br>
+                                f<mark>i</mark><span style="color: #80c080;">s</span>h
+                            </div>
+
+                            <p>Предыдущие символы: <code>i</code></p>
+                            <p>Текущие символы: <code>s</code></p>
+                        </div>
+
+                        <div class="compare-block">
+                            <table class="string-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>i</th>
+                                        <th>s</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th>i</th>
+                                        <td class="answer">1</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <th>s</th>
+                                        <td>0</td>
+                                        <td style="border: 2px solid #e7ad52;">?</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p class="fragment">
+                                <mark>1</mark> ↘ <mark>2</mark>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="fragment">
+                        <h3>
+                            <code>dp[i][j] = dp[i-1][j-1] + 1</code>
+                        </h3>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Чтобы продолжить подстроку, нужно перейти
+                        к предыдущему символу в обеих строках
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Формула перехода</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3 style="color: #80c080;">Символы совпадают</h3>
+
+                            <table class="string-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="answer">k</td>
+                                        <td>·</td>
+                                    </tr>
+                                    <tr>
+                                        <td>·</td>
+                                        <td class="answer">k + 1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p><code>a[i-1] == b[j-1]</code></p>
+
+                            <p class="fragment">
+                                <code>dp[i][j] = dp[i-1][j-1] + 1</code>
+                            </p>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3 style="color: #e57373;">Символы различаются</h3>
+
+                            <table class="string-table">
+                                <tbody>
+                                    <tr>
+                                        <td>k</td>
+                                        <td>·</td>
+                                    </tr>
+                                    <tr>
+                                        <td>·</td>
+                                        <td style="color: #e57373;">0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p><code>a[i-1] != b[j-1]</code></p>
+
+                            <p class="fragment">
+                                <code>dp[i][j] = 0</code>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Совпадение продолжает подстроку, несовпадение обрывает её
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Заполняем таблицу: hish и fish</h2>
+
+                    <table class="string-table">
+                        <thead>
+                            <tr>
+                                <th>↓ / →</th>
+                                <th>∅</th>
+                                <th>f</th>
+                                <th>i</th>
+                                <th>s</th>
+                                <th>h</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>∅</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td>0</td>
+                                <td class="fragment" data-fragment-index="1">0</td>
+                                <td class="fragment" data-fragment-index="1">0</td>
+                                <td class="fragment" data-fragment-index="1">0</td>
+                                <td class="fragment" data-fragment-index="1" style="color: #80c080;">1</td>
+                            </tr>
+                            <tr>
+                                <th>i</th>
+                                <td>0</td>
+                                <td class="fragment" data-fragment-index="2">0</td>
+                                <td class="answer fragment" data-fragment-index="2">1</td>
+                                <td class="fragment" data-fragment-index="2">0</td>
+                                <td class="fragment" data-fragment-index="2">0</td>
+                            </tr>
+                            <tr>
+                                <th>s</th>
+                                <td>0</td>
+                                <td class="fragment" data-fragment-index="3">0</td>
+                                <td class="fragment" data-fragment-index="3">0</td>
+                                <td class="answer fragment" data-fragment-index="3">2</td>
+                                <td class="fragment" data-fragment-index="3">0</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td>0</td>
+                                <td class="fragment" data-fragment-index="4">0</td>
+                                <td class="fragment" data-fragment-index="4">0</td>
+                                <td class="fragment" data-fragment-index="4">0</td>
+                                <td class="answer fragment" data-fragment-index="4">3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="fragment" data-fragment-index="5"
+                        style="display: flex; justify-content: center; align-items: center; gap: 25px; margin: 30px 0;">
+
+                        <div>
+                            <h3><mark>1</mark></h3>
+                            <code>i</code>
+                        </div>
+
+                        <span>→</span>
+
+                        <div>
+                            <h3><mark>2</mark></h3>
+                            <code>is</code>
+                        </div>
+
+                        <span>→</span>
+
+                        <div>
+                            <h3><mark>3</mark></h3>
+                            <code>ish</code>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment" data-fragment-index="6">
+                        Наибольшая общая подстрока: <mark>ish</mark>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Всегда ли ответ в последней ячейке?</h2>
+
+                    <p>Сравним <code>hish</code> и <code>vista</code></p>
+
+                    <table class="string-table">
+                        <thead>
+                            <tr>
+                                <th>↓ / →</th>
+                                <th>∅</th>
+                                <th>v</th>
+                                <th>i</th>
+                                <th>s</th>
+                                <th>t</th>
+                                <th>a</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>∅</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>i</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td class="answer">1</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>s</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td class="answer">2</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td style="border: 2px solid #e57373; color: #e57373;">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="compare fragment">
+                        <div class="compare-block">
+                            <h3>Последняя ячейка</h3>
+                            <h2 style="color: #e57373;">0</h2>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>Максимум таблицы</h3>
+                            <h2><mark>2</mark></h2>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Ответ может находиться в любой ячейке таблицы
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Как восстановить саму подстроку?</h2>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 30px;">
+                        <div style="opacity: .5; font-size: .6em;">
+                            0 &nbsp; 1 &nbsp; 2 &nbsp; 3
+                        </div>
+
+                        <div>
+                            h &nbsp; <mark>i &nbsp; s</mark> &nbsp; h
+                        </div>
+                    </div>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Длина</h3>
+                            <p><code>length = 2</code></p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Конец (не включая)</h3>
+                            <p><code>end = 3</code></p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Начало</h3>
+                            <p><code>end - length = 1</code></p>
+                        </div>
+                    </div>
+
+                    <div class="fragment">
+                        <h3><code>a[end-length:end]</code></h3>
+                        <h3><code>a[1:3] = <mark>"is"</mark></code></h3>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Достаточно запомнить максимальную длину
+                        и позицию конца найденной подстроки
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Наибольшая общая подстрока: алгоритм</h2>
+
+                    <div class="timeline">
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">
+                                Создаём таблицу размером
+                                <code>(n + 1) × (m + 1)</code>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">
+                                Заполняем первую строку и первый столбец нулями
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">
+                                Сравниваем символы и вычисляем значения ячеек
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">4</div>
+                            <div class="timeline-content">
+                                Запоминаем максимальное значение и его позицию
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">5</div>
+                            <div class="timeline-content">
+                                Восстанавливаем найденную подстроку
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Сложность алгоритма</h2>
+
+                    <p><code>n</code> и <code>m</code> — длины сравниваемых строк</p>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Время</h3>
+                            <h2><mark>O(n · m)</mark></h2>
+                            <p>Каждую ячейку вычисляем за O(1)</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Память</h3>
+                            <h2><mark>O(n · m)</mark></h2>
+                            <p>Храним двумерную таблицу</p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Можно ли хранить только предыдущую и текущую строки таблицы?
+                    </div>
+
+                    <p class="fragment">
+                        Да. Для перехода нужна только предыдущая диагональная ячейка.
+                        Память можно сократить до <mark>O(min(n, m))</mark>,
+                        если более короткая строка соответствует столбцам
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Практика: найдём общую подстроку</h2>
+
+                    <p>Реализуем алгоритм самостоятельно</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Первая строка</th>
+                                <th>Вторая строка</th>
+                                <th>Подстрока</th>
+                                <th>Длина</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>hish</code></td>
+                                <td><code>fish</code></td>
+                                <td><code>ish</code></td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td><code>hish</code></td>
+                                <td><code>vista</code></td>
+                                <td><code>is</code></td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td><code>abcde</code></td>
+                                <td><code>xyz</code></td>
+                                <td><code>""</code></td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <td><code>hello</code></td>
+                                <td><code>hello</code></td>
+                                <td><code>hello</code></td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td><code>abc</code></td>
+                                <td><code>""</code></td>
+                                <td><code>""</code></td>
+                                <td>0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="opinion fragment">
+                        Возвращаем не только длину, но и саму подстроку
+                    </div>
+                </section>
+            </section>
+            <section>
+
+                <section>
+                    <h2>Достаточно ли этого для исправления опечаток?</h2>
+
+                    <p>Пользователь вводит <code>fosh</code></p>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>fish</h3>
+
+                            <div style="font-family: monospace; font-size: 1.6em; line-height: 1.6;">
+                                f o <mark>s h</mark><br>
+                                f i <mark>s h</mark>
+                            </div>
+
+                            <p class="fragment">Длина: <mark>2</mark></p>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>fort</h3>
+
+                            <div style="font-family: monospace; font-size: 1.6em; line-height: 1.6;">
+                                <mark>f o</mark> s h<br>
+                                <mark>f o</mark> r t
+                            </div>
+
+                            <p class="fragment">Длина: <mark>2</mark></p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Оба слова получили одинаковую оценку.
+                        Но действительно ли они одинаково похожи?
+                    </div>
+                </section>
+                <section>
+                    <h2>Если разрешить пропуски</h2>
+
+                    <p>Пользователь вводит слово <code>fosh</code></p>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>fish</h3>
+
+                            <div style="font-family: monospace; font-size: 1.8em; line-height: 1.6;">
+                                <mark>f</mark> o <mark>s h</mark><br>
+                                <mark>f</mark> i <mark>s h</mark>
+                            </div>
+
+                            <p class="fragment">
+                                Общие символы: <code>fsh</code>
+                            </p>
+
+                            <h2 class="fragment"><mark>3</mark></h2>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>fort</h3>
+
+                            <div style="font-family: monospace; font-size: 1.8em; line-height: 1.6;">
+                                <mark>f o</mark> s h<br>
+                                <mark>f o</mark> r t
+                            </div>
+
+                            <p class="fragment">
+                                Общие символы: <code>fo</code>
+                            </p>
+
+                            <h2 class="fragment"><mark>2</mark></h2>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Теперь мы учитываем совпадения даже после несовпадающих символов
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Наибольшая общая подпоследовательность</h2>
+
+                    <p style="opacity: .6">Longest Common Subsequence (LCS)</p>
+
+                    <p>
+                        Самая длинная последовательность символов,
+                        которую можно получить из обеих строк удалением некоторых символов
+                    </p>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 30px;">
+                        <mark>a</mark> b <mark>c</mark> d <mark>e</mark><br>
+                        <mark>a</mark> x <mark>c</mark> y <mark>e</mark>
+                    </div>
+
+                    <div class="fragment" style="text-align: center;">
+                        <p>↓</p>
+                        <h2><mark>a c e</mark></h2>
+                        <p>Длина: 3</p>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Пропускать символы можно. Менять их порядок нельзя
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Подстрока и подпоследовательность</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Substring</h3>
+
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                a b <mark>c d</mark> e<br>
+                                a x <mark>c d</mark> y
+                            </div>
+
+                            <h3><mark>cd</mark></h3>
+
+                            <p>Длина: 2</p>
+                            <p>Только соседние символы</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Subsequence</h3>
+
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                <mark>a</mark> b <mark>c d</mark> e<br>
+                                <mark>a</mark> x <mark>c d</mark> y
+                            </div>
+
+                            <h3><mark>acd</mark></h3>
+
+                            <p>Длина: 3</p>
+                            <p>Допускаются пропуски</p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Любая подстрока является подпоследовательностью,
+                        но не наоборот
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Почему порядок важен?</h2>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 30px;">
+                        a b c<br>
+                        c b a
+                    </div>
+
+                    <p>Все три символа присутствуют в обеих строках</p>
+
+                    <h3 class="fragment">
+                        Значит ли это, что длина LCS равна 3?
+                    </h3>
+
+                    <div class="compare fragment">
+                        <div class="compare-block">
+                            <h3 style="color: #e57373;">abc</h3>
+                            <p>Нарушен порядок символов</p>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3 style="color: #80c080;">a, b или c</h3>
+                            <p>Допустимые подпоследовательности</p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Ответ: <mark>1</mark>, а не 3
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Почему старая формула не подходит?</h2>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 30px;">
+                        <mark>f</mark> <span style="color: #e57373;">o</span> s h<br>
+                        <mark>f</mark> <span style="color: #e57373;">i</span> s h
+                    </div>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Подстрока</h3>
+
+                            <p>o ≠ i</p>
+
+                            <h2>1 → <mark>0</mark></h2>
+
+                            <p>Непрерывное совпадение оборвалось</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Подпоследовательность</h3>
+
+                            <p>o ≠ i</p>
+
+                            <h2>1 → <mark>1</mark></h2>
+
+                            <p>Совпадение f можно сохранить</p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Несовпадение символов больше не должно обнулять результат
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Изменим смысл состояния</h2>
+
+                    <h3><mark>dp[i][j]</mark></h3>
+
+                    <p>
+                        Длина наибольшей общей подпоследовательности
+                        первых <mark>i</mark> символов строки A
+                        и первых <mark>j</mark> символов строки B
+                    </p>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 30px;">
+                        <span style="border-bottom: 3px solid #e7ad52;">
+                            <mark>f</mark> o <mark>s</mark>
+                        </span>
+                        <span style="opacity: .25;">h</span>
+                        <br>
+
+                        <span style="border-bottom: 3px solid #e7ad52;">
+                            <mark>f</mark> i <mark>s</mark>
+                        </span>
+                        <span style="opacity: .25;">h</span>
+                    </div>
+
+                    <div class="compare fragment">
+                        <div class="compare-block">
+                            <h3>Префиксы</h3>
+                            <p><code>fos</code> и <code>fis</code></p>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>LCS</h3>
+                            <p><code>fs</code></p>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>Состояние</h3>
+                            <p><code>dp[3][3] = <mark>2</mark></code></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Что изменилось в состоянии?</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Подстрока</h3>
+
+                            <p>Общий фрагмент, заканчивающийся на текущих символах</p>
+
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                f o <mark>s</mark> <span style="opacity: .25;">h</span><br>
+                                f i <mark>s</mark> <span style="opacity: .25;">h</span>
+                            </div>
+
+                            <p><code>dp[3][3] = <mark>1</mark></code></p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Подпоследовательность</h3>
+
+                            <p>Лучший результат среди всех символов двух префиксов</p>
+
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                <mark>f</mark> o <mark>s</mark> <span style="opacity: .25;">h</span><br>
+                                <mark>f</mark> i <mark>s</mark> <span style="opacity: .25;">h</span>
+                            </div>
+
+                            <p><code>dp[3][3] = <mark>2</mark></code></p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Теперь результат не обязан заканчиваться на текущих символах
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Случай №1: символы совпадают</h2>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 30px;">
+                        <mark>f</mark> o <span style="color: #80c080;">s</span><br>
+                        <mark>f</mark> i <span style="color: #80c080;">s</span>
+                    </div>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>До добавления s</h3>
+
+                            <p><code>fo</code> и <code>fi</code></p>
+
+                            <h3><mark>f</mark></h3>
+
+                            <p>Длина: 1</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>После добавления s</h3>
+
+                            <p><code>fos</code> и <code>fis</code></p>
+
+                            <h3><mark>fs</mark></h3>
+
+                            <p>Длина: 2</p>
+                        </div>
+                    </div>
+
+                    <div class="fragment">
+                        <h3>
+                            <code>dp[i][j] = dp[i-1][j-1] + 1</code>
+                        </h3>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Добавляем общий символ к лучшей подпоследовательности предыдущих префиксов
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Переход по диагонали</h2>
+
+                    <table class="string-table" style="font-size: 1.3em; margin: 30px auto;">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>i</th>
+                                <th style="color: #80c080;">s</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>o</th>
+                                <td class="answer">1</td>
+                                <td style="opacity: .3;">·</td>
+                            </tr>
+                            <tr>
+                                <th style="color: #80c080;">s</th>
+                                <td style="opacity: .3;">·</td>
+                                <td style="border: 2px solid #e7ad52;">
+                                    <span class="fragment fade-out" data-fragment-index="1">?</span>
+                                    <span class="fragment" data-fragment-index="1">2</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2 class="fragment" data-fragment-index="1">
+                        1 ↘ <mark>2</mark>
+                    </h2>
+
+                    <p class="fragment">
+                        <code>dp[3][3] = dp[2][2] + 1</code>
+                    </p>
+
+                    <div class="opinion fragment">
+                        При совпадении символов переход такой же, как у общей подстроки
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Случай №2: символы различаются</h2>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 30px;">
+                        a b <span style="color: #e57373;">c</span><br>
+                        a c <span style="color: #e57373;">b</span>
+                    </div>
+
+                    <p>Последние символы различаются: c ≠ b</p>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Пропустить c</h3>
+
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                <mark>a b</mark> <del style="opacity: .3;">c</del><br>
+                                <mark>a</mark> c <mark>b</mark>
+                            </div>
+
+                            <p>LCS: <code>ab</code></p>
+
+                            <h3><mark>2</mark></h3>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Пропустить b</h3>
+
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                <mark>a</mark> b <mark>c</mark><br>
+                                <mark>a c</mark> <del style="opacity: .3;">b</del>
+                            </div>
+
+                            <p>LCS: <code>ac</code></p>
+
+                            <h3><mark>2</mark></h3>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Рассматриваем оба варианта и выбираем лучший
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Откуда брать два варианта?</h2>
+
+                    <table class="string-table" style="font-size: 1.2em; margin: 30px auto;">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>j − 1</th>
+                                <th>j</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>i − 1</th>
+                                <td style="opacity: .3;">·</td>
+                                <td style="border: 2px solid #64b5f6; color: #64b5f6;">
+                                    dp[i-1][j]
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>i</th>
+                                <td style="border: 2px solid #80c080; color: #80c080;">
+                                    dp[i][j-1]
+                                </td>
+                                <td style="border: 2px solid #e7ad52;">
+                                    ?
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3 style="color: #64b5f6;">↑ Сверху</h3>
+                            <p>Пропускаем последний символ A</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3 style="color: #80c080;">← Слева</h3>
+                            <p>Пропускаем последний символ B</p>
+                        </div>
+                    </div>
+
+                    <h3 class="fragment">
+                        <code>dp[i][j] = max(dp[i-1][j], dp[i][j-1])</code>
+                    </h3>
+                </section>
+
+                <section>
+                    <h2>Формула перехода LCS</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3 style="color: #80c080;">Символы совпадают</h3>
+
+                            <table class="string-table" style="margin: 25px auto;">
+                                <tbody>
+                                    <tr>
+                                        <td class="answer">k</td>
+                                        <td style="opacity: .25;">·</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="opacity: .25;">·</td>
+                                        <td class="answer">k + 1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p><code>A[i-1] == B[j-1]</code></p>
+
+                            <p><code>dp[i-1][j-1] + 1</code></p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3 style="color: #e57373;">Символы различаются</h3>
+
+                            <table class="string-table" style="margin: 25px auto;">
+                                <tbody>
+                                    <tr>
+                                        <td style="opacity: .25;">·</td>
+                                        <td class="answer">x</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="answer">y</td>
+                                        <td class="answer">max(x, y)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p><code>A[i-1] != B[j-1]</code></p>
+
+                            <p><code>max(dp[i-1][j], dp[i][j-1])</code></p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Совпадение увеличивает результат,
+                        несовпадение сохраняет лучший из предыдущих
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Почему алгоритм работает?</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Последние символы равны</h3>
+
+                            <div style="font-family: monospace; font-size: 1.5em;">
+                                ... <mark>x</mark><br>
+                                ... <mark>x</mark>
+                            </div>
+
+                            <p class="fragment">
+                                Существует оптимальная подпоследовательность,
+                                использующая это совпадение
+                            </p>
+
+                            <p class="fragment">
+                                Удаляем общий последний символ
+                                и получаем меньшую задачу
+                            </p>
+
+                            <h3 class="fragment"><mark>↖ + 1</mark></h3>
+                        </div>
+
+                        <div class="compare-block">
+                            <h3>Последние символы различны</h3>
+
+                            <div style="font-family: monospace; font-size: 1.5em;">
+                                ... <mark>x</mark><br>
+                                ... <mark>y</mark>
+                            </div>
+
+                            <p class="fragment">
+                                Оба последних символа нельзя одновременно
+                                использовать в общей подпоследовательности
+                            </p>
+
+                            <p class="fragment">
+                                Хотя бы один из них необходимо пропустить
+                            </p>
+
+                            <h3 class="fragment"><mark>max(↑, ←)</mark></h3>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        В обоих случаях мы сводим задачу к меньшим задачам,
+                        не теряя оптимального решения
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Начальные условия</h2>
+
+                    <p>Общая подпоследовательность с пустой строкой имеет длину 0</p>
+
+                    <table class="string-table">
+                        <thead>
+                            <tr>
+                                <th>↓ / →</th>
+                                <th>∅</th>
+                                <th>f</th>
+                                <th>i</th>
+                                <th>s</th>
+                                <th>h</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="color: #e7ad52;">
+                                <th>∅</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>f</th>
+                                <td style="color: #e7ad52;">0</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>o</th>
+                                <td style="color: #e7ad52;">0</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>s</th>
+                                <td style="color: #e7ad52;">0</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td style="color: #e7ad52;">0</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                                <td>·</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="fragment">
+                        <p><code>dp[0][j] = 0</code></p>
+                        <p><code>dp[i][0] = 0</code></p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Заполняем таблицу: fosh и fish</h2>
+
+                    <table class="string-table">
+                        <thead>
+                            <tr>
+                                <th>↓ / →</th>
+                                <th>∅</th>
+                                <th>f</th>
+                                <th>i</th>
+                                <th>s</th>
+                                <th>h</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>∅</th>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>f</th>
+                                <td>0</td>
+                                <td class="answer fragment" data-fragment-index="1">1</td>
+                                <td class="fragment" data-fragment-index="1">1</td>
+                                <td class="fragment" data-fragment-index="1">1</td>
+                                <td class="fragment" data-fragment-index="1">1</td>
+                            </tr>
+                            <tr>
+                                <th>o</th>
+                                <td>0</td>
+                                <td class="fragment" data-fragment-index="2">1</td>
+                                <td class="fragment" data-fragment-index="2" style="border: 2px solid #64b5f6;">1</td>
+                                <td class="fragment" data-fragment-index="2">1</td>
+                                <td class="fragment" data-fragment-index="2">1</td>
+                            </tr>
+                            <tr>
+                                <th>s</th>
+                                <td>0</td>
+                                <td class="fragment" data-fragment-index="3">1</td>
+                                <td class="fragment" data-fragment-index="3">1</td>
+                                <td class="answer fragment" data-fragment-index="3">2</td>
+                                <td class="fragment" data-fragment-index="3">2</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td>0</td>
+                                <td class="fragment" data-fragment-index="4">1</td>
+                                <td class="fragment" data-fragment-index="4">1</td>
+                                <td class="fragment" data-fragment-index="4">2</td>
+                                <td class="answer fragment" data-fragment-index="4">3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="fragment" data-fragment-index="5"
+                        style="display: flex; justify-content: center; align-items: center; gap: 25px; margin: 30px 0;">
+
+                        <div>
+                            <h3><mark>1</mark></h3>
+                            <code>f</code>
+                        </div>
+
+                        <span>→</span>
+
+                        <div>
+                            <h3 style="color: #64b5f6;">1</h3>
+                            <code>f</code>
+                            <p style="font-size: .6em;">Пропуск</p>
+                        </div>
+
+                        <span>→</span>
+
+                        <div>
+                            <h3><mark>2</mark></h3>
+                            <code>fs</code>
+                        </div>
+
+                        <span>→</span>
+
+                        <div>
+                            <h3><mark>3</mark></h3>
+                            <code>fsh</code>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Где находится ответ?</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Подстрока</h3>
+
+                            <table class="string-table">
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>0</td>
+                                        <td class="answer">2</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p>Максимум всей таблицы</p>
+
+                            <h2><mark>2</mark></h2>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Подпоследовательность</h3>
+
+                            <table class="string-table">
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>1</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td class="answer">2</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p>Последняя ячейка</p>
+
+                            <h2><mark>2</mark></h2>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        <code>dp[n][m]</code> описывает обе строки целиком
+                    </div>
+
+                    <p class="fragment">
+                        Добавление новых символов не может уменьшить длину LCS:
+                        их всегда можно пропустить
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Как восстановить подпоследовательность?</h2>
+
+                    <p>Начинаем с правой нижней ячейки</p>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Совпадение</h3>
+
+                            <table class="string-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="answer">2</td>
+                                        <td>·</td>
+                                    </tr>
+                                    <tr>
+                                        <td>·</td>
+                                        <td class="answer">3</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h2>↖</h2>
+
+                            <p>Сохраняем символ</p>
+                            <p>Двигаемся по диагонали</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Несовпадение</h3>
+
+                            <table class="string-table">
+                                <tbody>
+                                    <tr>
+                                        <td>·</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="answer">2</td>
+                                        <td class="answer">2</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h2>←</h2>
+
+                            <p>Не сохраняем символ</p>
+                            <p>Переходим к большему соседу</p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        При равенстве верхнего и левого соседей
+                        можно выбрать любое из двух направлений
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Восстановим LCS: fosh и fish</h2>
+
+                    <table class="string-table">
+                        <thead>
+                            <tr>
+                                <th>↓ / →</th>
+                                <th>∅</th>
+                                <th>f</th>
+                                <th>i</th>
+                                <th>s</th>
+                                <th>h</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>∅</th>
+                                <td class="fragment highlight-current-blue" data-fragment-index="5">0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <th>f</th>
+                                <td>0</td>
+                                <td class="answer fragment highlight-current-blue" data-fragment-index="4">1</td>
+                                <td class="fragment highlight-current-blue" data-fragment-index="3">1</td>
+                                <td>1</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <th>o</th>
+                                <td>0</td>
+                                <td>1</td>
+                                <td class="fragment highlight-current-blue" data-fragment-index="2">1</td>
+                                <td>1</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <th>s</th>
+                                <td>0</td>
+                                <td>1</td>
+                                <td>1</td>
+                                <td class="answer fragment highlight-current-blue" data-fragment-index="1">2</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <th>h</th>
+                                <td>0</td>
+                                <td>1</td>
+                                <td>1</td>
+                                <td>2</td>
+                                <td class="answer fragment highlight-current-blue" data-fragment-index="0">3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; justify-content: center; gap: 20px; margin: 25px 0;">
+                        <div class="fragment" data-fragment-index="0">
+                            <mark>h</mark>
+                        </div>
+
+                        <div class="fragment" data-fragment-index="1">
+                            → <mark>s</mark>
+                        </div>
+
+                        <div class="fragment" data-fragment-index="2">
+                            → ↑
+                        </div>
+
+                        <div class="fragment" data-fragment-index="3">
+                            → ←
+                        </div>
+
+                        <div class="fragment" data-fragment-index="4">
+                            → <mark>f</mark>
+                        </div>
+                    </div>
+
+                    <div class="fragment" data-fragment-index="6">
+                        <p>Собрали символы в обратном порядке</p>
+
+                        <h3>
+                            hsf → <mark>fsh</mark>
+                        </h3>
+                    </div>
+
+                    <div class="opinion fragment" data-fragment-index="7">
+                        Ответ: fsh, длина 3
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Всегда ли LCS единственная?</h2>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8;">
+                        a b c<br>
+                        a c b
+                    </div>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                <mark>a b</mark> c<br>
+                                <mark>a</mark> c <mark>b</mark>
+                            </div>
+
+                            <h3><mark>ab</mark></h3>
+                            <p>Длина: 2</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                <mark>a</mark> b <mark>c</mark><br>
+                                <mark>a c</mark> b
+                            </div>
+
+                            <h3><mark>ac</mark></h3>
+                            <p>Длина: 2</p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Максимальная длина определена однозначно,
+                        но оптимальных подпоследовательностей может быть несколько
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Наибольшая общая подпоследовательность: алгоритм</h2>
+
+                    <div class="timeline">
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">
+                                Создаём таблицу размером
+                                <code>(n + 1) × (m + 1)</code>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">
+                                Заполняем первую строку и первый столбец нулями
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">
+                                Символы равны:
+                                <mark>диагональ + 1</mark>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">4</div>
+                            <div class="timeline-content">
+                                Символы различны:
+                                <mark>max(сверху, слева)</mark>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">5</div>
+                            <div class="timeline-content">
+                                Получаем длину из
+                                <code>dp[n][m]</code>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item fragment">
+                            <div class="timeline-marker">6</div>
+                            <div class="timeline-content">
+                                При необходимости восстанавливаем подпоследовательность
+                                обратным проходом
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Сложность алгоритма</h2>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Время</h3>
+
+                            <h2><mark>O(n · m)</mark></h2>
+
+                            <p>n × m состояний</p>
+                            <p>O(1) на вычисление каждого</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Память</h3>
+
+                            <h2><mark>O(n · m)</mark></h2>
+
+                            <p>Двумерная таблица</p>
+                            <p>Позволяет восстановить ответ</p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Какие ячейки необходимы для вычисления следующего состояния?
+                    </div>
+
+                    <div class="fragment">
+                        <p>
+                            Предыдущая строка и уже вычисленная часть текущей строки
+                        </p>
+
+                        <p>
+                            Если нужна только длина, память можно сократить
+                            до <mark>O(min(n, m))</mark>
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Сравним два алгоритма</h2>
+
+                    <table style="font-size: .75em;">
+                        <thead>
+                            <tr>
+                                <th>Критерий</th>
+                                <th>Подстрока</th>
+                                <th>Подпоследовательность</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>Пропуски</td>
+                                <td>Нет</td>
+                                <td>Да</td>
+                            </tr>
+
+                            <tr class="fragment">
+                                <td>Состояние</td>
+                                <td>Общее окончание префиксов</td>
+                                <td>Лучший результат для префиксов</td>
+                            </tr>
+
+                            <tr class="fragment">
+                                <td>Совпадение</td>
+                                <td>↖ + 1</td>
+                                <td>↖ + 1</td>
+                            </tr>
+
+                            <tr class="fragment">
+                                <td>Несовпадение</td>
+                                <td>0</td>
+                                <td>max(↑, ←)</td>
+                            </tr>
+
+                            <tr class="fragment">
+                                <td>Ответ</td>
+                                <td>max(dp)</td>
+                                <td>dp[n][m]</td>
+                            </tr>
+
+                            <tr class="fragment">
+                                <td>Восстановление</td>
+                                <td>Срез строки</td>
+                                <td>Обратный проход</td>
+                            </tr>
+
+                            <tr class="fragment">
+                                <td>Время</td>
+                                <td>O(n · m)</td>
+                                <td>O(n · m)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="opinion fragment">
+                        Изменение смысла состояния приводит
+                        к изменению перехода и способа получения ответа
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Вернёмся к исправлению опечаток</h2>
+
+                    <p>Введённое слово: <code>fosh</code></p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Слово</th>
+                                <th>Подстрока</th>
+                                <th>Подпоследовательность</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>fish</td>
+                                <td>sh (2)</td>
+                                <td><mark>fsh (3)</mark></td>
+                            </tr>
+
+                            <tr>
+                                <td>fort</td>
+                                <td>fo (2)</td>
+                                <td>fo (2)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="fragment"
+                        style="border: 2px solid #777; border-radius: 12px; padding: 20px; width: 65%; margin: 35px auto; text-align: left;">
+                        🔍 &nbsp; fosh
+
+                        <hr>
+
+                        <p style="font-size: .8em;">
+                            Возможно, вы имели в виду:
+                            <mark>fish</mark>?
+                        </p>
+                    </div>
+
+                    <div class="opinion fragment">
+                        LCS позволяет учитывать совпадения,
+                        разделённые ошибочными символами
+                    </div>
+
+                    <p class="fragment" style="font-size: .7em; opacity: .7;">
+                        В реальных системах исправления опечаток также используют
+                        расстояние Левенштейна, частотность слов и контекст
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Практика: найдём LCS</h2>
+
+                    <p>Реализуем алгоритм самостоятельно</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Строка A</th>
+                                <th>Строка B</th>
+                                <th>LCS</th>
+                                <th>Длина</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>fosh</code></td>
+                                <td><code>fish</code></td>
+                                <td><code>fsh</code></td>
+                                <td>3</td>
+                            </tr>
+
+                            <tr>
+                                <td><code>abcde</code></td>
+                                <td><code>ace</code></td>
+                                <td><code>ace</code></td>
+                                <td>3</td>
+                            </tr>
+
+                            <tr>
+                                <td><code>abc</code></td>
+                                <td><code>acb</code></td>
+                                <td><code>ab</code> или <code>ac</code></td>
+                                <td>2</td>
+                            </tr>
+
+                            <tr>
+                                <td><code>abc</code></td>
+                                <td><code>cba</code></td>
+                                <td><code>a</code>, <code>b</code> или <code>c</code></td>
+                                <td>1</td>
+                            </tr>
+
+                            <tr>
+                                <td><code>abc</code></td>
+                                <td><code>xyz</code></td>
+                                <td><code>""</code></td>
+                                <td>0</td>
+                            </tr>
+
+                            <tr>
+                                <td><code>abc</code></td>
+                                <td><code>""</code></td>
+                                <td><code>""</code></td>
+                                <td>0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="opinion fragment">
+                        Сначала находим длину, затем добавляем восстановление ответа
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Проверим понимание</h2>
+
+                    <div style="font-family: monospace; font-size: 1.8em; line-height: 1.8; margin: 25px;">
+                        a b c d e f<br>
+                        a x c y e z
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">
+                                Чему равна длина общей подстроки?
+                                <span class="fragment"><mark>1</mark></span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">
+                                Чему равна длина общей подпоследовательности?
+                                <span class="fragment"><mark>3</mark></span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">
+                                Как выглядит LCS?
+                                <span class="fragment"><mark>ace</mark></span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker">4</div>
+                            <div class="timeline-content">
+                                Почему нельзя обнулять ячейку при несовпадении?
+                                <p class="fragment">
+                                    Мы потеряем ранее найденные совпадения
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section>
+
+                <section style="font-size: 70px; height: 100%; width: 100%">
+                    <div class="lesson-time">80</div>
+                    <div class="fragment">
+                        <h1 style="font-size: 1.4em;">Практика</h1>
+                        <p style="text-align: center; font-size: 0.4em; opacity: 0.5;">
+                            Решаем задачи динамическим программированием
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Задача 3: LeetCode 718 -->
+                <section>
+                    <h2>718. Maximum Length of Repeated Subarray</h2>
+
+                    <a href="https://leetcode.com/problems/maximum-length-of-repeated-subarray/description/"
+                        class="fragment">ссылка</a>
+
+                    <p class="fragment" style="font-size: 0.8em;">
+                        Найти максимальную длину общего
+                        <mark>непрерывного подмассива</mark> двух массивов
+                    </p>
+
+                    <div class="fragment"
+                        style="font-family: monospace; font-size: 1.3em; line-height: 1.8; margin: 25px;">
+                        nums1 = [1, 2, <mark>3, 2, 1</mark>]<br>
+                        nums2 = [<mark>3, 2, 1</mark>, 4, 7]
+                    </div>
+
+                    <p class="fragment">Ответ: <mark>3</mark></p>
+
+                    <div class="opinion fragment">
+                        Чем эта задача отличается от поиска общей подстроки?
+                    </div>
+                </section>
+
+                <!-- Задача 4: LeetCode 1143 -->
+                <section>
+                    <h2>1143. Longest Common Subsequence</h2>
+
+                    <a href="https://leetcode.com/problems/longest-common-subsequence/description/"
+                        class="fragment">ссылка</a>
+
+                    <p class="fragment" style="font-size: 0.8em;">
+                        Найти длину наибольшей общей подпоследовательности
+                        двух строк. <mark>Пропуски разрешены</mark>
+                    </p>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                <mark>a</mark>b<mark>c</mark>d<mark>e</mark><br>
+                                <mark>ace</mark>
+                            </div>
+                            <p>Ответ: <mark>3</mark></p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <div style="font-family: monospace; font-size: 1.5em; line-height: 1.8;">
+                                <mark>f</mark>o<mark>sh</mark><br>
+                                <mark>f</mark>i<mark>sh</mark>
+                            </div>
+                            <p>Ответ: <mark>3</mark></p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Как изменится переход при несовпадении символов?
+                    </div>
+                </section>
+
+                <!-- Задача 5: LeetCode 70 -->
+                <section>
+                    <h2>70. Climbing Stairs</h2>
+
+                    <a href="https://leetcode.com/problems/climbing-stairs/description/" class="fragment">ссылка</a>
+
+                    <p class="fragment" style="font-size: 0.8em;">
+                        Сколько существует способов подняться на
+                        <code>n</code> ступеней, делая 1 или 2 шага за раз?
+                    </p>
+
+                    <div class="compare" style="margin-top: 0.5em;">
+                        <div class="compare-block fragment">
+                            <h3>n = 2</h3>
+                            <p>1 + 1</p>
+                            <p>2</p>
+                            <h3><mark>2 способа</mark></h3>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>n = 3</h3>
+                            <p>1 + 1 + 1</p>
+                            <p>1 + 2</p>
+                            <p>2 + 1</p>
+                            <h3><mark>3 способа</mark></h3>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Обязательно ли динамическое программирование
+                        требует двумерной таблицы?
+                    </div>
+                </section>
+
+                <!-- Задача 6: LeetCode 198 -->
+                <section>
+                    <h2>198. House Robber</h2>
+
+                    <a href="https://leetcode.com/problems/house-robber/description/" class="fragment">ссылка</a>
+
+                    <p class="fragment" style="font-size: 0.8em;">
+                        Найти максимальную сумму денег, которую можно украсть,
+                        не посещая два соседних дома
+                    </p>
+
+                    <div class="fragment" style="display: flex; justify-content: center; gap: 15px; margin: 35px 0;">
+
+                        <div style="padding: 15px; border: 2px solid #e7ad52; border-radius: 8px;">
+                            🏠<br><mark>2</mark>
+                        </div>
+
+                        <div style="padding: 15px; border: 2px solid #777; border-radius: 8px; opacity: .4;">
+                            🏠<br>7
+                        </div>
+
+                        <div style="padding: 15px; border: 2px solid #e7ad52; border-radius: 8px;">
+                            🏠<br><mark>9</mark>
+                        </div>
+
+                        <div style="padding: 15px; border: 2px solid #777; border-radius: 8px; opacity: .4;">
+                            🏠<br>3
+                        </div>
+
+                        <div style="padding: 15px; border: 2px solid #e7ad52; border-radius: 8px;">
+                            🏠<br><mark>1</mark>
+                        </div>
+                    </div>
+
+                    <p class="fragment">Ответ: 2 + 9 + 1 = <mark>12</mark></p>
+
+                    <div class="opinion fragment">
+                        Для каждого дома есть два варианта: взять или пропустить
+                    </div>
+                </section>
+
+                <!-- Задача 7: LeetCode 416 -->
+                <section>
+                    <h2>416. Partition Equal Subset Sum</h2>
+
+                    <a href="https://leetcode.com/problems/partition-equal-subset-sum/description/"
+                        class="fragment">ссылка</a>
+
+                    <p class="fragment" style="font-size: 0.8em;">
+                        Можно ли разделить массив на два подмножества
+                        с <mark>одинаковой суммой элементов</mark>?
+                    </p>
+
+                    <div class="fragment" style="font-family: monospace; font-size: 1.5em;">
+                        [1, 5, 11, 5]
+                    </div>
+
+                    <div class="compare" style="margin-top: 0.5em;">
+                        <div class="compare-block fragment">
+                            <h3>Подмножество №1</h3>
+                            <p><code>[1, 5, 5]</code></p>
+                            <h3><mark>11</mark></h3>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Подмножество №2</h3>
+                            <p><code>[11]</code></p>
+                            <h3><mark>11</mark></h3>
+                        </div>
+                    </div>
+
+                    <p class="fragment">Ответ: <mark>True</mark></p>
+
+                    <div class="opinion fragment">
+                        Как свести эту задачу к задаче о рюкзаке?
+                    </div>
+                </section>
+
+            </section>
+            <section>
+
+                <!-- Подведение итогов -->
+                <section>
+                    <h2>Подведём итоги</h2>
+
+                    <ul style="font-size: 0.85em; line-height: 1.8;">
+                        <li class="fragment">
+                            <mark>Динамическое программирование</mark> — решение задачи
+                            через сохранение и переиспользование решений подзадач
+                        </li>
+                        <li class="fragment">
+                            <mark>Состояние</mark> определяет, какую информацию мы храним
+                        </li>
+                        <li class="fragment">
+                            <mark>Начальные условия</mark> задают ответы для простейших подзадач
+                        </li>
+                        <li class="fragment">
+                            <mark>Формула перехода</mark> связывает текущее состояние
+                            с уже вычисленными
+                        </li>
+                        <li class="fragment">
+                            <mark>Порядок вычислений</mark> гарантирует,
+                            что необходимые состояния уже известны
+                        </li>
+                        <li class="fragment">
+                            Способ получения ответа зависит от смысла состояния
+                        </li>
+                    </ul>
+
+                    <div class="opinion fragment">
+                        Главное в динамическом программировании — не заполнение таблицы,
+                        а правильное определение состояния и переходов
+                    </div>
+                </section>
+
+                <!-- Домашнее задание -->
+                <section>
+                    <h2>Домашнее задание</h2>
+
+                    <div class="fragment" style="font-size: 0.85em;">
+                        <h3>📖 Теория</h3>
+
+                        <ul>
+                            <li>«Грокаем алгоритмы» — глава 9</li>
+                            <li>Выполнить упражнения 9.2 и 9.3</li>
+                        </ul>
+                    </div>
+
+                    <hr class="fragment">
+
+                    <div class="fragment" style="font-size: 0.85em;">
+                        <h3>💻 Практика</h3>
+
+                        <p>
+                            <a href="https://leetcode.com/problems/min-cost-climbing-stairs/description/">
+                                746. Min Cost Climbing Stairs
+                            </a>
+                        </p>
+
+                        <p>
+                            Найти минимальную стоимость подъёма по лестнице,
+                            если можно подниматься на 1 или 2 ступени за раз
+                        </p>
+
+                        <div class="compare">
+                            <div class="compare-block">
+                                <p><code>cost = [10, 15, 20]</code></p>
+                                <p>Ответ: <mark>15</mark></p>
+                            </div>
+
+                            <div class="compare-block">
+                                <p><code>cost = [1, 100, 1, 1]</code></p>
+                                <p>Ответ: <mark>2</mark></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Перед написанием кода определить состояние,
+                        начальные условия, формулу перехода и способ получения ответа
+                    </div>
+                </section>
+
+            </section>
+        </div>
+    </div>
+    <script src="/utils/lib/js/head.min.js"></script>
+    <script src="/utils/js/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            dependencies: [
+                { src: '/utils/lib/js/classList.js', condition: function () { return !document.body.classList; } },
+                { src: '/utils/plugin/markdown/marked.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/markdown/markdown.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } },
+                { src: '/utils/plugin/zoom-js/zoom.js', async: true },
+                { src: '/utils/plugin/notes/notes.js', async: true }
+            ]
+        });
+        Reveal.configure({ slideNumber: 'c/t' });
+    </script>
+</body>
+
+</html>

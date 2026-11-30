@@ -1,0 +1,38 @@
+/* Размеры содержательных слайдов — как в занятии 41.
+   Специфичность .reveal нужна, чтобы правила не перекрывал reset Reveal. */
+.reveal h2 { font-size: 1.4em; }
+.reveal p, .reveal .opinion { font-size: .8em; }
+.reveal .schedule, .reveal .load-row, .reveal .choice-tree,
+.reveal .dp-table, .reveal .dependency { font-size: .8em; }
+
+/* Только схемы: типографика и общие компоненты остаются из custom-base.css. */
+.schedule { margin: 1.2em 1em 0.7em 0; }
+.schedule-row, .axis { display:grid; grid-template-columns: 180px 1fr; gap: 15px; align-items:center; }
+.schedule-row { margin: 9px 0; text-align:left; }
+.schedule-row > div { position:relative; height:38px; background:repeating-linear-gradient(90deg, transparent 0,transparent calc(25% - 1px),#555 calc(25% - 1px),#555 25%); }
+.schedule-row b { position:absolute; height:36px; box-sizing:border-box; background:#484848; border:1px solid #999; border-radius:4px; text-align:center; line-height:36px; font-weight:normal; }
+.schedule-row b.chosen { background:#31533b; border-color:#81c784; }
+.axis { margin-bottom:18px; }
+.axis > div { position:relative; height:25px; }
+.axis b { position:absolute; transform:translateX(-50%); font-weight:normal; }
+.load-row { display:grid; grid-template-columns:150px 1fr; gap:15px; align-items:center; margin:1em 0;  }
+.load-bar { display:flex; height:64px; border:1px solid #888; border-radius:5px; overflow:hidden; background:#292929; }
+.load-bar > div { display:flex; align-items:center; justify-content:center; box-sizing:border-box; border-right:2px solid #222; }
+.load-0 { background:#4c5664; }
+.load-1 { background:#395846; }
+.choice-tree { border:1px solid #666; border-radius:8px; padding:.6em; margin:.7em 0; }
+.choice-tree > div { padding:.25em; }
+.reveal .dp-table { width:100%;  margin:.5em auto; table-layout:fixed; }
+.reveal .dp-table th, .reveal .dp-table td { text-align:center; padding:.2em .15em; border:1px solid #666; }
+.reveal .dp-table th:first-child { width:250px; text-align:left; }
+.reveal .dp-table td.answer { background:#31533b; color:#c8e6c9; }
+.reveal .dp-table td.source { background:#625221; color:#ffe082; }
+.dependency { display:grid; grid-template-columns:1fr 1fr; gap:.6em; margin:.7em 0;  }
+.dependency-input { border:1px solid #ffd54f; border-radius:8px; padding:.6em; }
+.dependency-arrow { grid-column:1 / -1;  }
+.dependency-result { grid-column:1 / -1; border:1px solid #81c784; border-radius:8px; padding:.5em; }
+
+/* Таблицы состояний для двух строк; тот же размер, что у таблиц рюкзака. */
+.reveal .string-table { font-size:.8em; margin:.6em auto; }
+.reveal .string-table th, .reveal .string-table td { border:1px solid #666; padding:.22em .7em; text-align:center; }
+.reveal .string-table .answer { background:#31533b; color:#c8e6c9; }
