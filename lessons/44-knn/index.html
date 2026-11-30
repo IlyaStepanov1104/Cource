@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Алгоритм k ближайших соседей</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+        name="viewport" />
+    <link href="/utils/css/reveal.css" rel="stylesheet" />
+    <link href="/utils/lib/css/animate.css" rel="stylesheet" />
+    <link href="/utils/css/theme/night.css" id="theme" rel="stylesheet" />
+    <link href="/utils/lib/css/zenburn.css" rel="stylesheet" />
+    <link href="/utils/css/custom-base.css" rel="stylesheet" />
+    <link href="css-custom/custom.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/utils/vendor/katex/katex.min.css" />
+    <script defer src="/utils/vendor/katex/katex.min.js"></script>
+    <script defer src="/utils/vendor/katex/contrib/auto-render.min.js"></script>
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? '/utils/css/print/pdf.css'
+            : '/utils/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section>
+                <h1 class="animated">K ближайших соседей</h1>
+                <p style="opacity:.5">Классификация · регрессия · машинное обучение</p>
+            </section>
+
+            <section>
+                <section>
+                    <!-- lesson-time: 0 -->
+                    <h2>746. Min Cost Climbing Stairs</h2>
+
+                    <a href="https://leetcode.com/problems/min-cost-climbing-stairs/description/">
+                        ссылка
+                    </a>
+
+                    <p class="fragment" style="font-size: 0.85em;">
+                        Найти минимальную стоимость подъёма по лестнице,
+                        делая 1 или 2 шага за раз
+                    </p>
+
+                    <p class="fragment">
+                        <code>cost = [10, 15, 20]</code>
+                    </p>
+
+                    <div class="fragment"
+                        style="display: flex; justify-content: center; align-items: flex-end; gap: 8px; height: 230px;">
+
+                        <div style="width: 110px; height: 65px; border: 2px solid #777; padding: 10px;">
+                            10
+                        </div>
+
+                        <div
+                            style="width: 110px; height: 110px; border: 2px solid #80c080; background: rgba(128,192,128,.15); padding: 10px;">
+                            <mark>15</mark>
+                        </div>
+
+                        <div style="width: 110px; height: 155px; border: 2px solid #777; padding: 10px;">
+                            20
+                        </div>
+
+                        <div style="width: 110px; height: 200px; border: 2px solid #80c080; padding: 10px;">
+                            Финиш
+                        </div>
+
+                    </div>
+
+                    <p class="fragment">
+                        Оптимальный маршрут: ступень 1 → финиш
+                    </p>
+
+                    <h3 class="fragment">
+                        Ответ: <mark>15</mark>
+                    </h3>
+                </section>
+
+                <section>
+                    <h2>70 и 746: в чём разница?</h2>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>70. Climbing Stairs</h3>
+
+                            <p>Количество способов</p>
+
+                            <p style="font-size: 0.75em;">
+                                <code>dp[i]</code> — количество способов
+                                добраться до позиции i
+                            </p>
+
+                            <p>
+                                <code>dp[0] = 1</code><br>
+                                <code>dp[1] = 1</code>
+                            </p>
+
+                            <p>
+                                <code>dp[i-1] + dp[i-2]</code>
+                            </p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>746. Min Cost Climbing Stairs</h3>
+
+                            <p>Минимальная стоимость</p>
+
+                            <p style="font-size: 0.75em;">
+                                <code>dp[i]</code> — минимальная стоимость
+                                достижения позиции i
+                            </p>
+
+                            <p>
+                                <code>dp[0] = 0</code><br>
+                                <code>dp[1] = 0</code>
+                            </p>
+
+                            <p style="font-size: 0.75em;">
+                                <code>min(dp[i-1] + cost[i-1],</code><br>
+                                <code>dp[i-2] + cost[i-2])</code>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Одинаковая структура подзадач,
+                        но разные состояния, начальные условия и переходы
+                    </div>
+                </section>
+
+                <section>
+                    <h2>746. Проверяем переход</h2>
+
+                    <p>
+                        <code>cost = [10, 15, 20]</code>
+                    </p>
+
+                    <table style="margin: 30px auto;">
+                        <thead>
+                            <tr>
+                                <th>Позиция</th>
+                                <th>0</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>3 (финиш)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>cost</th>
+                                <td>10</td>
+                                <td>15</td>
+                                <td>20</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <th>dp</th>
+                                <td class="fragment" data-fragment-index="1">0</td>
+                                <td class="fragment" data-fragment-index="1">0</td>
+                                <td class="fragment" data-fragment-index="2">10</td>
+                                <td class="answer fragment" data-fragment-index="3">15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="font-size: 0.8em;">
+                        <p class="fragment" data-fragment-index="1">
+                            Начинаем с позиции 0 или 1 бесплатно
+                        </p>
+
+                        <p class="fragment" data-fragment-index="2">
+                            <code>dp[2] = min(0 + 15, 0 + 10) = 10</code>
+                        </p>
+
+                        <p class="fragment" data-fragment-index="3">
+                            <code>dp[3] = min(10 + 20, 0 + 15) = 15</code>
+                        </p>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Почему размер массива dp на единицу больше размера cost?
+                    </div>
+
+                    <p class="fragment" style="font-size: 0.8em;">
+                        Финиш находится за последней ступенью
+                        и не имеет собственной стоимости
+                    </p>
+                </section>
+
+                <section>
+                    <h2>746. Проверяем реализацию</h2>
+
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def minCostClimbingStairs(cost: list[int]) -> int:
+    n = len(cost)
+    dp = [0] * (n + 1)
+
+    for i in range(2, n + 1):
+        dp[i] = min(
+            dp[i - 1] + cost[i - 1],
+            dp[i - 2] + cost[i - 2]
+        )
+
+    return dp[n]</code></pre>
+                    </div>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Время</h3>
+                            <h2><mark>\(O(n)\)</mark></h2>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Память</h3>
+                            <h2><mark>\(O(n)\)</mark></h2>
+                        </div>
+                    </div>
+
+                    <div class="opinion fragment">
+                        Какие элементы массива dp необходимы
+                        для вычисления следующего значения?
+                    </div>
+                </section>
+
+                <section>
+                    <h2>746. Оптимизируем память</h2>
+
+                    <div
+                        style="display: flex; justify-content: center; align-items: center; gap: 15px; margin: 30px 0;">
+
+                        <div style="border: 2px solid #777; padding: 15px; opacity: .25;">
+                            dp[i-3]
+                        </div>
+
+                        <div style="border: 2px solid #64b5f6; padding: 15px;">
+                            dp[i-2]
+                        </div>
+
+                        <div style="border: 2px solid #64b5f6; padding: 15px;">
+                            dp[i-1]
+                        </div>
+
+                        <span>→</span>
+
+                        <div style="border: 2px solid #80c080; padding: 15px;">
+                            dp[i]
+                        </div>
+
+                    </div>
+
+                    <p class="fragment">
+                        Достаточно хранить два предыдущих значения
+                    </p>
+
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def minCostClimbingStairs(cost: list[int]) -> int:
+    prev2, prev1 = 0, 0
+
+    for i in range(2, len(cost) + 1):
+        curr = min(
+            prev1 + cost[i - 1],
+            prev2 + cost[i - 2]
+        )
+
+        prev2, prev1 = prev1, curr
+
+    return prev1</code></pre>
+                    </div>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Время</h3>
+                            <h2><mark>\(O(n)\)</mark></h2>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Дополнительная память</h3>
+                            <h2><mark>\(O(1)\)</mark></h2>
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+
+            <section>
+                <section>
+                    <!-- lesson-time: 6 -->
+                    <h1>Классификация</h1>
+                </section>
+                <section>
+                    <h2>Определяем неизвестный фрукт</h2>
+
+                    <p>Известны размер и цвет кожуры фруктов</p>
+
+                    <svg viewBox="0 0 580 390" style="width:50%;max-height:420px" xmlns="http://www.w3.org/2000/svg">
+
+                        <path d="M65 20 V340 H550" stroke="#aaa" fill="none" stroke-width="2" />
+
+                        <g fill="#ddd" font-size="17">
+                            <text x="300" y="380">Размер →</text>
+                            <text x="15" y="18">Цвет ↑</text>
+                        </g>
+
+                        <!-- Апельсины -->
+                        <g fill="#f5a623">
+                            <circle cx="125" cy="300" r="13" />
+                            <circle cx="185" cy="260" r="13" />
+                            <circle cx="245" cy="220" r="13" />
+                            <circle cx="185" cy="220" r="13" />
+                            <circle cx="305" cy="220" r="13" />
+                        </g>
+
+                        <g fill="#222" font-size="14" text-anchor="middle">
+                            <text x="125" y="305">A</text>
+                            <text x="185" y="265">A</text>
+                            <text x="245" y="225">A</text>
+                            <text x="185" y="225">A</text>
+                            <text x="305" y="225">A</text>
+                        </g>
+
+                        <!-- Грейпфруты -->
+                        <g fill="#ed6684">
+                            <circle cx="365" cy="140" r="13" />
+                            <circle cx="425" cy="180" r="13" />
+                            <circle cx="425" cy="100" r="13" />
+                            <circle cx="485" cy="140" r="13" />
+                            <circle cx="485" cy="60" r="13" />
+                        </g>
+
+                        <g fill="#222" font-size="14" text-anchor="middle">
+                            <text x="365" y="145">G</text>
+                            <text x="425" y="185">G</text>
+                            <text x="425" y="105">G</text>
+                            <text x="485" y="145">G</text>
+                            <text x="485" y="65">G</text>
+                        </g>
+
+                        <!-- Неизвестный фрукт -->
+                        <g class="fragment" data-fragment-index="1">
+                            <circle cx="220" cy="260" r="15" fill="#eee" />
+                            <text x="220" y="266" text-anchor="middle" fill="#222" font-size="20">?</text>
+                        </g>
+
+                        <!-- Выделение кластера -->
+                        <g class="fragment" data-fragment-index="2">
+                            <ellipse cx="215" cy="255" rx="125" ry="65" transform="rotate(-20 215 255)" fill="#f5a623"
+                                fill-opacity=".08" stroke="#f5a623" stroke-width="2" stroke-dasharray="7 5" />
+                        </g>
+
+                    </svg>
+
+                    <p style="font-size:.65em">
+                        🟠 A — апельсин &nbsp; 🔴 G — грейпфрут
+                    </p>
+
+                    <div class="opinion fragment" data-fragment-index="1">
+                        К какому классу относится неизвестный фрукт?
+                    </div>
+
+                    <p class="fragment" data-fragment-index="2">
+                        Фрукт находится среди апельсинов → <mark>апельсин</mark>
+                    </p>
+                </section>
+
+                <section>
+                    <h2>А если фрукт расположен здесь?</h2>
+
+                    <p>Те же признаки, но другой неизвестный фрукт</p>
+
+                    <svg viewBox="0 0 580 390" style="width:50%;max-height:420px" xmlns="http://www.w3.org/2000/svg">
+
+                        <path d="M65 20 V340 H550" stroke="#aaa" fill="none" stroke-width="2" />
+
+                        <g fill="#ddd" font-size="17">
+                            <text x="300" y="380">Размер →</text>
+                            <text x="15" y="18">Цвет ↑</text>
+                        </g>
+
+                        <!-- Апельсины -->
+                        <g fill="#f5a623">
+                            <circle cx="125" cy="300" r="13" />
+                            <circle cx="185" cy="260" r="13" />
+                            <circle cx="245" cy="220" r="13" />
+                            <circle cx="185" cy="220" r="13" />
+                            <circle cx="305" cy="220" r="13" />
+                        </g>
+
+                        <g fill="#222" font-size="14" text-anchor="middle">
+                            <text x="125" y="305">A</text>
+                            <text x="185" y="265">A</text>
+                            <text x="245" y="225">A</text>
+                            <text x="185" y="225">A</text>
+                            <text x="305" y="225">A</text>
+                        </g>
+
+                        <!-- Грейпфруты -->
+                        <g fill="#ed6684">
+                            <circle cx="365" cy="140" r="13" />
+                            <circle cx="425" cy="180" r="13" />
+                            <circle cx="425" cy="100" r="13" />
+                            <circle cx="485" cy="140" r="13" />
+                            <circle cx="485" cy="60" r="13" />
+                        </g>
+
+                        <g fill="#222" font-size="14" text-anchor="middle">
+                            <text x="365" y="145">G</text>
+                            <text x="425" y="185">G</text>
+                            <text x="425" y="105">G</text>
+                            <text x="485" y="145">G</text>
+                            <text x="485" y="65">G</text>
+                        </g>
+
+                        <!-- Неизвестный фрукт -->
+                        <g class="fragment" data-fragment-index="1">
+                            <circle cx="440" cy="135" r="15" fill="#eee" />
+                            <text x="440" y="141" text-anchor="middle" fill="#222" font-size="20">?</text>
+                        </g>
+
+                        <!-- Выделение кластера -->
+                        <g class="fragment" data-fragment-index="2">
+                            <ellipse cx="435" cy="120" rx="105" ry="70" transform="rotate(-40 435 120)" fill="#ed6684"
+                                fill-opacity=".08" stroke="#ed6684" stroke-width="2" stroke-dasharray="7 5" />
+                        </g>
+
+                    </svg>
+
+                    <p style="font-size:.65em">
+                        🟠 A — апельсин &nbsp; 🔴 G — грейпфрут
+                    </p>
+
+                    <div class="opinion fragment" data-fragment-index="1">
+                        К какому классу относится неизвестный фрукт?
+                    </div>
+
+                    <p class="fragment" data-fragment-index="2">
+                        Фрукт находится среди грейпфрутов → <mark>грейпфрут</mark>
+                    </p>
+
+                    <p class="fragment" style="font-size:.8em;">
+                        А что, если неизвестный фрукт окажется между двумя группами?
+                    </p>
+                </section>
+                <!-- lesson-time: 9 -->
+                <section>
+                    <h2>Апельсин или грейпфрут?</h2>
+                    <p>Известны размер и цвет кожуры фруктов</p><svg viewBox="0 0 580 390"
+                        style="width:50%;max-height:420px" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M65 20 V340 H550" stroke="#aaa" fill="none" stroke-width="2" />
+                        <g fill="#ddd" font-size="17"><text x="300" y="380">Размер →</text><text x="15" y="18">Цвет
+                                ↑</text></g>
+                        <circle cx="125" cy="300" r="13" fill="#f5a623" /><text x="125" y="305" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="185" cy="260" r="13" fill="#f5a623" /><text x="185" y="265" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="245" cy="220" r="13" fill="#f5a623" /><text x="245" y="225" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="185" cy="220" r="13" fill="#f5a623" /><text x="185" y="225" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="305" cy="220" r="13" fill="#f5a623" /><text x="305" y="225" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="365" cy="140" r="13" fill="#ed6684" /><text x="365" y="145" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="425" cy="180" r="13" fill="#ed6684" /><text x="425" y="185" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="425" cy="100" r="13" fill="#ed6684" /><text x="425" y="105" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="485" cy="140" r="13" fill="#ed6684" /><text x="485" y="145" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="485" cy="60" r="13" fill="#ed6684" /><text x="485" y="65" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="305" cy="180" r="15" fill="#eee" /><text x="305" y="186" text-anchor="middle"
+                            fill="#222" font-size="20">?</text>
+                    </svg>
+                    <p style="font-size:.65em">🟠 A — апельсин &nbsp; 🔴 G — грейпфрут</p>
+                    <div class="opinion fragment">К какому классу отнести новый фрукт?</div>
+                </section>
+                <section>
+                    <h2>Посмотрим на соседей</h2>
+                    <svg viewBox="0 0 580 390" style="width:50%;max-height:420px" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M65 20 V340 H550" stroke="#aaa" fill="none" stroke-width="2" />
+                        <g fill="#ddd" font-size="17"><text x="300" y="380">Размер →</text><text x="15" y="18">Цвет
+                                ↑</text></g>
+                        <circle cx="125" cy="300" r="13" fill="#f5a623" /><text x="125" y="305" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="185" cy="260" r="13" fill="#f5a623" /><text x="185" y="265" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="245" cy="220" r="13" fill="#f5a623" /><text x="245" y="225" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="185" cy="220" r="13" fill="#f5a623" /><text x="185" y="225" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="305" cy="220" r="13" fill="#f5a623" /><text x="305" y="225" text-anchor="middle"
+                            font-size="14" fill="#222">A</text>
+                        <circle cx="365" cy="140" r="13" fill="#ed6684" /><text x="365" y="145" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="425" cy="180" r="13" fill="#ed6684" /><text x="425" y="185" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="425" cy="100" r="13" fill="#ed6684" /><text x="425" y="105" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="485" cy="140" r="13" fill="#ed6684" /><text x="485" y="145" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <circle cx="485" cy="60" r="13" fill="#ed6684" /><text x="485" y="65" text-anchor="middle"
+                            font-size="14" fill="#222">G</text>
+                        <g class="fragment" data-fragment-index="1">
+                            <path d="M305 180 L305 220" stroke="#eee" stroke-dasharray="5 4" />
+                            <circle cx="305" cy="220" r="19" stroke="#fff" fill="none" stroke-width="2" />
+                        </g>
+                        <g class="fragment" data-fragment-index="1">
+                            <path d="M305 180 L245 220" stroke="#eee" stroke-dasharray="5 4" />
+                            <circle cx="245" cy="220" r="19" stroke="#fff" fill="none" stroke-width="2" />
+                        </g>
+                        <g class="fragment" data-fragment-index="1">
+                            <path d="M305 180 L365 140" stroke="#eee" stroke-dasharray="5 4" />
+                            <circle cx="365" cy="140" r="19" stroke="#fff" fill="none" stroke-width="2" />
+                        </g>
+                        <circle cx="305" cy="180" r="15" fill="#eee" /><text x="305" y="186" text-anchor="middle"
+                            fill="#222" font-size="20">?</text>
+                    </svg>
+                    <p style="font-size:.65em">🟠 A — апельсин &nbsp; 🔴 G — грейпфрут</p>
+                    <p class="fragment">Два апельсина и один грейпфрут → <mark>апельсин</mark></p>
+                    <div class="opinion fragment">Класс определяет большинство ближайших соседей</div>
+                </section>
+                <section>
+                    <h2>Что такое классификация?</h2>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Вход</h3>
+                            <p>Размер, цвет</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Выход</h3>
+                            <p>Категория: апельсин или грейпфрут</p>
+                        </div>
+                    </div>
+                    <p class="fragment">Известные объекты имеют метки классов; у нового объекта метка неизвестна</p>
+                </section>
+            </section>
+            <section>
+                <!-- lesson-time: 12 -->
+                <section>
+                    <h2>Извлечение признаков</h2>
+                    <table style="font-size:.78em">
+                        <thead>
+                            <tr>
+                                <th>Фрукт</th>
+                                <th>Размер</th>
+                                <th>Цвет</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>A</td>
+                                <td>2</td>
+                                <td>2</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>B</td>
+                                <td>2</td>
+                                <td>1</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>C</td>
+                                <td>4</td>
+                                <td>5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">A → (2, 2), B → (2, 1), C → (4, 5)</p>
+                    <div class="opinion fragment">Признак — измеримая характеристика объекта</div>
+                </section>
+                <section>
+                    <h2>Расстояние между точками</h2>
+                    <svg viewBox="0 0 500 260" style="width:65%">
+                        <path d="M50 20 V220 H470" stroke="#aaa" fill="none" />
+                        <path d="M130 190 H370 V70 Z" stroke="#e7ad52" stroke-width="3" fill="none" />
+                        <g fill="#eee" font-size="20"><text x="90" y="210">A(1,1)</text><text x="365"
+                                y="55">B(5,3)</text><text x="240" y="215">4</text><text x="385" y="135">2</text><text
+                                x="230" y="110">d</text></g>
+                    </svg>
+                    <p class="fragment">\(d = \sqrt{4^2 + 2^2} = \sqrt{20} \approx 4{,}47\)</p>
+                    <div class="opinion fragment">Теорема Пифагора позволяет измерить расстояние</div>
+                </section>
+                <section>
+                    <h2>Евклидово расстояние</h2>
+                    <div class="math-formula">\[d(A,B) = \sqrt{\sum_{i=1}^{m}(a_i-b_i)^2}\]</div>
+                    <p>\(m\) — число признаков объекта</p>
+                    <p class="fragment">\(A=(2,2),\ B=(2,1) \Rightarrow d=1\)</p>
+                    <p class="fragment">\(A=(2,2),\ C=(4,5) \Rightarrow d=\sqrt{13}\approx 3{,}61\)</p>
+                    <div class="opinion fragment">Чем меньше расстояние, тем ближе объекты по выбранным признакам</div>
+                </section>
+                <section>
+                    <h2>Больше двух признаков</h2>
+                    <p class="fragment">Пользователь → (комедии, боевики, драмы, ужасы, мелодрамы)</p>
+                    <p class="fragment">\(A=(3,4,4,1,4)\)</p>
+                    <p class="fragment">\(B=(4,3,5,1,5)\)</p>
+                    <p class="fragment">\(d=\sqrt{1+1+1+0+1}=\) <mark>\(2\)</mark></p>
+                    <div class="opinion fragment">Формула работает в любом количестве измерений</div>
+                </section>
+                <section>
+                    <h2>Лайвкодинг: евклидово расстояние</h2>
+                    <p class="fragment">Написать функцию евклидова расстояния для двух векторов одинаковой длины</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def distance(a: list[float], b: list[float]) -&gt; float:
+    ???</code></pre>
+                    </div>
+                    <p class="fragment">distance([1, 2], [4, 6]) → 5</p>
+                </section>
+            </section>
+            <section>
+                <!-- lesson-time: 17 -->
+                <section>
+                    <h2>Алгоритм KNN</h2>
+                    <ul style="font-size:.85em;line-height:1.6">
+                        <li class="fragment">Храним объекты с известными ответами</li>
+                        <li class="fragment">Вычисляем расстояние от нового объекта до каждого известного</li>
+                        <li class="fragment">Сортируем по расстоянию</li>
+                        <li class="fragment">Берём k ближайших объектов</li>
+                        <li class="fragment">Выбираем наиболее частый класс</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Классификация вручную</h2>
+                    <table style="font-size:.78em">
+                        <thead>
+                            <tr>
+                                <th>Точка</th>
+                                <th>Класс</th>
+                                <th>Расстояние до (4,4)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>(4,3)</td>
+                                <td>A</td>
+                                <td>1</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>(5,5)</td>
+                                <td>G</td>
+                                <td>\(\sqrt{2}\)</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>(3,2)</td>
+                                <td>A</td>
+                                <td>\(\sqrt{5}\)</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>(6,4)</td>
+                                <td>G</td>
+                                <td>2</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>(2,2)</td>
+                                <td>A</td>
+                                <td>\(\sqrt{8}\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">После сортировки: A, G, G, A, A</p>
+                    <div class="opinion fragment">Какой ответ при k = 1, 3 и 5?</div>
+                    <p class="fragment">A, G, A</p>
+                </section>
+                <section>
+                    <h2>Как выбрать k?</h2>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Малое k</h3>
+                            <p>Чувствительность к шуму и отдельным ошибочным меткам</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Большое k</h3>
+                            <p>Локальные особенности могут потеряться</p>
+                        </div>
+                    </div>
+                    <p class="fragment">Подбираем k по качеству на проверочных данных</p>
+                    <div class="opinion fragment">Нечётное k уменьшает риск ничьей для двух классов, но не гарантирует
+                        её отсутствие при нескольких классах</div>
+                </section>
+                <section>
+                    <h2>Если голоса равны</h2>
+                    <p class="fragment">k = 4: A, B, A, B</p>
+                    <ul style="font-size:.85em;line-height:1.6">
+                        <li class="fragment">Заранее определить правило разрешения ничьей</li>
+                        <li class="fragment">Например, выбрать класс ближайшего из претендентов</li>
+                        <li class="fragment">При равных расстояниях использовать стабильный порядок</li>
+                    </ul>
+                    <div class="opinion fragment">Правило должно быть одинаковым для всех прогнозов</div>
+                </section>
+                <section>
+                    <h2>Лайвкодинг: поиск соседей</h2>
+                    <p class="fragment">Вернуть индексы k ближайших точек в порядке возрастания расстояния</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def nearest(points, query, k):
+    ???</code></pre>
+                    </div>
+                    <p class="fragment">points = [(0,0), (3,4), (1,1)], query = (0,0), k = 2</p>
+                    <p class="fragment">Ответ: [0, 2]</p>
+                </section>
+                <section>
+                    <h2>Лайвкодинг: классификация</h2>
+                    <p class="fragment">Использовать функцию nearest и голосование по меткам. При ничьей выбрать класс
+                        ближайшего из претендентов</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def predict_class(points, labels, query, k):
+    ???</code></pre>
+                    </div>
+                    <p class="fragment">points = [(0,0), (1,0), (3,0)], labels = ["A", "A", "B"]</p>
+                    <p class="fragment">query = (2,0), k = 3 → A</p>
+                </section>
+                <section>
+                    <h2>Сложность простого KNN</h2>
+                    <table style="font-size:.78em">
+                        <thead>
+                            <tr>
+                                <th>Этап</th>
+                                <th>Сложность</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>Расстояния</td>
+                                <td>\(O(n\cdot d)\)</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Сортировка</td>
+                                <td>\(O(n \log n)\)</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Голосование</td>
+                                <td>\(O(k)\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">n — число объектов, d — число признаков</p>
+                    <p class="fragment">Хранение данных: \(O(n\cdot d)\), список расстояний: \(O(n)\)</p>
+                    <div class="opinion fragment">KNN хранит примеры и выполняет основную работу при прогнозировании
+                    </div>
+                    <p class="fragment">Итого на один прогноз: \(O(nd + n\log n + k) = O(nd + n\log n)\), так как \(k
+                        \le n\).</p>
+                </section>
+            </section>
+            <section>
+                <!-- lesson-time: 24 -->
+                <section>
+                    <h2>Рекомендательная система Netflix</h2>
+                    <p class="fragment">Пользователи с похожими вкусами располагаются близко в пространстве признаков
+                    </p>
+                    <table style="font-size:.78em">
+                        <thead>
+                            <tr>
+                                <th>Пользователь</th>
+                                <th>Комедии</th>
+                                <th>Боевики</th>
+                                <th>Драмы</th>
+                                <th>Ужасы</th>
+                                <th>Мелодрамы</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>Боб</td>
+                                <td>3</td>
+                                <td>4</td>
+                                <td>4</td>
+                                <td>1</td>
+                                <td>4</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Джастин</td>
+                                <td>4</td>
+                                <td>3</td>
+                                <td>5</td>
+                                <td>1</td>
+                                <td>5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">Расстояние: \(d=2\)</p>
+                    <div class="opinion fragment">Расстояние 2 описывает различие вкусов Боба и Джастина. Это ещё не
+                        прогноз оценки фильма.</div>
+                </section>
+                <section>
+                    <h2>Что хотим предсказать?</h2>
+                    <p>Боб ещё не смотрел фильм «Орбита». Какую оценку он мог бы ему поставить по шкале от 1 до 5?</p>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>По чему сравниваем</h3>
+                            <p>По пяти жанровым предпочтениям из предыдущей таблицы.</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Что предсказываем</h3>
+                            <p>Оценку одного конкретного фильма, которую Боб пока не поставил.</p>
+                        </div>
+                    </div>
+                    <p class="fragment">Найдём \(k=5\) ближайших к Бобу пользователей среди тех, кто уже оценил
+                        «Орбиту».</p>
+                    <div class="opinion fragment">Дополним пример учебными данными. Оценку «Орбиты» не включаем в
+                        признаки для поиска соседей.</div>
+                </section>
+                <section>
+                    <h2>Кто ближе всего к Бобу?</h2>
+                    <p style="font-size:.75em">Боб: \((3,4,4,1,4)\). Порядок признаков прежний: комедии, боевики, драмы,
+                        ужасы, мелодрамы.</p>
+                    <table style="font-size:.7em">
+                        <thead>
+                            <tr>
+                                <th>Пользователь</th>
+                                <th>Предпочтения</th>
+                                <th>Расстояние до Боба</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Джей-Си</td>
+                                <td>\((3,4,4,1,5)\)</td>
+                                <td>\(1\)</td>
+                            </tr>
+                            <tr>
+                                <td>Крис</td>
+                                <td>\((3,3,4,1,4)\)</td>
+                                <td>\(1\)</td>
+                            </tr>
+                            <tr>
+                                <td>Джозеф</td>
+                                <td>\((3,4,5,1,5)\)</td>
+                                <td>\(\sqrt{2}\)</td>
+                            </tr>
+                            <tr>
+                                <td>Ланс</td>
+                                <td>\((4,4,5,1,5)\)</td>
+                                <td>\(\sqrt{3}\)</td>
+                            </tr>
+                            <tr>
+                                <td>Джастин</td>
+                                <td>\((4,3,5,1,5)\)</td>
+                                <td>\(2\)</td>
+                            </tr>
+                            <tr>
+                                <td>Алекс</td>
+                                <td>\((1,2,2,3,2)\)</td>
+                                <td>\(\sqrt{20}\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">Берём первые пять строк. Алекс дальше остальных и в прогнозе не участвует.</p>
+                    <div class="opinion fragment">Джастин попал в пятёрку после сравнения со всеми кандидатами, а не
+                        просто потому, что расстояние равно 2.</div>
+                </section>
+                <section>
+                    <h2>От рекомендации к прогнозу</h2>
+                    <p style="font-size:.8em">Эти пять соседей уже оценили «Орбиту». Используем их оценки для прогноза
+                        Бобу.</p>
+                    <table style="font-size:.78em">
+                        <thead>
+                            <tr>
+                                <th>Сосед</th>
+                                <th>Оценка фильма</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>Джастин</td>
+                                <td>5</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Джей-Си</td>
+                                <td>4</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Джозеф</td>
+                                <td>4</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Ланс</td>
+                                <td>5</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>Крис</td>
+                                <td>3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">\(\dfrac{5+4+4+5+3}{5}=\) <mark>\(4{,}2\)</mark></p>
+                </section>
+                <section>
+                    <h2>Что означает 4,2?</h2>
+                    <p>Прогнозируем, что Боб оценит «Орбиту» примерно на <mark>\(4{,}2\) из \(5\)</mark>.</p>
+                    <p class="fragment">В простом KNN каждый из пяти соседей имеет одинаковый вес. Поэтому складываем их
+                        оценки и делим на пять.</p>
+                    <p class="fragment">Чтобы составить рекомендации, повторим расчёт для других фильмов, которые Боб
+                        ещё не смотрел, и предложим фильмы с наибольшими прогнозами.</p>
+                    <div class="opinion fragment">Мы получили число, а не категорию. Задачу предсказания числового
+                        значения называют регрессией. Настоящая оценка Боба может отличаться от прогноза.</div>
+                </section>
+                <section>
+                    <h2>Классификация и регрессия</h2>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Классификация</h3>
+                            <p>Голосование соседей</p>
+                            <p>Ответ: категория</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Регрессия</h3>
+                            <p>Среднее значений соседей</p>
+                            <p>Ответ: число</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">Поиск соседей одинаков, меняется способ получения ответа</div>
+                </section>
+                <section>
+                    <h2>Лайвкодинг: регрессия</h2>
+                    <p class="fragment">Предсказать число как среднее значений k ближайших объектов</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def predict_value(points, values, query, k):
+    ???</code></pre>
+                    </div>
+                    <p class="fragment">points = [(0,), (2,), (8,)], values = [10, 20, 90]</p>
+                    <p class="fragment">query = (1,), k = 2 → 15</p>
+                </section>
+                <section>
+                    <h2>Сколько хлеба испечь?</h2>
+                    <p class="fragment">Признаки: погода (1–5), выходной (0/1), спортивная игра (0/1)</p>
+                    <table style="font-size:.78em">
+                        <thead>
+                            <tr>
+                                <th>День</th>
+                                <th>Признаки</th>
+                                <th>Продажи</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>A</td>
+                                <td>(5,1,0)</td>
+                                <td>200</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>B</td>
+                                <td>(4,1,1)</td>
+                                <td>225</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>C</td>
+                                <td>(3,0,0)</td>
+                                <td>150</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>D</td>
+                                <td>(4,0,0)</td>
+                                <td>175</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">Сегодня (4,1,0), k = 3</p>
+                    <p class="fragment">Соседи A, B, D: \(\dfrac{200+225+175}{3}=\) <mark>\(200\)</mark></p>
+                </section>
+            </section>
+            <section>
+                <!-- lesson-time: 31 -->
+                <section>
+                    <h2>Какие признаки выбирать?</h2>
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Полезные</h3>
+                            <p>Жанры фильмов<br>История просмотров</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Бесполезные</h3>
+                            <p>Оценки фотографий котов<br>Случайный ID пользователя</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">Признаки должны быть связаны с прогнозируемым ответом</div>
+                </section>
+                <section>
+                    <h2>Проблема масштаба</h2>
+                    <p>Ищем ближайшего к A человека по росту и весу.</p>
+                    <table style="font-size:.78em">
+                        <thead>
+                            <tr>
+                                <th>Объект</th>
+                                <th>Рост, см</th>
+                                <th>Рост, м</th>
+                                <th>Вес, кг</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>A</td>
+                                <td>170</td>
+                                <td>1,70</td>
+                                <td>60</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>B</td>
+                                <td>180</td>
+                                <td>1,80</td>
+                                <td>60</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>C</td>
+                                <td>170</td>
+                                <td>1,70</td>
+                                <td>70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">B выше A на 10 см при том же весе. C тяжелее A на 10 кг при том же росте.</p>
+                    <div class="opinion fragment">Люди не меняются. Проверим, что произойдёт с расстояниями, если
+                        записать рост в других единицах.</div>
+                </section>
+                <section>
+                    <h2>Метры или сантиметры?</h2>
+                    <p style="font-size:.75em">A: 170 см, 60 кг · B: 180 см, 60 кг · C: 170 см, 70 кг</p>
+                    <div class="compare" style="font-size:.75em">
+                        <div class="compare-block fragment">
+                            <h3>Рост в сантиметрах</h3>
+                            <p>Разница в росте A и B: \(180-170=10\).</p>
+                            <p>\(d(A,B)=\sqrt{10^2+0^2}=10\)</p>
+                            <p>\(d(A,C)=\sqrt{0^2+10^2}=10\)</p>
+                            <p>B и C одинаково близки к A.</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Рост в метрах</h3>
+                            <p>Разница в росте A и B: \(1{,}80-1{,}70=0{,}10\).</p>
+                            <p>\(d(A,B)=\sqrt{0{,}1^2+0^2}=0{,}1\)</p>
+                            <p>\(d(A,C)=\sqrt{0^2+10^2}=10\)</p>
+                            <p>Теперь B в 100 раз ближе к A, чем C.</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">Прямой расчёт по исходным числам зависит от единиц: вклад роста в
+                        сумму квадратов уменьшился в 10 000 раз, а вклад веса остался прежним. Перед поиском соседей
+                        нужно согласовать масштабы признаков.</div>
+                </section>
+                <section>
+                    <h2>Нормализация признаков</h2>
+                    <p class="fragment">Min-max: \(x^{\prime}=\dfrac{x-x_{\min}}{x_{\max}-x_{\min}}\)</p>
+                    <table style="font-size:.78em">
+                        <thead>
+                            <tr>
+                                <th>Значение</th>
+                                <th>Минимум</th>
+                                <th>Максимум</th>
+                                <th>После</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>170 см</td>
+                                <td>150 см</td>
+                                <td>200 см</td>
+                                <td>0,4</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>1,70 м</td>
+                                <td>1,50 м</td>
+                                <td>2,00 м</td>
+                                <td>0,4</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>180 см</td>
+                                <td>150 см</td>
+                                <td>200 см</td>
+                                <td>0,6</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>1,80 м</td>
+                                <td>1,50 м</td>
+                                <td>2,00 м</td>
+                                <td>0,6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment" style="font-size:.8em">
+                        \(\dfrac{170-150}{200-150}=\dfrac{1{,}70-1{,}50}{2{,}00-1{,}50}=0{,}4\). Единицы изменились,
+                        результат нормализации — нет.</p>
+                    <p class="fragment">Если \(x_{\max}=x_{\min}\), постоянный признак можно заменить нулём</p>
+                    <div class="opinion fragment">Параметры нормализации вычисляем только по обучающим данным</div>
+                </section>
+
+                <section>
+                    <!-- lesson-time: 35 -->
+                    <h2>Похожи ли вкусы A и B?</h2>
+                    <p>Посчитаем просмотренные комедии и драмы за месяц.</p>
+                    <div class="cosine-bars">
+                        <div><strong>A: 1 комедия, 2 драмы</strong>
+                            <div><span style="width:22%;background:#ef6464">1</span></div>
+                            <div><span style="width:44%;background:#e7ad52">2</span></div>
+                        </div>
+                        <div><strong>B: 2 комедии, 4 драмы</strong>
+                            <div><span style="width:44%;background:#ef6464">2</span></div>
+                            <div><span style="width:88%;background:#e7ad52">4</span></div>
+                        </div>
+                    </div>
+                    <p style="font-size:.7em">Красный — комедии · жёлтый — драмы</p>
+                    <p class="fragment">B посмотрел вдвое больше фильмов, но оба смотрят по две драмы на одну комедию.
+                    </p>
+                    <div class="opinion fragment">Если нам важно соотношение жанров, эти пользователи похожи. Как
+                        увидеть это на плоскости?</div>
+                </section>
+                <section>
+                    <h2>Разная длина — одно направление</h2>
+                    <svg class="cosine-plot" viewBox="0 0 760 410" role="img"
+                        aria-label="Точки A и B; стрелки из начала координат появляются на следующем шаге">
+                        <path d="M155 30 V340 H680" fill="none" stroke="#888" stroke-width="2" />
+                        <text x="165" y="27">Драмы</text><text x="570" y="385">Комедии</text><text x="130"
+                            y="365">0</text>
+                        <path d="M220 335 v10 M150 275 h10" stroke="#888" /><text x="214" y="370">1</text><text x="125"
+                            y="282">1</text>
+                        <path d="M285 335 v10 M150 210 h10" stroke="#888" /><text x="279" y="370">2</text><text x="125"
+                            y="217">2</text>
+                        <path d="M350 335 v10 M150 145 h10" stroke="#888" /><text x="344" y="370">3</text><text x="125"
+                            y="152">3</text>
+                        <path d="M415 335 v10 M150 80 h10" stroke="#888" /><text x="409" y="370">4</text><text x="125"
+                            y="87">4</text>
+                        <g class="fragment" data-fragment-index="0">
+                            <path d="M155 340 L285 80" stroke="#e7ad52" stroke-width="7" fill="none" />
+                            <path d="M283.9823256837148 95.9676027939692 L285 80 L272.83652235459573 90.3947011294097"
+                                stroke="#e7ad52" stroke-width="4" fill="none" />
+                            <path d="M155 340 L220 210" stroke="#ef6464" stroke-width="4" fill="none"
+                                stroke-dasharray="9 6" />
+                            <path
+                                d="M218.98232568371478 225.9676027939692 L220 210 L207.83652235459576 220.3947011294097"
+                                stroke="#ef6464" stroke-width="4" fill="none" />
+                        </g>
+                        <circle cx="285" cy="80" r="6" fill="#e7ad52" />
+                        <circle cx="220" cy="210" r="6" fill="#ef6464" />
+                        <text x="302" y="84" fill="#e7ad52">B = (2, 4)</text>
+                        <text x="237" y="214" fill="#ef6464">A = (1, 2)</text>
+                    </svg>
+                    <p class="fragment" data-fragment-index="0">Проведём стрелки из начала координат: B лежит на
+                        продолжении A.</p>
+                    <div class="opinion fragment" data-fragment-index="1">Расстояние между концами стрелок равно
+                        \(\sqrt{5}\), но угол между ними — \(0^\circ\). Направление показывает одинаковое соотношение
+                        жанров.</div>
+                </section>
+                <section>
+                    <h2>Другое направление</h2>
+                    <svg class="cosine-plot" viewBox="0 0 760 410" role="img"
+                        aria-label="Векторы A и B направлены одинаково; C направлен ближе к оси комедий">
+                        <path d="M155 30 V340 H680" fill="none" stroke="#888" stroke-width="2" />
+                        <text x="165" y="27">Драмы</text><text x="570" y="385">Комедии</text><text x="130"
+                            y="365">0</text>
+                        <path d="M220 335 v10 M150 275 h10" stroke="#888" /><text x="214" y="370">1</text><text x="125"
+                            y="282">1</text>
+                        <path d="M285 335 v10 M150 210 h10" stroke="#888" /><text x="279" y="370">2</text><text x="125"
+                            y="217">2</text>
+                        <path d="M350 335 v10 M150 145 h10" stroke="#888" /><text x="344" y="370">3</text><text x="125"
+                            y="152">3</text>
+                        <path d="M415 335 v10 M150 80 h10" stroke="#888" /><text x="409" y="370">4</text><text x="125"
+                            y="87">4</text>
+                        <path d="M155 340 L285 80" stroke="#e7ad52" stroke-width="7" fill="none" />
+                        <path d="M283.9823256837148 95.9676027939692 L285 80 L272.83652235459573 90.3947011294097"
+                            stroke="#e7ad52" stroke-width="4" fill="none" />
+                        <text x="302" y="84" fill="#e7ad52">B = (2, 4)</text>
+                        <path d="M155 340 L220 210" stroke="#ef6464" stroke-width="4" fill="none"
+                            stroke-dasharray="9 6" />
+                        <path d="M218.98232568371478 225.9676027939692 L220 210 L207.83652235459576 220.3947011294097"
+                            stroke="#ef6464" stroke-width="4" fill="none" />
+                        <text x="237" y="214" fill="#ef6464">A = (1, 2)</text>
+                        <g class="fragment" data-fragment-index="0">
+                            <path d="M155 340 L415 275" stroke="#c5a1ff" stroke-width="6" fill="none" />
+                            <path d="M402 285 L415 275 L399 272" stroke="#c5a1ff" stroke-width="4" fill="none" />
+                            <circle cx="415" cy="275" r="5" fill="#c5a1ff" />
+                            <text x="435" y="273" fill="#c5a1ff">C = (4, 1)</text>
+                        </g>
+                        <g class="fragment" data-fragment-index="1">
+                            <path d="M187 276 A72 72 0 0 1 225 323" stroke="#eee" fill="none" stroke-width="2" />
+                            <text x="235" y="290">θ ≈ 49°</text>
+                        </g>
+                    </svg>
+                    <p class="fragment" data-fragment-index="0">У C — 4 комедии и 1 драма. Его стрелка ближе к оси
+                        комедий.</p>
+                    <div class="opinion fragment" data-fragment-index="1">У A и B направления совпадают. Между A и C
+                        угол около \(49^\circ\): соотношение жанров отличается.</div>
+                </section>
+                <section>
+                    <h2>Уберём влияние количества</h2>
+                    <svg class="cosine-plot" viewBox="0 0 760 410" role="img"
+                        aria-label="Векторы A и B направлены одинаково; C направлен ближе к оси комедий">
+                        <path d="M155 30 V340 H680" fill="none" stroke="#888" stroke-width="2" />
+                        <text x="165" y="27">Драмы</text><text x="570" y="385">Комедии</text><text x="130"
+                            y="365">0</text>
+                        <path d="M155 340 L248.91485505499116 152.17028989001767" stroke="#e7ad52" stroke-width="7"
+                            fill="none" />
+                        <path
+                            d="M247.89718073870594 168.13789268398688 L248.91485505499116 152.17028989001767 L236.75137740958692 162.56499101942737"
+                            stroke="#e7ad52" stroke-width="4" fill="none" />
+                        <path d="M155 340 L248.91485505499116 152.17028989001767" stroke="#ef6464" stroke-width="4"
+                            fill="none" stroke-dasharray="9 6" />
+                        <path
+                            d="M247.89718073870594 168.13789268398688 L248.91485505499116 152.17028989001767 L236.75137740958692 162.56499101942737"
+                            stroke="#ef6464" stroke-width="4" fill="none" />
+                        <path d="M155 340 L358.72992503051967 289.06751874237005" stroke="#c5a1ff" stroke-width="7"
+                            fill="none" />
+                        <path
+                            d="M345.94412351922585 298.6864209517595 L358.72992503051967 289.06751874237005 L342.92179324554775 286.59709985704706"
+                            stroke="#c5a1ff" stroke-width="4" fill="none" />
+                        <path d="M187 276 A72 72 0 0 1 225 323" stroke="#eee" fill="none" stroke-width="2" /><text
+                            x="234" y="287">θ ≈ 49°</text>
+                        <text x="270" y="145" fill="#e7ad52">A и B совпали</text><text x="385" y="300"
+                            fill="#c5a1ff">C</text>
+                    </svg>
+                    <p class="fragment">Разделим каждую координату на длину своей стрелки. Все стрелки станут длиной 1,
+                        а направления сохранятся.</p>
+                    <p class="fragment" style="font-size:.8em">
+                        \(\dfrac{(1,2)}{\sqrt{5}}=\dfrac{(2,4)}{\sqrt{20}}\approx(0{,}447;\ 0{,}894)\)</p>
+                    <div class="opinion fragment">A и B теперь совпали. C по-прежнему направлен иначе. Это нормализация
+                        длины вектора, а не min-max по отдельным признакам.</div>
+                </section>
+                <section>
+                    <h2>Превратим угол в число</h2>
+                    <p>Косинусное сходство — косинус угла между стрелками.</p>
+                    <div class="cosine-angles">
+                        <div><svg viewBox="0 0 245 170" role="img" aria-label="Угол 0 градусов, сходство 1">
+                                <path d="M120 125 H215 l-12 -7 m12 7 l-12 7" stroke="#ef6464" stroke-width="4"
+                                    fill="none" />
+                                <path d="M120 125 L205.0 125.0" stroke="#e7ad52" stroke-width="4"
+                                    stroke-dasharray="7 4" />
+                                <circle cx="205.0" cy="125.0" r="5" fill="#e7ad52" />
+                                <circle cx="120" cy="125" r="4" fill="#eee" />
+                                <text x="100" y="25">0°</text>
+                            </svg>
+                            <p>Сходство: \(1\)</p>
+                        </div>
+                        <div><svg viewBox="0 0 245 170" role="img"
+                                aria-label="Угол 45 градусов, сходство \approx0{,}71">
+                                <path d="M120 125 H215 l-12 -7 m12 7 l-12 7" stroke="#ef6464" stroke-width="4"
+                                    fill="none" />
+                                <path d="M120 125 L180.10407640085654 64.89592359914346" stroke="#e7ad52"
+                                    stroke-width="4" stroke-dasharray="7 4" />
+                                <circle cx="180.10407640085654" cy="64.89592359914346" r="5" fill="#e7ad52" />
+                                <circle cx="120" cy="125" r="4" fill="#eee" />
+                                <text x="100" y="25">45°</text>
+                            </svg>
+                            <p>Сходство: \(\approx0{,}71\)</p>
+                        </div>
+                        <div><svg viewBox="0 0 245 170" role="img" aria-label="Угол 90 градусов, сходство 0">
+                                <path d="M120 125 H215 l-12 -7 m12 7 l-12 7" stroke="#ef6464" stroke-width="4"
+                                    fill="none" />
+                                <path d="M120 125 L120.0 40.0" stroke="#e7ad52" stroke-width="4"
+                                    stroke-dasharray="7 4" />
+                                <circle cx="120.0" cy="40.0" r="5" fill="#e7ad52" />
+                                <circle cx="120" cy="125" r="4" fill="#eee" />
+                                <text x="100" y="25">90°</text>
+                            </svg>
+                            <p>Сходство: \(0\)</p>
+                        </div>
+                        <div><svg viewBox="0 0 245 170" role="img" aria-label="Угол 180 градусов, сходство -1">
+                                <path d="M120 125 H215 l-12 -7 m12 7 l-12 7" stroke="#ef6464" stroke-width="4"
+                                    fill="none" />
+                                <path d="M120 125 L35.0 124.99999999999999" stroke="#e7ad52" stroke-width="4"
+                                    stroke-dasharray="7 4" />
+                                <circle cx="35.0" cy="124.99999999999999" r="5" fill="#e7ad52" />
+                                <circle cx="120" cy="125" r="4" fill="#eee" />
+                                <text x="100" y="25">180°</text>
+                            </svg>
+                            <p>Сходство: \(-1\)</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">Чем меньше угол, тем больше сходство. Ноль означает перпендикулярные
+                        направления, а −1 — противоположные.</div>
+                    <p class="fragment" style="font-size:.7em">Для наших неотрицательных счётчиков фильмов углы не
+                        превышают 90°. Противоположные направления возможны, когда признаки бывают отрицательными.</p>
+                </section>
+                <section>
+                    <h2>Что говорит теорема косинусов?</h2>
+                    <p style="font-size:.8em">Если знаем две стороны треугольника и угол между ними, можем найти третью
+                        сторону.</p>
+                    <svg class="cosine-plot" viewBox="0 0 760 410" role="img"
+                        aria-label="Треугольник OAC. Угол тета при O находится между сторонами OA и OC. Напротив угла лежит сторона AC.">
+                        <path d="M155 340 L265 120" stroke="#ef6464" stroke-width="5" fill="none" />
+                        <path d="M155 340 L595 230" stroke="#c5a1ff" stroke-width="5" fill="none" />
+                        <path d="M265 120 L595 230" stroke="#eee" stroke-width="3" fill="none" />
+                        <path d="M184 282 A65 65 0 0 1 218 324" stroke="#e7ad52" stroke-width="3" fill="none" />
+                        <text x="127" y="365">O</text><text x="250" y="102">A</text><text x="610" y="237">C</text>
+                        <text x="172" y="220">OA</text><text x="384" y="311">OC</text><text x="430" y="158">AC</text>
+                        <text x="222" y="300">θ</text>
+                    </svg>
+                    <div class="math-formula fragment">\[AC^2=OA^2+OC^2-2\cdot OA\cdot OC\cdot\cos\theta\]</div>
+                    <p class="fragment" style="font-size:.8em">При \(\theta=90^\circ\) косинус равен нулю. Последнее
+                        слагаемое исчезает,
+                        и остаётся теорема Пифагора.</p>
+                </section>
+                <section>
+                    <h2>А если не считать угол?</h2>
+                    <p style="font-size:.78em">Стрелки из начала координат в точки \(A\) и \(B\) образуют угол
+                        \(\theta\).
+                        Вычислим квадрат расстояния между их концами двумя способами.</p>
+                    <div style="font-size:.74em">
+                        <div class="fragment">
+                            <p>По теореме косинусов. Здесь \(\lVert A\rVert\) и \(\lVert B\rVert\) — длины стрелок от
+                                начала координат.</p>
+                            \[d(A,B)^2=\lVert A\rVert^2+\lVert B\rVert^2-2\lVert A\rVert\lVert B\rVert\cos\theta\]
+                        </div>
+                        <div class="fragment">
+                            <p>На плоскости у каждой точки две координаты. Раскроем квадраты их разностей.</p>
+                            \[d(A,B)^2=(a_1-b_1)^2+(a_2-b_2)^2
+                            =\lVert A\rVert^2+\lVert B\rVert^2-2(a_1b_1+a_2b_2)\]
+                        </div>
+                        <div class="fragment">
+                            <p>Приравняем результаты, сократим общие слагаемые и разделим на произведение длин.</p>
+                            \[\cos\theta=\frac{a_1b_1+a_2b_2}{\lVert A\rVert\lVert B\rVert}\]
+                        </div>
+                        <div class="fragment">
+                            <p>\(\mathbb R^n\) — пространство, где у каждого вектора \(n\) вещественных координат.
+                                Для ненулевых векторов складываем вклады всех \(n\) координат.</p>
+                            <div class="math-formula">\[s(A,B)=\cos\theta=
+                                \frac{\sum_{i=1}^{n}a_i b_i}
+                                {\sqrt{\sum_{i=1}^{n}a_i^2}\,\sqrt{\sum_{i=1}^{n}b_i^2}}\]</div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Посчитаем сходство по координатам</h2>
+                    <p>\(A=(1,2),\quad B=(2,4),\quad C=(4,1)\)</p>
+                    <p class="fragment">\(s(A,B)=\dfrac{1\cdot2+2\cdot4}{\sqrt{5}\cdot\sqrt{20}}=\dfrac{10}{10}=1\)</p>
+                    <p class="fragment">
+                        \(s(A,C)=\dfrac{1\cdot4+2\cdot1}{\sqrt{5}\cdot\sqrt{17}}=\dfrac{6}{\sqrt{85}}\approx0{,}65\)</p>
+                    <div class="opinion fragment">Для KNN выбираем соседей с наибольшим сходством: B похож на A больше,
+                        чем C. У нулевого вектора нет направления, поэтому для него эта формула не определена.</div>
+                </section>
+            </section>
+            <section>
+                <!-- lesson-time: 43 -->
+                <section>
+                    <h2>Как распознать цифру на картинке?</h2>
+                    <p style="font-size:.8em">Оптическое распознавание текста (OCR) превращает изображение символов в текст.</p>
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Изображение</h3>
+                            <div class="ocr-pixels" role="img" aria-label="Входной рисунок с пропущенным и лишним пикселем">
+                                <span class="ink"></span><span class="ink"></span><span></span><span class="ink"></span><span class="ink"></span>
+                                <span></span><span></span><span></span><span></span><span class="ink"></span>
+                                <span></span><span></span><span></span><span class="ink"></span><span></span>
+                                <span></span><span></span><span class="ink"></span><span class="ink"></span><span></span>
+                                <span></span><span class="ink"></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="compare-block fragment" data-fragment-index="1">
+                            <h3>Прогноз</h3>
+                            <p style="font-size:2.6em;margin:.1em 0">7</p>
+                        </div>
+                    </div>
+                    <p class="fragment" data-fragment-index="0" style="font-size:.8em">Читаем клетки по строкам: светлая — 1, тёмная — 0.
+                        Получаем 25 чисел, по которым сравниваем рисунок с другими цифрами на сетке 5 × 5.</p>
+                    <div class="opinion fragment" data-fragment-index="1">На рисунке есть пропуск и лишний пиксель. Проверим, к какому образцу он ближе.</div>
+                </section>
+                <section>
+                    <h2>Как превратить рисунок в числа?</h2>
+                    <p style="font-size:.8em">Читаем клетки слева направо, начиная с верхней строки. Светлая клетка даёт 1, тёмная даёт 0.</p>
+                    <div class="ocr-encoding">
+                        <div class="ocr-pixels" role="img" aria-label="Входной рисунок с пропущенным и лишним пикселем">
+                            <span class="ink"></span><span class="ink"></span><span></span><span class="ink"></span><span class="ink"></span>
+                            <span></span><span></span><span></span><span></span><span class="ink"></span>
+                            <span></span><span></span><span></span><span class="ink"></span><span></span>
+                            <span></span><span></span><span class="ink"></span><span class="ink"></span><span></span>
+                            <span></span><span class="ink"></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="ocr-row-codes" aria-label="Числа из пяти строк изображения">
+                            <code class="fragment" data-fragment-index="0">1 1 0 1 1</code>
+                            <code class="fragment" data-fragment-index="1">0 0 0 0 1</code>
+                            <code class="fragment" data-fragment-index="1">0 0 0 1 0</code>
+                            <code class="fragment" data-fragment-index="1">0 0 1 1 0</code>
+                            <code class="fragment" data-fragment-index="1">0 1 0 0 0</code>
+                        </div>
+                    </div>
+                    <div class="opinion fragment" data-fragment-index="2">Записываем строки подряд и получаем 25 признаков. Каждое число соответствует одной и той же клетке на всех рисунках.</div>
+                </section>
+                <section>
+                    <h2>Какие цифры ближе всего?</h2>
+                    <p style="font-size:.8em">Сравниваем входной рисунок с образцами цифр 7, 3, 1 и 2. Считаем клетки, которые отличаются. Они обведены красным.</p>
+                    <p class="fragment" data-fragment-index="0" style="font-size:.66em;margin:.4em 0">Евклидово расстояние \(d_E\) — корень из числа различий.
+                        Косинусное расстояние \(d_{\cos}\) — единица минус косинусное сходство.</p>
+                    <div class="ocr-neighbors">
+                        <div>
+                            <p><strong>Вход</strong></p>
+                            <div class="ocr-pixels" role="img" aria-label="Входной рисунок с пропущенным и лишним пикселем">
+                                <span class="ink"></span><span class="ink"></span><span></span><span class="ink"></span><span class="ink"></span>
+                                <span></span><span></span><span></span><span></span><span class="ink"></span>
+                                <span></span><span></span><span></span><span class="ink"></span><span></span>
+                                <span></span><span></span><span class="ink"></span><span class="ink"></span><span></span>
+                                <span></span><span class="ink"></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div>
+                            <p>Метка <strong>7</strong></p>
+                            <div class="ocr-pixels" role="img" aria-label="Образец цифры 7, различий: 2">
+                                <span class="ink"></span><span class="ink"></span><span class="ink ocr-difference"></span><span class="ink"></span><span class="ink"></span>
+                                <span></span><span></span><span></span><span></span><span class="ink"></span>
+                                <span></span><span></span><span></span><span class="ink"></span><span></span>
+                                <span></span><span></span><span class="ink"></span><span class="ocr-difference"></span><span></span>
+                                <span></span><span class="ink"></span><span></span><span></span><span></span>
+                            </div>
+                            <p class="fragment" data-fragment-index="0">Различий: 2</p>
+                            <p class="fragment ocr-distances" data-fragment-index="0">\(d_E=\sqrt{2}\)<br>\(d_{\cos}\approx0{,}111\)</p>
+                        </div>
+                        <div>
+                            <p>Метка <strong>3</strong></p>
+                            <div class="ocr-pixels" role="img" aria-label="Образец цифры 3, различий: 11">
+                                <span class="ink"></span><span class="ink"></span><span class="ink ocr-difference"></span><span class="ink"></span><span class="ink"></span>
+                                <span></span><span></span><span></span><span></span><span class="ink"></span>
+                                <span></span><span class="ink ocr-difference"></span><span class="ink ocr-difference"></span><span class="ink"></span><span class="ink ocr-difference"></span>
+                                <span></span><span></span><span class="ocr-difference"></span><span class="ocr-difference"></span><span class="ink ocr-difference"></span>
+                                <span class="ink ocr-difference"></span><span class="ink"></span><span class="ink ocr-difference"></span><span class="ink ocr-difference"></span><span class="ink ocr-difference"></span>
+                            </div>
+                            <p class="fragment" data-fragment-index="0">Различий: 11</p>
+                            <p class="fragment ocr-distances" data-fragment-index="0">\(d_E=\sqrt{11}\)<br>\(d_{\cos}\approx0{,}417\)</p>
+                        </div>
+                        <div>
+                            <p>Метка <strong>1</strong></p>
+                            <div class="ocr-pixels" role="img" aria-label="Образец цифры 1, различий: 11">
+                                <span class="ocr-difference"></span><span class="ink"></span><span class="ink ocr-difference"></span><span class="ocr-difference"></span><span class="ocr-difference"></span>
+                                <span></span><span></span><span class="ink ocr-difference"></span><span></span><span class="ocr-difference"></span>
+                                <span></span><span></span><span class="ink ocr-difference"></span><span class="ocr-difference"></span><span></span>
+                                <span></span><span></span><span class="ink"></span><span class="ocr-difference"></span><span></span>
+                                <span></span><span class="ink"></span><span class="ink ocr-difference"></span><span class="ink ocr-difference"></span><span></span>
+                            </div>
+                            <p class="fragment" data-fragment-index="0">Различий: 11</p>
+                            <p class="fragment ocr-distances" data-fragment-index="0">\(d_E=\sqrt{11}\)<br>\(d_{\cos}\approx0{,}646\)</p>
+                        </div>
+                        <div>
+                            <p>Метка <strong>2</strong></p>
+                            <div class="ocr-pixels" role="img" aria-label="Образец цифры 2, различий: 12">
+                                <span class="ink"></span><span class="ink"></span><span class="ink ocr-difference"></span><span class="ink"></span><span class="ink"></span>
+                                <span></span><span></span><span></span><span></span><span class="ink"></span>
+                                <span class="ink ocr-difference"></span><span class="ink ocr-difference"></span><span class="ink ocr-difference"></span><span class="ink"></span><span class="ink ocr-difference"></span>
+                                <span class="ink ocr-difference"></span><span></span><span class="ocr-difference"></span><span class="ocr-difference"></span><span></span>
+                                <span class="ink ocr-difference"></span><span class="ink"></span><span class="ink ocr-difference"></span><span class="ink ocr-difference"></span><span class="ink ocr-difference"></span>
+                            </div>
+                            <p class="fragment" data-fragment-index="0">Различий: 12</p>
+                            <p class="fragment ocr-distances" data-fragment-index="0">\(d_E=\sqrt{12}\)<br>\(d_{\cos}\approx0{,}434\)</p>
+                        </div>
+                    </div>
+                    <p class="fragment" data-fragment-index="1" style="font-size:.8em">При \(k=1\) выбираем один ближайший образец.</p>
+                    <div class="opinion fragment" data-fragment-index="2">У образца 7 оба расстояния наименьшие, поэтому прогноз — 7.</div>
+                </section>
+                <section>
+                    <h2>Как распознают рукописные цифры?</h2>
+                    <p style="font-size:.8em">Мы нашли ближайший рисунок среди четырёх образцов. На практике одной и той же цифре соответствуют многие варианты почерка.</p>
+                    <div class="compare fragment" style="font-size:.75em">
+                        <div class="compare-block">
+                            <h3>Размеченные примеры</h3>
+                            <p>Люди пишут цифры, а каждому рисунку присваивают метку от 0 до 9. Все рисунки с одной меткой образуют класс.</p>
+                            <p>Например, по 100 рисунков каждого класса, всего 1000.</p>
+                        </div>
+                        <div class="compare-block">
+                            <h3>Новая запись</h3>
+                            <p>Переводим рисунок в числа и ищем ближайших среди всех размеченных примеров.</p>
+                            <p>Если при \(k=5\) метки соседей — 7, 7, 1, 7 и 3, прогнозируем 7.</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">KNN использует готовые метки примеров, чтобы определить класс нового рисунка. Это машинное обучение с учителем.</div>
+                </section>
+                <section>
+                    <h2>Можно ли предсказать всё?</h2>
+                    <ul style="font-size:.85em;line-height:1.6">
+                        <li class="fragment">Исторические данные не гарантируют будущий результат</li>
+                        <li class="fragment">Плохие признаки приводят к плохим прогнозам</li>
+                        <li class="fragment">Распределение данных может изменяться</li>
+                    </ul>
+                    <div class="opinion fragment">Машинное обучение не гарантирует точный прогноз, например для курсов
+                        акций</div>
+                </section>
+            </section>
+            <section>
+                <!-- lesson-time: 48 -->
+                <section style="font-size:70px;height:100%;width:100%">
+                    <div class="lesson-time">48</div>
+                    <div class="fragment">
+                        <h1 style="font-size:1.4em">Практика</h1>
+                        <p style="font-size:.4em;opacity:.5">Применяем функции, написанные на уроке</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>658. Find K Closest Elements</h2>
+                    <p style="font-size:.8em">Найти \(k\) ближайших к \(x\) чисел в отсортированном массиве. Расстояние от числа \(a\) до \(x\) равно \(|a-x|\).</p>
+                    <p style="font-size:.8em">При равном расстоянии выбираем меньшее число. Выбранные числа возвращаем по возрастанию.</p>
+                    <p><code>arr = [1, 2, 3, 4, 5], k = 4, x = 3</code></p>
+                    <p class="fragment">Ответ: <code>[1, 2, 3, 4]</code>. Числа 1 и 5 одинаково далеки от 3, поэтому последнее место достаётся 1.</p>
+                    <p style="font-size:.72em"><a href="https://leetcode.com/problems/find-k-closest-elements/">LeetCode Medium</a></p>
+                </section>
+                <section>
+                    <h2>973. K Closest Points to Origin</h2>
+                    <p style="font-size:.8em">Найти \(k\) точек с наименьшим евклидовым расстоянием до начала координат \((0,0)\). Порядок точек в ответе любой.</p>
+                    <p><code>points = [[1, 3], [-2, 2]], k = 1</code></p>
+                    <p class="fragment">Ответ: <code>[[-2, 2]]</code>. Расстояние до этой точки — \(\sqrt{8}\), до другой — \(\sqrt{10}\).</p>
+                    <p style="font-size:.72em"><a href="https://leetcode.com/problems/k-closest-points-to-origin/">LeetCode Medium</a></p>
+                </section>
+            </section>
+            <section>
+                <!-- lesson-time: 58 -->
+                <section>
+                    <h2>Подведём итоги</h2>
+                    <ul style="font-size:.85em;line-height:1.6">
+                        <li class="fragment">KNN сравнивает новый объект с известными примерами</li>
+                        <li class="fragment">Извлечение признаков превращает объект в вектор чисел</li>
+                        <li class="fragment">Метрика определяет близость объектов</li>
+                        <li class="fragment">Классификация — голосование, регрессия — среднее</li>
+                        <li class="fragment">Выбор k, признаков и масштаба влияет на качество</li>
+                    </ul>
+                    <div class="opinion fragment">Хорошие данные важны не меньше самого алгоритма</div>
+                </section>
+                <section id="homework-classification">
+                    <h2>ДЗ: граница между классами</h2>
+                    <p><a href="https://vision.stanford.edu/teaching/cs231n-demos/knn/">Открыть интерактивную демонстрацию Stanford</a></p>
+                    <ol style="font-size:.8em">
+                        <li>Выбери 2 класса, 20 точек и расстояние L2 (евклидово). Сравни цветные области при \(k=1\) и \(k=5\), сохраняя точки на тех же местах.</li>
+                        <li>Перетащи одну точку в область другого цвета. Снова сравни \(k=1\) и \(k=5\) на новом расположении точек.</li>
+                        <li>Приложи два снимка после переноса и объясни, почему цвет рядом с перемещённой точкой может измениться при смене \(k\).</li>
+                    </ol>
+                </section>
+                <section id="homework-regression">
+                    <h2>ДЗ: заряд после поездки</h2>
+                    <p style="font-size:.8em">По прошлым поездкам на электровелосипеде оцени заряд после маршрута на 12 км.</p>
+                    <table style="font-size:.78em">
+                        <thead><tr><th>Маршрут, км</th><th>6</th><th>10</th><th>15</th><th>22</th></tr></thead>
+                        <tbody><tr><th>Остаток заряда, %</th><td>84</td><td>72</td><td>59</td><td>40</td></tr></tbody>
+                    </table>
+                    <ol style="font-size:.8em">
+                        <li>Примени функцию регрессии с урока при \(k=1\) и \(k=3\).</li>
+                        <li>Для каждого прогноза укажи расстояния до выбранных поездок и полученный заряд.</li>
+                        <li>Назови ещё один признак маршрута, который помог бы точнее предсказать заряд.</li>
+                    </ol>
+                    <p style="font-size:.72em">Чтение к уроку — <a href="/books/grokking-algorithms.pdf#page=237">«Грокаем алгоритмы», глава 10, с. 236–253</a>.</p>
+                </section>
+            </section>
+        </div>
+    </div>
+    <script src="/utils/lib/js/head.min.js"></script>
+    <script src="/utils/js/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            dependencies: [
+                { src: '/utils/lib/js/classList.js', condition: function () { return !document.body.classList; } },
+                { src: '/utils/plugin/markdown/marked.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/markdown/markdown.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } },
+                { src: '/utils/plugin/zoom-js/zoom.js', async: true },
+                { src: '/utils/plugin/notes/notes.js', async: true }
+            ]
+        });
+        Reveal.configure({ slideNumber: 'c/t' });
+        document.addEventListener('DOMContentLoaded', function () {
+            renderMathInElement(document.querySelector('.slides'), {
+                delimiters: [
+                    { left: '\\[', right: '\\]', display: true },
+                    { left: '\\(', right: '\\)', display: false }
+                ],
+                throwOnError: true
+            });
+            Reveal.layout();
+            document.fonts.ready.then(function () { Reveal.layout(); });
+        });
+    </script>
+</body>
+
+</html>
