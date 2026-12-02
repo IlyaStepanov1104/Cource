@@ -21,8 +21,8 @@ npm run dev   # dev-сервер на http://localhost:8001
 
 | Поток | Данные | Презентации | Практика | Расписание |
 |---|---|---|---|---|
-| Программирование | `lessons.json` | `lessons/<NN-slug>/` | `practice/<NN-slug>/` | вс 11:00 (60) / пн 18:00 (90) |
-| ЕГЭ | `ege.json` | `lessons-ege/<NN-slug>/` | `practice-ege/<NN-slug>/` | вт 19:00 (60) |
+| Программирование | `lessons.json` | `lessons/<NN-slug>/` | `practice/<NN-slug>/` | пн 18:00 (90) / ср 18:00 (60) |
+| ЕГЭ | `ege.json` | `lessons-ege/<NN-slug>/` | `practice-ege/<NN-slug>/` | пт 18:00 (60) |
 
 Нумерация занятий в каждом потоке своя. Правила генерации презентаций и практики для ЕГЭ те же, что для программирования. Список потоков задан константой `TRACKS` в `index.html` и `admin/index.html`, файлы для сохранения - `TRACK_FILES` в `vite.config.js`.
 
