@@ -1,0 +1,3 @@
+/* Только оформление предметных схем; типографика курса сохранена. */
+.reveal .diagram { display:block; width:90%; max-height:310px; margin:0.35em auto; overflow:visible; }
+.reveal .diagram text { fill:#eee; font-family:yandexsans,sans-serif; font-size:22px; }
