@@ -1,0 +1,8 @@
+/* Размеры содержимого и ось энергий этого урока. */
+.reveal .slides section p, .reveal .slides section table { font-size: .66em; }
+.reveal .slides section h2 { font-size: 1.35em; }
+.reveal .slides table { width: 100%; }
+.reveal .slides th, .reveal .slides td { padding: .3em .45em; }
+.reveal .slides svg { width: 92%; max-height: 170px; }
+.reveal .slides a { color: #e7ad52; text-decoration: underline; }
+.reveal .slides pre { font-size: .48em; }

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <title>ЕГЭ 27 — кластеризация, урок 1</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+        name="viewport" />
+    <link href="/utils/css/reveal.css" rel="stylesheet" />
+    <link href="/utils/lib/css/animate.css" rel="stylesheet" />
+    <link href="/utils/css/theme/night.css" id="theme" rel="stylesheet" />
+    <link href="/utils/lib/css/zenburn.css" rel="stylesheet" />
+    <link href="/utils/css/custom-base.css" rel="stylesheet" />
+    <link href="css-custom/custom.css" rel="stylesheet" />
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? '/utils/css/print/pdf.css'
+            : '/utils/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section>
+                <h1>Задание 27 ЕГЭ</h1>
+                <p>Кластеризация данных · урок 1 из 2</p>
+                <p style="opacity:.6">60 минут · Python</p>
+                <p><a href="/practice-ege/10-clustering/">Заготовки и файлы к уроку</a></p>
+            </section>
+            <section>
+                <section>
+                    <div class="lesson-time">0</div>
+                    <h2>Вспомним KNN</h2>
+                    <p>На прошлом уроке мы определяли, к какому виду относится неизвестный фрукт, по его ближайшим
+                        соседям</p>
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Что было известно?</h3>
+                            <p>Размер, цвет и вид каждого фрукта из обучающей выборки</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>Что искали?</h3>
+                            <p>Вид нового фрукта по размеру и цвету</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">А если у нас есть только размеры и цвета всех фруктов, но их виды
+                        никто не подписал?</div>
+                </section>
+                <section>
+                    <h2>Расстояние между точками</h2>
+                    <p>Чтобы сравнивать близость двух объектов по двум числовым признакам, используем евклидово
+                        расстояние</p>
+                    <p>\(d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</p>
+                    <p class="fragment">\(A=(1,2),\quad B=(4,6)\)</p>
+                    <p class="fragment">\(d(A,B)=\sqrt{3^2+4^2}=5\)</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>from math import dist
+print(dist((1, 2), (4, 6)))</code></pre>
+                    </div>
+                </section>
+                <section>
+                    <h2>Формат задания 27</h2>
+                    <p>В задании нам дают файл с характеристиками объектов и правила их объединения в группы</p>
+                    <ol>
+                        <li class="fragment">Прочитать данные и определить кластеры по условию</li>
+                        <li class="fragment">Найти нужные характеристики каждого кластера, например центр</li>
+                        <li class="fragment">Вычислить числа, которые требуется записать в ответ</li>
+                    </ol>
+                    <p><a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory">Материалы ФИПИ</a></p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <div class="lesson-time">5</div>
+                    <h2>Найдите группы</h2><svg style="width:75%;max-height:320px" viewbox="0 0 540 270">
+                        <path d="M50 20 V240 H510" fill="none" stroke="#aaa" stroke-width="2"></path>
+                        <circle cx="100" cy="190" fill="#ddd" r="8"></circle>
+                        <circle cx="120" cy="170" fill="#ddd" r="8"></circle>
+                        <circle cx="150" cy="200" fill="#ddd" r="8"></circle>
+                        <circle cx="145" cy="150" fill="#ddd" r="8"></circle>
+                        <circle cx="175" cy="175" fill="#ddd" r="8"></circle>
+                        <circle cx="370" cy="80" fill="#ddd" r="8"></circle>
+                        <circle cx="400" cy="110" fill="#ddd" r="8"></circle>
+                        <circle cx="420" cy="65" fill="#ddd" r="8"></circle>
+                        <circle cx="450" cy="100" fill="#ddd" r="8"></circle>
+                        <circle cx="390" cy="55" fill="#ddd" r="8"></circle>
+                    </svg>
+                    <div class="opinion fragment">Сколько групп видно? Какие признаки использованы?</div>
+                </section>
+                <section>
+                    <h2>Кластеризация</h2><svg style="width:75%;max-height:320px" viewbox="0 0 540 270">
+                        <path d="M50 20 V240 H510" fill="none" stroke="#aaa" stroke-width="2"></path>
+                        <circle cx="100" cy="190" fill="#f5a623" r="8"></circle>
+                        <circle cx="120" cy="170" fill="#f5a623" r="8"></circle>
+                        <circle cx="150" cy="200" fill="#f5a623" r="8"></circle>
+                        <circle cx="145" cy="150" fill="#f5a623" r="8"></circle>
+                        <circle cx="175" cy="175" fill="#f5a623" r="8"></circle>
+                        <circle cx="370" cy="80" fill="#66b5ef" r="8"></circle>
+                        <circle cx="400" cy="110" fill="#66b5ef" r="8"></circle>
+                        <circle cx="420" cy="65" fill="#66b5ef" r="8"></circle>
+                        <circle cx="450" cy="100" fill="#66b5ef" r="8"></circle>
+                        <circle cx="390" cy="55" fill="#66b5ef" r="8"></circle>
+                    </svg>
+                    <p class="fragment">На графике мы выделили две группы: точки внутри каждой группы расположены близко
+                        друг к другу, а между группами есть большой промежуток</p>
+                    <p class="fragment">Такое выделение групп по сходству объектов называется кластеризацией. Каждая
+                        полученная группа называется кластером</p>
+                </section>
+                <section>
+                    <h2>Классификация или кластеризация?</h2>
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Классификация (KNN)</h3>
+                            <p>У фруктов уже подписаны виды: апельсин или грейпфрут</p>
+                            <p class="fragment">Определяем вид нового фрукта</p>
+                        </div>
+                        <div class="compare-block">
+                            <h3>Кластеризация</h3>
+                            <p>Есть только размеры и цвета фруктов</p>
+                            <p class="fragment">Выделяем группы похожих фруктов, не зная их названий</p>
+                        </div>
+                    </div>
+                    <div class="opinion fragment">В задании 27 сначала нужно найти сами группы, поэтому готовый алгоритм
+                        KNN не решает эту задачу</div>
+                </section>
+                <section>
+                    <h2>Что считать близостью?</h2>
+                    <p>Один и тот же набор объектов можно разделить по разным признакам</p>
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>По координатам</h3>
+                            <p>Группируем частицы, расположенные рядом в пространстве</p>
+                            <p>\(d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</p>
+                        </div>
+                        <div class="compare-block fragment">
+                            <h3>По энергии</h3>
+                            <p>Группируем частицы с похожей энергией, даже если они далеко друг от друга</p>
+                            <p>\(d=|E_2-E_1|\)</p>
+                        </div>
+                    </div>
+                    <p class="fragment">Поэтому перед решением читаем, по какому признаку условие требует выделять
+                        кластеры</p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <div class="lesson-time">12</div>
+                    <h2>Данные из файла</h2>
+                    <pre>1,2    3,4
+2,1    4,0
+-1,5   2,7</pre>
+                    <p class="fragment">Каждая строка описывает одну точку: первое число — координата x, второе — y</p>
+                    <p class="fragment">Python ожидает точку в десятичной дроби, поэтому перед преобразованием в float
+                        заменяем запятые на точки. split() разделит строку на числа</p>
+                </section>
+                <section>
+                    <h2>Читаем координаты</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>points = []
+for line in open('1209_A.txt'):
+    x, y = map(float, line.replace(',', '.').split())
+    points.append((x, y))
+print(len(points), points[:3])</code></pre>
+                    </div>
+                    <div class="opinion fragment">Если в файле есть заголовок, его нужно пропустить</div>
+                </section>
+                <section>
+                    <h2>Matplotlib</h2>
+
+                    <p>
+                        <mark>Matplotlib</mark> — библиотека Python для построения
+                        графиков, диаграмм и визуализации данных
+                    </p>
+
+                    <p class="fragment">
+                        В задании №27 она позволяет отобразить точки из файла
+                        на координатной плоскости и определить расположение кластеров
+                    </p>
+
+                    <div class="fragment">
+                        <pre><code class="python">import matplotlib.pyplot as plt
+
+plt.scatter([1, 2, 3], [4, 5, 6])
+plt.show()</code></pre>
+                    </div>
+
+                    <table class="fragment">
+                        <thead>
+                            <tr>
+                                <th>Функция</th>
+                                <th>Назначение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>scatter(x, y)</code></td>
+                                <td>Отображает точки по их координатам</td>
+                            </tr>
+                            <tr>
+                                <td><code>grid()</code></td>
+                                <td>Добавляет координатную сетку</td>
+                            </tr>
+                            <tr>
+                                <td><code>axis('equal')</code></td>
+                                <td>Устанавливает одинаковый масштаб осей</td>
+                            </tr>
+                            <tr>
+                                <td><code>show()</code></td>
+                                <td>Отображает построенный график</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p class="fragment">
+                        Установка библиотеки: <code>pip install matplotlib</code>
+                    </p>
+                </section>
+                <section>
+                    <h2>Визуализация</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>import matplotlib.pyplot as plt
+for x, y in points:
+    plt.scatter(x, y, s=5)
+plt.axis("equal")
+plt.show()</code></pre>
+                    </div>
+                    <p class="fragment">Matplotlib — если установлен; для экзамена можно использовать электронную
+                        таблицу</p>
+                </section>
+                <section>
+                    <h2>Разделение по координате</h2><svg style="width:75%;max-height:320px" viewbox="0 0 540 270">
+                        <path d="M50 20 V240 H510" fill="none" stroke="#aaa" stroke-width="2"></path>
+                        <circle cx="100" cy="190" fill="#f5a623" r="8"></circle>
+                        <circle cx="120" cy="170" fill="#f5a623" r="8"></circle>
+                        <circle cx="150" cy="200" fill="#f5a623" r="8"></circle>
+                        <circle cx="145" cy="150" fill="#f5a623" r="8"></circle>
+                        <circle cx="175" cy="175" fill="#f5a623" r="8"></circle>
+                        <circle cx="370" cy="80" fill="#66b5ef" r="8"></circle>
+                        <circle cx="400" cy="110" fill="#66b5ef" r="8"></circle>
+                        <circle cx="420" cy="65" fill="#66b5ef" r="8"></circle>
+                        <circle cx="450" cy="100" fill="#66b5ef" r="8"></circle>
+                        <circle cx="390" cy="55" fill="#66b5ef" r="8"></circle>
+                        <path class="fragment" d="M270 20 V240" stroke="#fff" stroke-dasharray="7 6" stroke-width="2">
+                        </path><text fill="#ddd" font-size="17" x="280" y="235">x = t</text>
+                    </svg>
+                    <p class="fragment">На рисунке можно провести вертикальную границу \(x=t\): все точки слева попадут
+                        в первый кластер, справа — во второй</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>left, right = [], []
+for x, y in points:
+    if x &lt; t:
+        left.append((x, y))
+    else:
+        right.append((x, y))</code></pre>
+                    </div>
+                    <div class="opinion fragment">Порог выбираем по реальным данным, не по иллюстрации</div>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <div class="lesson-time">20</div>
+                    <h2>Что такое центр кластера?</h2><svg style="width:75%" viewbox="0 0 500 190">
+                        <path d="M40 100 H460" stroke="#888"></path>
+                        <g fill="#ddd">
+                            <circle cx="80" cy="100" r="9"></circle>
+                            <circle cx="120" cy="100" r="9"></circle>
+                            <circle cx="400" cy="100" r="9"></circle>
+                        </g>
+                        <g fill="#ddd" font-size="20"><text x="70" y="135">0</text><text x="110" y="135">1</text><text
+                                x="390" y="135">8</text></g>
+                        <circle class="fragment" cx="200" cy="100" fill="#ed6684" r="9"></circle>
+                        <circle class="fragment" cx="120" cy="100" fill="none" r="14" stroke="#66b5ef" stroke-width="3">
+                        </circle>
+                    </svg>
+                    <p class="fragment">Если вычислить среднее координат, получим \(\frac{0+1+8}{3}=3\). Но среди
+                        исходных точек такой нет</p>
+                    <p class="fragment">В рассматриваемых задачах центр должен быть одной из исходных точек. Выбираем
+                        ту, от которой суммарное расстояние до всех точек группы минимально</p>
+                </section>
+                <section>
+                    <h2>Переберём кандидатов</h2>
+                    <table>
+                        <tr>
+                            <th>Точка</th>
+                            <th>Сумма расстояний</th>
+                        </tr>
+                        <tr class="fragment">
+                            <td>0</td>
+                            <td>\(0+1+8=9\)</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td>1</td>
+                            <td>\(1+0+7=8\)</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td>8</td>
+                            <td>\(8+7+0=15\)</td>
+                        </tr>
+                    </table>
+                    <p class="fragment">Центр: 1</p>
+                </section>
+                <section>
+                    <h2>Как обобщить поиск центра?</h2>
+                    <p>Для каждого кандидата \(A_i\) вычисляем сумму расстояний до всех точек его кластера</p>
+                    <p>\(S_i=\sum_{j=1}^{n}d(A_i,A_j)\)</p>
+                    <p class="fragment">Центром станет точка с наименьшим значением \(S_i\)</p>
+                    <div class="opinion fragment">Если в группе 100 точек, сколько расстояний вычислит двойной цикл?
+                    </div>
+                </section>
+                <section>
+                    <h2>Поиск центра на Python</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def center(cluster):
+    best = None
+    best_sum = float("inf")
+    for a in cluster:
+        total = 0
+        for b in cluster:
+            total += dist(a, b)
+        if total &lt; best_sum:
+            best, best_sum = a, total
+    return best</code></pre>
+                    </div>
+                    <p class="fragment">Для каждой из \(n\) точек перебираем ещё \(n\) точек, поэтому сложность
+                        \(O(n^2)\). Не заменяем расстояния квадратами: это может изменить центр</p>
+                </section>
+                <section>
+                    <h2>Проверка</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>print(center([(0, 0), (1, 0), (8, 0)]))</code></pre>
+                    </div>
+                    <p class="fragment">(1, 0)</p>
+                    <div class="opinion fragment">Как изменить функцию, если близость определяется энергией?</div>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <div class="lesson-time">28</div>
+                    <h2>Демоверсия ЕГЭ-2027</h2>
+                    <p><a href="https://nevirtual.ru/kege/EGE/2027/demo.pdf#page=13">Условие №27, страницы 25–26</a> ·
+                        <a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory">архив с файлом ФИПИ</a>
+                    </p>
+                    <ul style="font-size:.85em;line-height:1.5">
+                        <li class="fragment">Частицы: x, y, Vx, Vy, m, признак I–VII</li>
+                        <li class="fragment">Нужно выделить четыре кластера так, чтобы в каждом выполнялось
+                            \(E_{max}-E_{min}\le 2\)</li>
+                        <li class="fragment">Q₁: максимальное расстояние в плоскости между частицами II одного кластера
+                        </li>
+                        <li class="fragment">Q₂: максимальная энергия центра</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Вычисляем признак</h2>
+                    <p>Для каждой частицы из файла нужно вычислить энергию, по которой будем распределять частицы по
+                        группам</p>
+                    <p>\(E=\frac{m(v_x^2+v_y^2)}{2}\)</p>
+                    <p class="fragment">Например, \(m=0{,}2,\ v_x=3,\ v_y=-4\)</p>
+                    <p class="fragment">\(E=\frac{0{,}2(9+16)}{2}=2{,}5\)</p>
+                    <p class="fragment">Координаты сохраняем отдельно: они понадобятся при вычислении расстояний для
+                        первого ответа</p>
+                </section>
+                <section>
+                    <h2>Чтение частиц</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>particles = []
+for line in open('demo_27.txt'):
+    x, y, vx, vy, m, tag = line.replace(',', '.').split()
+    x, y, vx, vy, m = map(float, (x, y, vx, vy, m))
+    e = m * (vx**2 + vy**2) / 2
+    particles.append((e, x, y, tag))</code></pre>
+                    </div>
+                    <p class="fragment">Имя файла заменяем на фактическое</p>
+                </section>
+                <section>
+                    <h2>Разбиение по энергии</h2><svg style="width:90%" viewbox="0 0 600 150">
+                        <path d="M30 80 H570" stroke="#aaa"></path>
+                        <circle cx="50" cy="80" fill="#f5a623" r="8"></circle>
+                        <circle cx="65" cy="80" fill="#f5a623" r="8"></circle>
+                        <circle cx="90" cy="80" fill="#f5a623" r="8"></circle>
+                        <circle cx="210" cy="80" fill="#66b5ef" r="8"></circle>
+                        <circle cx="235" cy="80" fill="#66b5ef" r="8"></circle>
+                        <circle cx="250" cy="80" fill="#66b5ef" r="8"></circle>
+                        <circle cx="360" cy="80" fill="#a8d875" r="8"></circle>
+                        <circle cx="390" cy="80" fill="#a8d875" r="8"></circle>
+                        <circle cx="500" cy="80" fill="#ed6684" r="8"></circle>
+                        <circle cx="530" cy="80" fill="#ed6684" r="8"></circle>
+                        <g fill="#ddd" font-size="17"><text x="40" y="120">1</text><text x="205" y="120">5</text><text
+                                x="355" y="120">9</text><text x="490" y="120">13</text></g>
+                    </svg>
+                    <p class="fragment">Сортируем по энергии</p>
+                    <p class="fragment">Добавляем очередную частицу, пока \(E-E_{min}\le R\). Иначе начинаем новый
+                        кластер</p>
+                    <p class="fragment">При гарантированном единственном разбиении на K групп этот жадный проход даёт
+                        нужное разбиение; проверяем K</p>
+                </section>
+                <section>
+                    <h2>Ловушка: сравнение с соседом</h2>
+                    <h3>\(1\to2{,}5\to4\)</h3>
+                    <p class="fragment">При \(R=2\) обе соседние разности равны \(1{,}5\), поэтому проверка только
+                        соседей ошибочно объединит все три точки</p>
+                    <p class="fragment">Однако размах всей группы \(4-1=3&gt;2\), что нарушает ограничение</p>
+                    <div class="opinion fragment">Сравниваем с первым элементом группы, а не с предыдущим</div>
+                </section>
+                <section>
+                    <h2>Livecoding: разбиваем частицы</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def split_energy(particles, R):
+    ordered = sorted(particles, key=lambda p: p[0])
+    clusters = []
+    # TODO: пройти по ordered
+    # TODO: создать группу или добавить в последнюю
+    return clusters</code></pre>
+                    </div>
+                    <p class="fragment">Проверка: энергии [1, 2, 4, 5, 9], R=1 → 3 группы</p>
+                </section>
+                <section>
+                    <h2>Проверяем разбиение</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>clusters = split_energy(particles, 2.0)
+assert len(clusters) == 4
+assert sum(map(len, clusters)) == len(particles)
+for c in clusters:
+    print(len(c), c[0][0], c[-1][0])
+    assert c[-1][0] - c[0][0] &lt;= 2.0</code></pre>
+                    </div>
+                    <p class="fragment">Если проверка не проходит, исследуем данные и погрешность float</p>
+                </section>
+                <section>
+                    <h2>Центр по энергии</h2>
+                    <p>Рассмотрим пять частиц с энергиями \(1,2,3,8,9\)</p>
+                    <table>
+                        <tr>
+                            <th>Энергия кандидата</th>
+                            <th>Сумма расстояний</th>
+                        </tr>
+                        <tr class="fragment">
+                            <td>2</td>
+                            <td>15</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td>3</td>
+                            <td>14</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td>8</td>
+                            <td>19</td>
+                        </tr>
+                    </table>
+                    <p class="fragment">Для суммы абсолютных разностей минимум достигается на медиане. После сортировки
+                        не нужен двойной цикл</p>
+                    <p class="fragment">При чётном количестве обе средние точки минимизируют сумму; нужно учитывать
+                        условие об однозначности центра</p>
+                </section>
+                <section>
+                    <h2>Livecoding: Q₁</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>from math import dist
+q1 = 0
+for c in clusters:
+    selected = [p for p in c if p[3] == "II"]
+    # TODO: перебрать пары selected
+    # TODO: dist(a[1:3], b[1:3])
+    # TODO: обновить q1</code></pre>
+                    </div>
+                    <div class="opinion fragment">Почему нельзя брать пары из разных кластеров?</div>
+                </section>
+                <section>
+                    <h2>Livecoding: Q₂</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def energy_center(c):
+    # TODO: найти медиану энергии
+    ...
+
+q2 = max(energy_center(c)[0] for c in clusters)</code></pre>
+                    </div>
+                    <p class="fragment">Для чётного размера проверяем обе средние точки и исходное условие; не выбираем
+                        произвольно при разных энергиях</p>
+                </section>
+                <section>
+                    <h2>Формат ответа</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>print(int(q1 * 10000), int(q2 * 10000))</code></pre>
+                    </div>
+                    <p class="fragment">int отбрасывает дробную часть; round округляет</p>
+                    <p class="fragment">Ключ проекта демоверсии: <span class="mark">539936 100704</span></p>
+                    <p class="fragment">Ответ проверен запуском на исходном файле ФИПИ</p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <div class="lesson-time">48</div>
+                    <h2>Практика: открытый банк</h2>
+                    <p><a href="https://100points.ru/bank/ege/informatics/kim-27/">Подборка банка, ID 1209</a> · <a
+                            href="https://ege.fipi.ru/bank/">Банк ФИПИ</a></p>
+                    <ul style="font-size:.85em;line-height:1.5">
+                        <li class="fragment">Файл A: 2 кластера, прямоугольники \(7\times7\)</li>
+                        <li class="fragment">Файл B: 3 кластера, прямоугольники \(9\times9\)</li>
+                        <li class="fragment">Для каждого файла: средние x и y центров</li>
+                        <li class="fragment">Ответ: абсолютные значения целых частей после умножения на 10 000</li>
+                    </ul>
+                    <p class="fragment">На уроке решаем файл A; B — домашнее задание</p>
+                </section>
+                <section>
+                    <h2>План самостоятельной работы</h2>
+                    <ul style="font-size:.85em;line-height:1.5">
+                        <li class="fragment">Скачать <a href="/practice-ege/10-clustering/1209_A.txt" download>1209_A.txt</a> и <a href="/practice-ege/10-clustering/6_1209_a.py" download>заготовку</a></li>
+                        <li class="fragment">Прочитать точки и построить график</li>
+                        <li class="fragment">Найти разделяющую границу, если она очевидна</li>
+                        <li class="fragment">Проверить количество точек и кластеров</li>
+                        <li class="fragment">Вызвать center для каждой группы</li>
+                    </ul>
+                    <div class="opinion fragment">Если простой границы нет, оставляем автоматическое разделение на урок
+                        2</div>
+                </section>
+                <section>
+                    <h2>От центров к ответу</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>centers = [center(c) for c in clusters]
+px = sum(p[0] for p in centers) / len(centers)
+py = sum(p[1] for p in centers) / len(centers)
+print(abs(int(px * 10000)), abs(int(py * 10000)))</code></pre>
+                    </div>
+                    <p class="fragment">Усредняем центры, а не все точки</p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <div class="lesson-time">57</div>
+                    <h2>Подведём итоги</h2>
+                    <ul style="font-size:.85em;line-height:1.5">
+                        <li class="fragment">KNN определяет класс нового объекта по известным меткам, а кластеризация
+                            выделяет группы без готовых меток</li>
+                        <li class="fragment">Сначала читаем условие и выбираем признаки</li>
+                        <li class="fragment">Разделяем данные и проверяем группы</li>
+                        <li class="fragment">Центр — по определению задачи</li>
+                        <li class="fragment">Ответ вычисляем и преобразуем строго по условию</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Домашнее задание</h2>
+                    <ul style="font-size:.85em;line-height:1.5">
+                        <li class="fragment">Завершить <a href="/practice-ege/10-clustering/1209_B.txt" download>файл B задания ID 1209</a> · <a href="/practice-ege/10-clustering/hw_1209_b.py" download>заготовка</a></li>
+                        <li class="fragment">Повторить решение демоверсии без подсказок</li>
+                        <li class="fragment">Принести код и промежуточные размеры кластеров</li>
+                    </ul>
+                    <p class="fragment">Следующий урок: автоматическое выделение групп, аномалии, более сложные условия
+                    </p>
+                </section>
+            </section>
+        </div>
+    </div>
+    <script src="/utils/lib/js/head.min.js"></script>
+    <script src="/utils/js/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            dependencies: [
+                { src: '/utils/lib/js/classList.js', condition: function () { return !document.body.classList; } },
+                { src: '/utils/plugin/markdown/marked.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/markdown/markdown.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } },
+                { src: '/utils/plugin/zoom-js/zoom.js', async: true },
+                { src: '/utils/plugin/notes/notes.js', async: true }
+            ]
+        });
+        Reveal.configure({ slideNumber: 'c/t' });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script>if (typeof renderMathInElement === 'function') { renderMathInElement(document.querySelector('.slides'), { delimiters: [{ left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true }], throwOnError: false }); Reveal.layout(); }</script>
+</body>
+
+</html>

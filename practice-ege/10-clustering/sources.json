@@ -1,0 +1,21 @@
+{
+  "checked": "2026-12-06",
+  "task_1209": "https://100points.ru/bank/ege/informatics/kim-27/",
+  "files": [
+    {
+      "file": "1209_A.txt",
+      "source": "https://s3-bank.100points.ru/tasks/1794860747244-76uk8cia-1209_A.txt",
+      "sha256": "9c9faa7f8c0628d31da29e201e14016df4cbb3a691dc8d800e24b89162d28cf6"
+    },
+    {
+      "file": "1209_B.txt",
+      "source": "https://s3-bank.100points.ru/tasks/1794860748511-k5xix24q-1209_B.txt",
+      "sha256": "6621a7cd42ba3462312cf3b31362d1144305a420d2b116032eafd8201dca151a"
+    },
+    {
+      "file": "demo_27.txt",
+      "source": "https://doc.fipi.ru/ege/demoversii-specifikacii-kodifikatory/2027/inf_11_2027.zip",
+      "sha256": "ad36710cf8a489ba6e1d79357974f6e6463b98b5225084be78352ab83407597b"
+    }
+  ]
+}
