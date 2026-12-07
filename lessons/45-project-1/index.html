@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Системный аналитик · проектный блок</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+        name="viewport" />
+    <link href="/utils/css/reveal.css" rel="stylesheet" />
+    <link href="/utils/lib/css/animate.css" rel="stylesheet" />
+    <link href="/utils/css/theme/night.css" id="theme" rel="stylesheet" />
+    <link href="/utils/lib/css/zenburn.css" rel="stylesheet" />
+    <link href="/utils/css/custom-base.css" rel="stylesheet" />
+    <link href="css-custom/custom.css" rel="stylesheet" />
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? '/utils/css/print/pdf.css'
+            : '/utils/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <style>
+        .lesson-content {
+            font-size: .76em;
+            line-height: 1.35
+        }
+
+        .lesson-content table {
+            font-size: .79em;
+            margin: .5em auto
+        }
+
+        .lesson-content li {
+            margin: .28em 0
+        }
+
+        .flowline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45em;
+            margin: 1em 0
+        }
+
+        .node {
+            flex: 1;
+            border: 2px solid #7998ad;
+            border-radius: 10px;
+            padding: .65em .3em;
+            font-size: .86em;
+            background: rgba(110, 150, 180, .12)
+        }
+
+        .arrow {
+            color: #aaa
+        }
+
+        .prompt {
+            white-space: pre-wrap;
+            text-align: left;
+            padding: 1em !important;
+            font-size: .72em !important;
+            line-height: 1.45 !important;
+            box-shadow: none !important;
+            border: 1px solid #777
+        }
+
+        .lesson-content .opinion {
+            margin-top: .7em
+        }
+
+        .lesson-content .compare-block {
+            font-size: .9em
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section>
+                <h1 class="animated">Системный аналитик</h1>
+                <p>От идеи до программного продукта</p>
+                <p style="font-size:.55em">Проектный блок · урок 1 из 8</p>
+            </section>
+            <section><!-- lesson-time: 0 -->
+                <section>
+                    <h2>От алгоритмов к продукту</h2>
+                    <div class="lesson-content">
+                        <p>До сих пор мы писали программы, решающие отдельные задачи. Теперь создадим сайт, которым
+                            сможет пользоваться другой человек.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Что изучали</th>
+                                        <th>Где применим</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Динамическое программирование</td>
+                                        <td>Поиск названия с опечаткой</td>
+                                    </tr>
+                                    <tr>
+                                        <td>KNN</td>
+                                        <td>Подбор похожих фильмов</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Кластеризация</td>
+                                        <td>Группы пользователей со схожими вкусами</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Это возможные функции нашей кинотеки, а не обязательный набор алгоритмов.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Что будем создавать?</h2>
+                    <div class="lesson-content">
+                        <p>Представь: вечером хочется посмотреть фильм, но выбирать из тысяч названий неудобно.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Найти фильм</div><span class="arrow">→</span>
+                                <div class="node">Узнать о нём</div><span class="arrow">→</span>
+                                <div class="node">Выбрать, где смотреть</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Наша кинотека поможет выбрать фильм, а для просмотра направит в другой легальный сервис.
+                            </p>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Чем такой сайт отличается от онлайн-кинотеатра?</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Почему не начать с кода?</h2>
+                    <div class="lesson-content">
+                        <p>Заказчик говорит: «Сделайте сайт для выбора кино». Два разработчика могут понять это
+                            совершенно по-разному.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Первый</strong>
+                                    <p>Каталог с поиском и фильтрами</p>
+                                </div>
+                                <div class="node"><strong>Второй</strong>
+                                    <p>Сайт с персональными рекомендациями</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Прежде чем писать код, нужно договориться, какой результат мы хотим получить.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 5 -->
+                <section>
+                    <h2>Как создают программный продукт</h2>
+                    <div class="lesson-content">
+                        <p>Работа над приложением не заканчивается написанием кода. У каждого этапа есть свой результат.
+                        </p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Этап</th>
+                                        <th>Результат на примере кинотеки</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Анализ</td>
+                                        <td>Список необходимых функций</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Проектирование</td>
+                                        <td>Макеты и устройство системы</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Разработка</td>
+                                        <td>Работающее приложение</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Тестирование</td>
+                                        <td>Проверка функций и исправления</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Публикация и поддержка</td>
+                                        <td>Доступный сайт и дальнейшие улучшения</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Эти этапы называют жизненным циклом ПО (SDLC). Они могут повторяться.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Waterfall: работа по этапам</h2>
+                    <div class="lesson-content">
+                        <p>Представим, что заказчик заранее точно знает, каким должен быть сайт. Можно сначала
+                            согласовать весь план, затем последовательно выполнять этапы.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Требования</div><span class="arrow">→</span>
+                                <div class="node">Проектирование</div><span class="arrow">→</span>
+                                <div class="node">Код</div><span class="arrow">→</span>
+                                <div class="node">Проверка</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Такой подход называют каскадным (Waterfall). Если после разработки заказчик изменит
+                                требования, часть работы придётся переделать.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Agile: работа небольшими шагами</h2>
+                    <div class="lesson-content">
+                        <p>А если заказчик пока не знает, какие рекомендации понравятся зрителям? Можно показать раннюю
+                            версию и собрать отзывы.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Каталог</div><span class="arrow">→</span>
+                                <div class="node">Каталог + оценки</div><span class="arrow">→</span>
+                                <div class="node">Каталог + рекомендации</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Agile — принципы гибкой разработки: регулярно получать обратную связь и корректировать
+                                план.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как команда организует задачи</h2>
+                    <div class="lesson-content">
+                        <p>Даже небольшой сайт состоит из десятков задач. Нужно понимать, что уже сделано и что делать
+                            дальше.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Scrum</strong>
+                                    <p>Работа короткими циклами (спринтами). Например, за две недели сделать поиск.</p>
+                                </div>
+                                <div class="node"><strong>Kanban</strong>
+                                    <p>Задачи движутся по доске. Новую берём, когда освобождается место в работе.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>К работе</th>
+                                        <th>В работе</th>
+                                        <th>Готово</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Поиск</td>
+                                        <td>Каталог</td>
+                                        <td>Требования</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Для нашего проекта достаточно простой доски задач.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 13 -->
+                <section>
+                    <h2>Кто такой системный аналитик?</h2>
+                    <div class="lesson-content">
+                        <p>Заказчик знает, какую проблему хочет решить, но не всегда может подробно описать работу
+                            программы.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Заказчик: хочу выбирать кино</div><span class="arrow">→</span>
+                                <div class="node">Аналитик: уточняет правила</div><span class="arrow">→</span>
+                                <div class="node">Разработчик: пишет код</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p><mark>Системный аналитик</mark> выясняет требования и описывает поведение системы так,
+                                чтобы команда одинаково его понимала.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как аналитик задаёт вопросы</h2>
+                    <div class="lesson-content">
+                        <p>Заказчик просит добавить поиск фильмов. Этого недостаточно, чтобы понять, как его
+                            реализовать.</p>
+                        <div class="fragment">
+                            <ul>
+                                <li>Ищем только по названию или также по актёрам?</li>
+                                <li>Должно ли «Интер» находить «Интерстеллар»?</li>
+                                <li>Что показываем, если ничего не найдено?</li>
+                            </ul>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Попробуй ответить на эти вопросы от лица заказчика.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Кого нужно учитывать?</h2>
+                    <div class="lesson-content">
+                        <p>Решение о работе сайта затрагивает не только заказчика. Людей и организации, заинтересованные
+                            в результате, называют стейкхолдерами.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Кто</th>
+                                        <th>Что ему важно</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Зритель</td>
+                                        <td>Удобно выбрать кино</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Владелец сайта</td>
+                                        <td>Полезный продукт в срок</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Разработчик</td>
+                                        <td>Понятные правила работы</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Владелец источника данных</td>
+                                        <td>Соблюдение условий использования</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Аналитик помогает согласовать интересы участников.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Кто за что отвечает?</h2>
+                    <div class="lesson-content">
+                        <p>Представим, что кинотеке нужна функция избранного. Разные специалисты решают разные части
+                            одной задачи.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Специалист</th>
+                                        <th>Пример работы</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Бизнес-аналитик</td>
+                                        <td>Выясняет, зачем зрителям избранное</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Системный аналитик</td>
+                                        <td>Описывает добавление и удаление фильма</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Архитектор</td>
+                                        <td>Определяет устройство системы</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Разработчик</td>
+                                        <td>Реализует функцию</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Менеджер проекта</td>
+                                        <td>Организует сроки и работу команды</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>В маленьких командах один человек может совмещать несколько ролей.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Что остаётся после работы аналитика?</h2>
+                    <div class="lesson-content">
+                        <p>Устную договорённость легко забыть. Поэтому аналитик записывает решения и рисует схемы.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Документ</strong>
+                                    <p>Правила поиска, сценарии и ожидаемые результаты</p>
+                                </div>
+                                <div class="node"><strong>Схема</strong>
+                                    <p>Какие шаги выполняет пользователь и как отвечает сайт</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Мы будем хранить документы в Markdown (.md): обычном тексте с заголовками и списками.</p>
+                        </div>
+                        <div class="fragment">
+                            <pre class="prompt"># Поиск
+- Искать по названию
+- Если ничего не найдено, показать сообщение</pre>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как стать системным аналитиком?</h2>
+                    <div class="lesson-content">
+                        <p>Аналитику нужно уметь разбираться в чужих задачах, задавать вопросы и понимать устройство
+                            программ.</p>
+                        <div class="fragment">
+                            <ul>
+                                <li>Логика: предусмотреть разные варианты поведения</li>
+                                <li>Коммуникация: уточнить и согласовать требования</li>
+                                <li>Технические знания: понимать, где хранятся данные и как части системы
+                                    взаимодействуют</li>
+                            </ul>
+                        </div>
+                        <div class="fragment">
+                            <p>Junior обычно начинает с небольших функций; с опытом берёт более сложные системы.
+                                Технические инструменты изучим на следующих уроках.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 21 -->
+                <section>
+                    <h2>Что такое требования?</h2>
+                    <div class="lesson-content">
+                        <p>Требование — описание того, что нужно получить от будущей системы. Оно помогает договориться
+                            о результате до разработки.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Пожелание</strong>
+                                    <p>Хочу удобную кинотеку</p>
+                                </div>
+                                <div class="node"><strong>Требование</strong>
+                                    <p>Пользователь может найти фильм по части названия</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Вторую формулировку разработчик может реализовать, а тестировщик — проверить.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>От цели к требованиям</h2>
+                    <div class="lesson-content">
+                        <p>Одно пожелание можно раскрыть на нескольких уровнях: зачем нужен продукт, что хочет
+                            пользователь и что должна делать программа.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Уровень</th>
+                                        <th>Пример</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Цель бизнеса</td>
+                                        <td>Помочь быстрее выбрать фильм</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Потребность пользователя</td>
+                                        <td>Найти фильм на вечер</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Требование к системе</td>
+                                        <td>Показывать фильмы выбранного жанра</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Какие ещё функции помогут достичь этой цели?</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Функциональные требования</h2>
+                    <div class="lesson-content">
+                        <p>Функциональные требования определяют, <mark>что должна уметь система</mark>. Каждое описывает
+                            конкретное действие или результат.</p>
+                        <div class="fragment">
+                            <ul>
+                                <li>Искать фильмы по названию</li>
+                                <li>Показывать описание и год выпуска</li>
+                                <li>Сохранять фильм в избранное</li>
+                                <li>Предлагать похожие фильмы</li>
+                            </ul>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Сформулируй требование для выставления оценки.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Нефункциональные требования</h2>
+                    <div class="lesson-content">
+                        <p>Если функциональные требования определяют, что делает система, то нефункциональные описывают
+                            качество её работы и ограничения.</p>
+                        <div class="fragment">
+                            <p>Например, скорость поиска, защита личных данных, поддержка браузеров.</p>
+                        </div>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Расплывчато</strong>
+                                    <p>Поиск должен быть быстрым</p>
+                                </div>
+                                <div class="node"><strong>Проверяемо</strong>
+                                    <p>Поиск среди 1000 фильмов занимает не более 1 секунды на согласованном тестовом
+                                        компьютере</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Конкретное условие позволяет проверить, выполнено ли требование.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>User Story: зачем нужна функция?</h2>
+                    <div class="lesson-content">
+                        <p>Можно написать «добавить кнопку избранного». Но это не объясняет, зачем она пользователю.
+                            User Story описывает потребность от его лица.</p>
+                        <div class="fragment">
+                            <p><mark>Как</mark> зритель, <mark>я хочу</mark> сохранять фильмы, <mark>чтобы</mark>
+                                посмотреть их позже.</p>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Составь такую историю для рекомендаций.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Use Case: как работает функция?</h2>
+                    <div class="lesson-content">
+                        <p>User Story объясняет цель, а сценарий использования (Use Case) описывает шаги пользователя и
+                            системы.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Шаг</th>
+                                        <th>Что происходит</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Зритель вводит название</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Сайт ищет совпадения</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Сайт показывает фильмы</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Если нет совпадений</td>
+                                        <td>Сайт сообщает об этом</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Если поиск не работает</td>
+                                        <td>Сайт предлагает повторить попытку</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Сценарий нужен, чтобы не забыть случаи, когда всё идёт не по плану.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как понять, что функция готова?</h2>
+                    <div class="lesson-content">
+                        <p>Критерии приёмки — условия, по которым мы проверяем выполнение требования.</p>
+                        <div class="fragment">
+                            <p><strong>Дано:</strong> зритель вошёл в аккаунт.<br><strong>Когда:</strong> нажимает «В
+                                избранное».<br><strong>Тогда:</strong> фильм появляется в списке и остаётся там после
+                                обновления страницы.</p>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Что должно произойти при повторном нажатии? Согласуем правило и добавим
+                                критерий.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>MVP: минимально жизнеспособная версия</h2>
+                    <div class="lesson-content">
+                        <p>У нас только семь следующих занятий. Если сразу делать все идеи, можем не закончить ни одной
+                            рабочей версии.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Первая версия</strong>
+                                    <p>Каталог, поиск, оценки, рекомендации, ссылки при наличии данных</p>
+                                </div>
+                                <div class="node"><strong>Позже</strong>
+                                    <p>Комментарии, друзья, совместный выбор кино</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p><mark>MVP</mark> — минимальная версия, которая уже позволяет проверить основную пользу
+                                продукта.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как выбрать функции для MVP?</h2>
+                    <div class="lesson-content">
+                        <p>MoSCoW — способ разделить требования по важности для конкретной версии.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Приоритет</th>
+                                        <th>Смысл</th>
+                                        <th>Пример</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Must</td>
+                                        <td>Без этого версия не решает задачу</td>
+                                        <td>Каталог</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Should</td>
+                                        <td>Важно, но можно отложить</td>
+                                        <td>Избранное</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Could</td>
+                                        <td>Хорошо иметь при наличии времени</td>
+                                        <td>Комментарии</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Won’t now</td>
+                                        <td>Не делаем в этой версии</td>
+                                        <td>Собственный видеоплеер</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Приоритет зависит от цели продукта, а не от сложности функции.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 33 -->
+                <section>
+                    <h2>Что происходит при открытии сайта?</h2>
+                    <div class="lesson-content">
+                        <p>Когда ты открываешь кинотеку, браузер показывает страницу. Но откуда он узнаёт, какие фильмы
+                            существуют и какие ты оценил?</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Твой браузер</div><span class="arrow">→</span>
+                                <div class="node">Интернет</div><span class="arrow">→</span>
+                                <div class="node">Удалённый компьютер</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Браузер выступает клиентом: запрашивает информацию. Сервер — программа, которая принимает
+                                запросы и отвечает на них.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Frontend: то, с чем мы взаимодействуем</h2>
+                    <div class="lesson-content">
+                        <p>Введи название фильма в поле поиска. Поле, кнопки, карточки и реакция страницы на действия
+                            пользователя относятся к frontend.</p>
+                        <div class="fragment">
+                            <div class="node" style="text-align:left"><strong>Кинотека</strong>
+                                <p style="border:1px solid #888;padding:.3em">Интерстеллар　　🔍</p>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                                    <div class="node">Интерстеллар<br>2014</div>
+                                    <div class="node">Похожие фильмы</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Frontend — клиентская часть приложения. В нашем случае её код работает в браузере.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Backend: что происходит за экраном</h2>
+                    <div class="lesson-content">
+                        <p>Нажатие кнопки само по себе не знает, какие фильмы подходят. Нужна программа, которая получит
+                            название, найдёт совпадения и вернёт результат.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Название фильма</div><span class="arrow">→</span>
+                                <div class="node">Сервер ищет совпадения</div><span class="arrow">→</span>
+                                <div class="node">Список фильмов</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Backend — серверная часть приложения. Она выполняет правила работы продукта, например
+                                проверяет, кто может менять оценку.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>База данных: где хранится информация?</h2>
+                    <div class="lesson-content">
+                        <p>Если хранить оценки только в переменной Python, они исчезнут после завершения программы.
+                            Нужно сохранять информацию между запусками.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Номер фильма</th>
+                                        <th>Название</th>
+                                        <th>Год</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Интерстеллар</td>
+                                        <td>2014</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Начало</td>
+                                        <td>2010</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>База данных позволяет организованно хранить, находить и изменять записи. На отдельном
+                                уроке научимся работать с таблицами.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как части сайта работают вместе?</h2>
+                    <div class="lesson-content">
+                        <p>Зритель вводит название. Проследим путь запроса и ответа.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Frontend<br>передаёт название</div><span class="arrow">→</span>
+                                <div class="node">Backend<br>обрабатывает запрос</div><span class="arrow">→</span>
+                                <div class="node">База данных<br>находит записи</div>
+                            </div>
+                        </div><br>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Показывает карточки</div><span class="arrow">←</span>
+                                <div class="node">Возвращает результат</div><span class="arrow">←</span>
+                                <div class="node">Возвращает записи</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Такое разделение обязанностей — пример архитектуры приложения, то есть его устройства.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как программы договариваются?</h2>
+                    <div class="lesson-content">
+                        <p>Чтобы frontend и backend понимали друг друга, нужно заранее договориться, какую информацию
+                            передавать и что получать в ответ.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Запрос</strong>
+                                    <p>Найди фильм с названием «Интерстеллар»</p>
+                                </div>
+                                <div class="node"><strong>Ответ</strong>
+                                    <p>Название: Интерстеллар; год: 2014</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Набор правил обращения к программе называют API. Пока достаточно понять его назначение;
+                                техническую запись запросов изучим на уроке backend.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>В каком порядке будем создавать сайт?</h2>
+                    <div class="lesson-content">
+                        <p>Готовый сайт обращается от интерфейса к серверу и базе. Но создавать эти части можно в другом
+                            порядке.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Frontend<br>пример данных</div><span class="arrow">→</span>
+                                <div class="node">База данных<br>реальное хранение</div><span class="arrow">→</span>
+                                <div class="node">Backend<br>связывает части</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Сначала увидим, какие сведения нужны на экране. Затем организуем их хранение и только
+                                потом напишем серверную логику.</p>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Почему интерфейс на первом этапе может работать без сервера?</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Наши восемь уроков</h2>
+                    <div class="lesson-content">
+                        <p>На каждом занятии познакомимся с профессией и создадим соответствующую часть продукта.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Урок</th>
+                                        <th>Специалист</th>
+                                        <th>Результат</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Системный аналитик</td>
+                                        <td>План и требования</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>UI/UX-дизайнер</td>
+                                        <td>Внешний вид и удобство</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Frontend-разработчик</td>
+                                        <td>Страницы сайта</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Инженер БД</td>
+                                        <td>Хранение данных</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Backend-разработчик</td>
+                                        <td>Серверная логика</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>ML-инженер</td>
+                                        <td>Рекомендации</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>QA-инженер</td>
+                                        <td>Проверка качества</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>DevOps-инженер</td>
+                                        <td>Публикация сайта</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 45 -->
+                <section>
+                    <h2>Практика 1. Концепция</h2>
+                    <div class="lesson-content">
+                        <p>Теперь ты системный аналитик собственной кинотеки. Сначала определи, для кого она и какую
+                            проблему решает.</p>
+                        <div class="fragment">
+                            <p>Придумай название, аудиторию и главное отличие от других сервисов. Запиши 3–5
+                                предложений.</p>
+                        </div>
+                        <div class="fragment">
+                            <p>Пример: CineMatch помогает зрителям выбрать фильм на вечер, учитывая их вкусы, и найти
+                                легальный способ просмотра.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Изучаем существующие продукты</h2>
+                    <div class="lesson-content">
+                        <p>Аналитик изучает похожие продукты, чтобы понять привычки пользователей и найти удачные
+                            решения.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Сервис</th>
+                                        <th>На что посмотреть</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Кинопоиск</td>
+                                        <td>Карточка фильма</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IMDb</td>
+                                        <td>Поиск и сведения о фильме</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Letterboxd</td>
+                                        <td>Оценки и списки</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Открой два сервиса. Запиши по одному удачному решению и недостатку. Не копируй весь
+                                продукт.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Границы проекта</h2>
+                    <div class="lesson-content">
+                        <p>Чтобы не превратить кинотеку в огромный онлайн-кинотеатр, заранее определим, чего в ней не
+                            будет.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Входит</strong>
+                                    <p>Каталог, оценки, рекомендации, ссылки на легальный просмотр</p>
+                                </div>
+                                <div class="node"><strong>Не входит</strong>
+                                    <p>Хранение видео, оплата подписок, собственный стриминг</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Запиши согласованные границы рядом с концепцией.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 53 -->
+                <section>
+                    <h2>Практика 2. Приоритеты</h2>
+                    <div class="lesson-content">
+                        <p>Распредели функции по MoSCoW. Помни: Must — то, без чего основная идея не работает.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Функция</th>
+                                        <th>Приоритет</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Каталог и поиск</td>
+                                        <td>?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Регистрация и вход</td>
+                                        <td>?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Оценки</td>
+                                        <td>?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Избранное</td>
+                                        <td>?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Рекомендации</td>
+                                        <td>?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ссылки на просмотр</td>
+                                        <td>?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Комментарии</td>
+                                        <td>?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Группировка пользователей</td>
+                                        <td>?</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Объясни выбор. Если рекомендации обязательны, какие данные понадобятся для них?</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Описываем сценарии</h2>
+                    <div class="lesson-content">
+                        <p>Выбери функцию и опиши, что делает пользователь и что отвечает сайт.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Войти</div><span class="arrow">→</span>
+                                <div class="node">Найти фильм</div><span class="arrow">→</span>
+                                <div class="node">Поставить оценку</div><span class="arrow">→</span>
+                                <div class="node">Получить рекомендации</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Запиши два дополнительных сценария: новый пользователь без оценок и фильм без известной
+                                ссылки на просмотр.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Проверяем требования</h2>
+                    <div class="lesson-content">
+                        <p>Для трёх обязательных функций напиши критерии приёмки. Они пригодятся на уроке тестирования.
+                        </p>
+                        <div class="fragment">
+                            <p>Пример: если в каталоге есть «Интерстеллар», поиск по этому названию показывает его
+                                карточку. Если совпадений нет, появляется понятное сообщение.</p>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Как проверить сохранение оценки?</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Какие страницы понадобятся?</h2>
+                    <div class="lesson-content">
+                        <p>Сценарии помогают понять, какие экраны нужны пользователю. Пока рисуем только переходы, без
+                            дизайна.</p>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Главная</div><span class="arrow">→</span>
+                                <div class="node">Каталог</div><span class="arrow">→</span>
+                                <div class="node">Карточка фильма</div>
+                            </div>
+                        </div><br>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Вход</div><span class="arrow">→</span>
+                                <div class="node">Личный кабинет</div><span class="arrow">→</span>
+                                <div class="node">Рекомендации</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Нарисуй свою карту страниц. Отметь, какие доступны без входа, а какие требуют аккаунта.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 63 -->
+                <section>
+                    <h2>Практика 3. Откуда взять фильмы?</h2>
+                    <div class="lesson-content">
+                        <p>Чтобы наполнить каталог, нужны названия, годы, жанры и изображения. Вручную собирать тысячи
+                            записей долго.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Готовый источник</strong>
+                                    <p>Получаем данные из разрешённого каталога или набора данных</p>
+                                </div>
+                                <div class="node"><strong>Свой набор</strong>
+                                    <p>Создаём небольшой тестовый каталог, пока внешний источник не выбран</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Сначала определим необходимые сведения, затем проверим, где их можно законно получить.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>API или парсинг?</h2>
+                    <div class="lesson-content">
+                        <p>Внешний сервис может предоставлять специальный способ получить данные программой. Это API.
+                            Если такого способа нет, иногда извлекают данные из страниц сайта — это парсинг.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>API</strong>
+                                    <p>Получаем сведения в заранее описанном формате</p>
+                                </div>
+                                <div class="node"><strong>Парсинг</strong>
+                                    <p>Извлекаем сведения из разметки страницы; при изменении сайта код может сломаться
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Кандидаты: TMDB для сведений о фильмах, MovieLens для экспериментов с оценками. Источник
+                                ссылок на просмотр ещё нужно проверить по региону и условиям использования.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Какие данные будем хранить?</h2>
+                    <div class="lesson-content">
+                        <p>Представь, что два пользователя оценили один фильм. Если хранить только оценку рядом с
+                            названием, мы не узнаем, кто её поставил.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Пользователь</th>
+                                        <th>Фильм</th>
+                                        <th>Оценка</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Анна</td>
+                                        <td>Начало</td>
+                                        <td>9</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Иван</td>
+                                        <td>Начало</td>
+                                        <td>7</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Анна</td>
+                                        <td>Интерстеллар</td>
+                                        <td>10</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Значит, нужно хранить отдельно пользователей, фильмы и сведения о том, кто какой фильм
+                                оценил. Это начало модели данных.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Рекомендации для нового зрителя</h2>
+                    <div class="lesson-content">
+                        <p>KNN может подобрать фильмы на основе предпочтений. Но что делать, если человек только
+                            зарегистрировался и ещё ничего не оценил?</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Нет истории</strong>
+                                    <p>Предложить выбрать жанры или показать популярное</p>
+                                </div>
+                                <div class="node"><strong>Есть история</strong>
+                                    <p>Подбирать фильмы, похожие на понравившиеся</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Отсутствие начальных данных называют проблемой холодного старта. Выбери правило для нашей
+                                первой версии.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Какие технологии понадобятся?</h2>
+                    <div class="lesson-content">
+                        <p>Технологический стек — набор языков и инструментов, из которых создают продукт. Сейчас
+                            выбираем предварительно, изучать их будем по очереди.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Часть</th>
+                                        <th>Инструмент и назначение</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Frontend</td>
+                                        <td>React и TypeScript — создание страниц и их поведения</td>
+                                    </tr>
+                                    <tr>
+                                        <td>База данных</td>
+                                        <td>PostgreSQL — хранение записей</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Backend</td>
+                                        <td>Python и FastAPI — серверная программа</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Рекомендации</td>
+                                        <td>Python, NumPy, scikit-learn — работа с данными и алгоритмами</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Публикация</td>
+                                        <td>Docker — упаковка приложения; GitHub — хранение версий кода</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Не нужно знать эти инструменты заранее. На каждом уроке разберём соответствующую часть.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Что может помешать проекту?</h2>
+                    <div class="lesson-content">
+                        <p>Риск — возможная проблема в будущем. Аналитик заранее продумывает, что делать, если она
+                            возникнет.</p>
+                        <div class="fragment">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Риск</th>
+                                        <th>Запасной план</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Источник фильмов недоступен</td>
+                                        <td>Использовать тестовый каталог</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Нет ссылок на просмотр</td>
+                                        <td>Честно сообщить, что сведения отсутствуют</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Нет оценок</td>
+                                        <td>Предложить выбор жанров</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Не хватает времени</td>
+                                        <td>Отложить необязательные функции</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="fragment">
+                            <p>Добавь ещё один риск и предложи решение.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 75 -->
+                <section>
+                    <h2>Практика 4. План задач</h2>
+                    <div class="lesson-content">
+                        <p>Большую функцию сложно выполнить сразу. Разобьём её на маленькие задачи. Список будущих работ
+                            называют backlog.</p>
+                        <div class="fragment">
+                            <p>Например, «сделать каталог»:</p>
+                        </div>
+                        <div class="fragment">
+                            <div class="flowline">
+                                <div class="node">Нарисовать карточку</div><span class="arrow">→</span>
+                                <div class="node">Показать тестовые фильмы</div><span class="arrow">→</span>
+                                <div class="node">Подключить реальные данные</div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Разбей одну выбранную функцию на три проверяемых шага. Расставь их в порядке выполнения.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как работать с нейросетью?</h2>
+                    <div class="lesson-content">
+                        <p>Если попросить ИИ «сделай кинотеку», он сам придумает требования. Результат может не совпасть
+                            с нашей идеей.</p>
+                        <div class="fragment">
+                            <div
+                                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left">
+                                <div class="node"><strong>Слишком общо</strong>
+                                    <p>Сделай мне сайт про фильмы</p>
+                                </div>
+                                <div class="node"><strong>С контекстом</strong>
+                                    <p>Вот цель, список функций, сценарии и ограничения. Составь документацию, не
+                                        добавляя новых функций.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fragment">
+                            <p>Мы принимаем решения, ИИ помогает их оформить. Любой результат нужно проверить.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Составляем техническое задание</h2>
+                    <div class="lesson-content">
+                        <p>Техническое задание (ТЗ) — документ, в котором фиксируем согласованный результат. Передай ИИ
+                            записи предыдущих заданий и этот промпт.</p>
+                        <div class="fragment">
+                            <pre class="prompt">Ты помогаешь системному аналитику учебной кинотеки.
+На основе моих записей составь ТЗ: цель, аудитория,
+функции и приоритеты, сценарии, критерии приёмки,
+страницы, данные, устройство системы и риски.
+Составь план: дизайн → frontend → БД → backend →
+рекомендации → тестирование → публикация.
+Не добавляй функции и не выдумывай источники данных.
+Неизвестное отметь вопросами. Код пока не пиши.</pre>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Проверяем документ ИИ</h2>
+                    <div class="lesson-content">
+                        <p>Нейросеть может пропустить договорённость или добавить то, чего мы не просили. Сравни
+                            результат с нашими записями.</p>
+                        <div class="fragment">
+                            <ul>
+                                <li>Все обязательные функции на месте?</li>
+                                <li>Можно проверить критерии приёмки?</li>
+                                <li>Нет ли новых функций или неподтверждённых источников?</li>
+                                <li>Сохранён ли порядок уроков?</li>
+                            </ul>
+                        </div>
+                        <div class="fragment">
+                            <p>Исправь найденные недостатки и сохрани согласованную версию.</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Сохраняем результаты</h2>
+                    <div class="lesson-content">
+                        <p>На следующих уроках будем возвращаться к этим решениям. Создай папку проекта и сохрани
+                            документы отдельно от будущего кода.</p>
+                        <div class="fragment">
+                            <pre class="prompt">cinema-project/
+├── README.md          # идея проекта
+└── docs/
+    ├── requirements.md # требования
+    ├── architecture.md # устройство системы
+    └── roadmap.md      # план работ</pre>
+                        </div>
+                        <div class="fragment">
+                            <p>Git позволяет хранить историю изменений файлов, а GitHub — разместить репозиторий в
+                                интернете. Если уже настроены, сохраним там; иначе пока достаточно локальной папки.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 85 -->
+                <section>
+                    <h2>Подведение итогов</h2>
+                    <div class="lesson-content">
+                        <p>Сегодня мы не писали приложение, но определили, что именно будем создавать.</p>
+                        <div class="fragment">
+                            <ul>
+                                <li>Аналитик превращает пожелания в понятные требования</li>
+                                <li>MVP помогает ограничить объём первой версии</li>
+                                <li>Frontend показывает интерфейс, backend выполняет правила, БД хранит данные</li>
+                                <li>Документация помогает команде и ИИ работать по одному плану</li>
+                            </ul>
+                        </div>
+                        <div class="fragment">
+                            <p class="opinion">Объясни своими словами, что происходит при сохранении фильма в избранное.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Домашнее задание</h2>
+                    <div class="lesson-content">
+                        <p>На следующем уроке будем проектировать внешний вид кинотеки. Подготовим материал для дизайна.
+                        </p>
+                        <div class="fragment">
+                            <ul>
+                                <li>Доработай ТЗ и ответь на оставшиеся вопросы</li>
+                                <li>Найди пять удачных решений интерфейса в существующих кинотеках</li>
+                                <li>Подготовь идеи главной страницы и карточки фильма</li>
+                            </ul>
+                        </div>
+                        <div class="fragment">
+                            <p>Для каждого примера объясни, почему он удобен пользователю.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+    <script src="/utils/lib/js/head.min.js"></script>
+    <script src="/utils/js/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            dependencies: [
+                { src: '/utils/lib/js/classList.js', condition: function () { return !document.body.classList; } },
+                { src: '/utils/plugin/markdown/marked.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/markdown/markdown.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } },
+                { src: '/utils/plugin/zoom-js/zoom.js', async: true },
+                { src: '/utils/plugin/notes/notes.js', async: true }
+            ]
+        });
+        Reveal.configure({ slideNumber: 'c/t' });
+    </script>
+</body>
+
+</html>

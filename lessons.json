@@ -937,10 +937,16 @@
     },
     {
       "number": 45,
-      "title": "Кинотека 1/8: системный аналитик — проектирование приложения",
+      "title": "Кинотека 1/8: системный аналитик",
       "date": "2026-12-07T18:00:00",
       "duration": 90,
-      "presentations": [],
+      "presentations": [
+        {
+          "title": "Презентация",
+          "link": "/lessons/45-project-1/",
+          "order": 1
+        }
+      ],
       "homeworks": []
     },
     {
@@ -948,7 +954,13 @@
       "title": "Кинотека 2/8: UI/UX-дизайнер — прототип и дизайн",
       "date": "2026-12-09T18:00:00",
       "duration": 60,
-      "presentations": [],
+      "presentations": [
+        {
+          "title": "Презентация",
+          "link": "/lessons/46-project-2/",
+          "order": 1
+        }
+      ],
       "homeworks": []
     },
     {
@@ -956,7 +968,13 @@
       "title": "Кинотека 3/8: frontend-разработчик — пользовательский интерфейс",
       "date": "2026-12-14T18:00:00",
       "duration": 90,
-      "presentations": [],
+      "presentations": [
+        {
+          "title": "Презентация",
+          "link": "/lessons/47-project-3/",
+          "order": 1
+        }
+      ],
       "homeworks": []
     },
     {
@@ -964,7 +982,13 @@
       "title": "Кинотека 4/8: backend-разработчик — сервер и API",
       "date": "2026-12-16T18:00:00",
       "duration": 60,
-      "presentations": [],
+      "presentations": [
+        {
+          "title": "Презентация",
+          "link": "/lessons/48-project-4/",
+          "order": 1
+        }
+      ],
       "homeworks": []
     },
     {
@@ -972,7 +996,13 @@
       "title": "Кинотека 5/8: инженер баз данных — PostgreSQL и импорт фильмов",
       "date": "2026-12-21T18:00:00",
       "duration": 90,
-      "presentations": [],
+      "presentations": [
+        {
+          "title": "Презентация",
+          "link": "/lessons/49-project-5/",
+          "order": 1
+        }
+      ],
       "homeworks": []
     },
     {
@@ -980,7 +1010,13 @@
       "title": "Кинотека 6/8: ML-инженер — рекомендации и кластеризация",
       "date": "2026-12-23T18:00:00",
       "duration": 60,
-      "presentations": [],
+      "presentations": [
+        {
+          "title": "Презентация",
+          "link": "/lessons/50-project-6/",
+          "order": 1
+        }
+      ],
       "homeworks": []
     },
     {
@@ -988,7 +1024,13 @@
       "title": "Кинотека 7/8: QA-инженер — тестирование и исправление ошибок",
       "date": "2026-12-28T18:00:00",
       "duration": 90,
-      "presentations": [],
+      "presentations": [
+        {
+          "title": "Презентация",
+          "link": "/lessons/51-project-7/",
+          "order": 1
+        }
+      ],
       "homeworks": []
     },
     {
@@ -996,7 +1038,13 @@
       "title": "Кинотека 8/8: DevOps-инженер — развёртывание сайта",
       "date": "2026-12-30T18:00:00",
       "duration": 60,
-      "presentations": [],
+      "presentations": [
+        {
+          "title": "Презентация",
+          "link": "/lessons/52-project-8/",
+          "order": 1
+        }
+      ],
       "homeworks": []
     }
   ]

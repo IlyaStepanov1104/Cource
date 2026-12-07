@@ -300,3 +300,130 @@ div.lesson-time {
     font-size: 0.6em;
     opacity: 0.3;
 }
+
+.reveal .math-formula {
+    margin: 0.6em 0;
+    padding: 0.25em 0;
+    color: #e7ad52;
+    font-size: 0.95em;
+}
+
+.reveal .math-formula .katex-display {
+    margin: 0;
+}
+
+.reveal .katex {
+    font-size: 1em;
+    text-transform: none;
+}
+
+.reveal mark:has(.katex) {
+    color: #e7ad52;
+    background: transparent;
+}
+
+.reveal .cosine-plot {
+    display: block;
+    width: 76%;
+    height: 300px;
+    margin: 0 auto;
+}
+
+.reveal .cosine-plot text,
+.reveal .cosine-angles text {
+    fill: #eee;
+    font: 22px yandexsans, sans-serif;
+}
+
+.reveal .cosine-bars {
+    display: flex;
+    gap: 1.5em;
+    margin: 1em 0;
+    font-size: .75em;
+    text-align: left;
+}
+
+.reveal .cosine-bars>div {
+    flex: 1;
+}
+
+.reveal .cosine-bars span {
+    display: block;
+    margin: .4em 0;
+    padding: .12em 0;
+    color: #111;
+    text-align: center;
+}
+
+.reveal .cosine-angles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: .6em 0;
+}
+
+.reveal .cosine-angles svg {
+    width: 100%;
+}
+
+.reveal .cosine-angles p {
+    font-size: .65em;
+}
+
+.reveal .ocr-pixels {
+    display: grid;
+    grid-template-columns: repeat(5, 1em);
+    grid-auto-rows: 1em;
+    gap: 2px;
+    width: max-content;
+    margin: .4em auto;
+}
+
+.reveal .ocr-pixels span {
+    background: #333;
+}
+
+.reveal .ocr-pixels .ink {
+    background: #eee;
+}
+
+.reveal .ocr-encoding {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+}
+
+.reveal .ocr-encoding .ocr-pixels {
+    margin-inline: 0;
+}
+
+.reveal .ocr-row-codes {
+    display: grid;
+    grid-auto-rows: 1em;
+    gap: 2px;
+}
+
+.reveal .ocr-row-codes code {
+    font-size: .65em;
+    align-self: center;
+}
+
+.reveal .ocr-neighbors {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: .6em;
+    font-size: .72em;
+}
+
+.reveal .ocr-pixels .ocr-difference {
+    box-shadow: inset 0 0 0 2px #ef6464;
+}
+
+.reveal .ocr-neighbors p {
+    margin: .45em 0;
+}
+
+.reveal .ocr-neighbors .ocr-distances {
+    font-size: .9em;
+    line-height: 1.4;
+}
