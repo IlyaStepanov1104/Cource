@@ -427,3 +427,15 @@ div.lesson-time {
     font-size: .9em;
     line-height: 1.4;
 }
+
+.reveal pre.prompt {
+    font-size: 1rem;
+    line-height: 1.35;
+    max-height: 50vh;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    text-align: left;
+    padding: 1em !important;
+    box-shadow: none !important;
+    border: 1px solid #777
+}

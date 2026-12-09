@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <title>UI/UX-дизайнер · проектный блок</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+        name="viewport" />
+    <link href="/utils/css/reveal.css" rel="stylesheet" />
+    <link href="/utils/lib/css/animate.css" rel="stylesheet" />
+    <link href="/utils/css/theme/night.css" id="theme" rel="stylesheet" />
+    <link href="/utils/lib/css/zenburn.css" rel="stylesheet" />
+    <link href="/utils/css/custom-base.css" rel="stylesheet" />
+    <link href="css-custom/custom.css" rel="stylesheet" />
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? '/utils/css/print/pdf.css'
+            : '/utils/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <style>
+        .lesson-content {
+            font-size: .76em;
+            line-height: 1.35
+        }
+
+        .lesson-content table {
+            font-size: .79em;
+            margin: .5em auto
+        }
+
+        .reveal .design-system-slide a,
+        .reveal #figma-mui-setup a {
+            color: #a9c8ff;
+            text-decoration: underline
+        }
+
+        .design-system-example {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            align-items: center;
+            gap: 1em;
+            min-height: 500px;
+        }
+
+        .reveal .design-system-example img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: none;
+            margin: 0;
+            border: 0;
+            border-radius: 8px;
+            box-shadow: none;
+        }
+
+        .design-system-example p {
+            font-size: .88em;
+        }
+
+        .lesson-content li {
+            margin: .28em 0
+        }
+
+        .flowline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45em;
+            margin: 1em 0
+        }
+
+        .node {
+            flex: 1;
+            border: 2px solid #7998ad;
+            border-radius: 10px;
+            padding: .65em .3em;
+            font-size: .86em;
+            background: rgba(110, 150, 180, .12)
+        }
+
+        .arrow {
+            color: #aaa
+        }
+
+        .lesson-content .opinion {
+            margin-top: .7em
+        }
+
+        .lesson-content .compare-block {
+            font-size: .9em
+        }
+    </style>
+    <style>
+        .demo-ui {
+            background: #10141c;
+            color: #f2f5fa;
+            border: 1px solid #536176;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: left;
+            font-size: .7em;
+            max-width: 760px;
+            margin: 12px auto
+        }
+
+        .demo-nav {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            gap: 10px
+        }
+
+        .demo-nav span {
+            font-size: .7em;
+            font-weight: normal
+        }
+
+        .demo-search {
+            border: 1px solid #77869a;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 10px 0;
+            color: #d0d9e5
+        }
+
+        .demo-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .demo-cards>div {
+            background: #1b2432;
+            padding: 8px;
+            border-radius: 8px
+        }
+
+        .poster {
+            height: 70px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            color: white
+        }
+
+        .demo-cards small {
+            display: block;
+            font-size: .7em
+        }
+
+        .demo-button {
+            display: inline-block;
+            background: #9bc7ff;
+            color: #10141c;
+            padding: 8px 16px;
+            border-radius: 12px
+        }
+
+        .swatches {
+            display: flex;
+            gap: 8px;
+            justify-content: center
+        }
+
+        .swatches span {
+            padding: 22px 12px;
+            border: 1px solid #68768a;
+            border-radius: 8px;
+            flex: 1
+        }
+
+        .type-demo {
+            text-align: left;
+            background: #1b2432;
+            padding: 20px;
+            border-radius: 12px
+        }
+
+        .responsive-demo {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            align-items: start
+        }
+
+        .mobile .demo-cards {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .mobile .demo-cards>div:last-child {
+            display: none
+        }
+
+        .mobile .demo-nav span {
+            display: none
+        }
+
+        .responsive-demo .demo-ui {
+            font-size: .52em
+        }
+
+        .responsive-demo .poster {
+            height: 45px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section>
+                <h1 class="animated">UI/UX-дизайнер</h1>
+                <p>От требований до интерфейса</p>
+                <p style="font-size:.55em">Проектный блок · урок 2 из 8</p>
+            </section>
+            <section><!-- lesson-time: 0 -->
+                <section>
+                    <h2>Проверка домашнего задания</h2>
+                    <div class="lesson-content">
+                        <p>Вспомним, что определили на первом уроке</p>
+                        <ul>
+                            <li>Чем занимается системный аналитик?</li>
+                            <li class="fragment">Чем отличаются функциональные и нефункциональные требования?</li>
+                            <li class="fragment">Зачем ограничивать первую версию продукта (MVP)?</li>
+                            <li class="fragment">За что отвечают frontend, backend и база данных?</li>
+                        </ul>
+                    </div>
+                    <aside class="notes">0–5 мин. Просите объяснять на примере кинотеки: поиск — функция, скорость —
+                        качество; MVP — первая полезная версия; интерфейс показывает, сервер выполняет правила, база
+                        хранит.</aside>
+                </section>
+                <section>
+                    <h2>Что изменилось в ТЗ?</h2>
+                    <div class="lesson-content">
+                        <p>Открой версию ТЗ после первого урока и доработанную дома с помощью ИИ</p>
+                        <ul>
+                            <li>Какие требования изменились и почему?</li>
+                            <li>Какие функции предложил ИИ?</li>
+                            <li>Какие предложения ты принял или отклонил?</li>
+                        </ul>
+                        <p class="fragment">Объясни каждое существенное решение своими словами</p>
+                    </div>
+                    <aside class="notes">5–8 мин. Сравните документы, попросите показать конкретные изменения. Не
+                        принимайте текст ИИ без понимания.</aside>
+                </section>
+                <section>
+                    <h2>Согласуем требования</h2>
+                    <div class="lesson-content">
+                        <p>Дизайн должен опираться на согласованные функции, а не на догадки генератора</p>
+                        <ul>
+                            <li>Нет ли противоречий и лишних функций?</li>
+                            <li>Понятно ли, какие страницы и действия нужны?</li>
+                            <li>Что увидит зритель при ошибке или отсутствии фильма?</li>
+                            <li>Успеем ли реализовать это за семь занятий?</li>
+                        </ul>
+                        <p class="fragment">Исправь спорные пункты и сохрани согласованную версию ТЗ</p>
+                    </div>
+                    <aside class="notes">8–12 мин. Зафиксируйте принятые решения и открытые вопросы. Если ДЗ не готово,
+                        восстановите минимальный набор требований вместе, остальное оставьте на дом.</aside>
+                </section>
+                <section>
+                    <h2>Референсы из домашней работы</h2>
+                    <div class="lesson-content">
+                        <p>Покажи пять найденных решений интерфейса и идеи главной страницы и карточки фильма</p>
+                        <p class="fragment">Для каждого примера объясни: какую задачу он упрощает и подходит ли нашей
+                            кинотеке?</p>
+                        <p class="fragment">Выберем 2–3 принципа, которые перенесём в дизайн</p>
+                    </div>
+                    <aside class="notes">12–15 мин. Не повторяйте поиск конкурентов с нуля. Если примеров нет, быстро
+                        рассмотрите один сайт и запишите недостающие референсы в ДЗ.</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 15 -->
+                <section>
+                    <h2>Что получим сегодня?</h2>
+                    <div class="lesson-content">
+                        <div class="flowline">
+                            <div class="node">Требования</div><span class="arrow">→</span>
+                            <div class="node">Макеты страниц</div><span class="arrow">→</span>
+                            <div class="node">Проверка сценариев</div><span class="arrow">→</span>
+                            <div class="node">Материалы для React</div>
+                        </div>
+                        <p class="fragment">Макет показывает внешний вид будущего сайта. Он ещё не обязан искать
+                            реальные фильмы или сохранять оценки.</p>
+                    </div>
+                    <aside class="notes">Разграничьте дизайн и работающий сайт. На следующем уроке будет frontend на
+                        тестовых данных.</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 17 -->
+                <section>
+                    <h2>Кто такой UI/UX-дизайнер?</h2>
+                    <div class="lesson-content">
+                        <p>Дизайнер цифровых продуктов проектирует то, как человек взаимодействует с приложением.</p>
+                        <div class="compare">
+                            <div class="compare-block">
+                                <h3>UI — интерфейс</h3>
+                                <p>Как выглядят кнопки, текст, карточки и страницы</p>
+                            </div>
+                            <div class="compare-block">
+                                <h3>UX — опыт</h3>
+                                <p>Насколько легко человеку выполнить нужное действие</p>
+                            </div>
+                        </div>
+                        <p class="fragment">Красивый сайт может быть неудобным, если зритель не понимает, где искать
+                            фильм.</p>
+                    </div>
+                    <aside class="notes">Попросите вспомнить красивый, но неудобный сайт. UI и UX взаимосвязаны, не
+                        являются двумя обязательными отдельными должностями.</aside>
+                </section>
+                <section>
+                    <h2>Один поиск — два решения</h2>
+                    <div class="lesson-content">
+                        <p>Где зритель быстрее начнёт поиск?</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Поиск внутри раздела</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text><text fill="#edf3fb"
+                                        font-size="22" font-weight="400" x="20" y="76">Добро пожаловать!</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="20" y="104"></rect>
+                                    <rect fill="#45627c" height="73" rx="5" width="98" x="27" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="200">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="213">2021</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="144" y="104"></rect>
+                                    <rect fill="#735e77" height="73" rx="5" width="98" x="151" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="151"
+                                        y="200">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="151" y="213">2016</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="268" y="104"></rect>
+                                    <rect fill="#927451" height="73" rx="5" width="98" x="275" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="275"
+                                        y="200">Солярис</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="275" y="213">1972</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Поиск на главной</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">⌕ Найти
+                                        фильм</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="20" y="104"></rect>
+                                    <rect fill="#45627c" height="73" rx="5" width="98" x="27" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="200">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="213">2021</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="144" y="104"></rect>
+                                    <rect fill="#735e77" height="73" rx="5" width="98" x="151" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="151"
+                                        y="200">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="151" y="213">2016</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="268" y="104"></rect>
+                                    <rect fill="#927451" height="73" rx="5" width="98" x="275" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="275"
+                                        y="200">Солярис</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="275" y="213">1972</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Расположение действия зависит от цели пользователя.</p>
+                    </div>
+                    <aside class="notes">Спросите, всегда ли меньше кликов лучше. Ответ: зависит от цели и ясности
+                        действий.</aside>
+                </section>
+                <section>
+                    <h2>Как дизайнер работает в команде</h2>
+                    <div class="lesson-content">
+                        <div class="flowline">
+                            <div class="node">Аналитик<br />Что нужно</div><span class="arrow">→</span>
+                            <div class="node">Дизайнер<br />Как пользоваться</div><span class="arrow">→</span>
+                            <div class="node">Frontend<br />Как показать</div>
+                        </div>
+                        <p class="fragment">Дизайнер согласует макет с аналитиком и обсуждает с разработчиком, можно ли
+                            реализовать выбранное решение.</p>
+                    </div>
+                    <aside class="notes">Покажите, что дизайнер не просто рисует. Объясните обратную связь между ролями.
+                    </aside>
+                </section>
+                <section>
+                    <h2>Что должен уметь дизайнер?</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Навык</th>
+                                    <th>Пример</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="fragment">
+                                    <td>Исследовать</td>
+                                    <td>Узнать, почему трудно выбрать фильм</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Проектировать</td>
+                                    <td>Сделать понятный путь до карточки</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Оформлять</td>
+                                    <td>Выделить главное на странице</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Проверять</td>
+                                    <td>Попросить человека найти фильм</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="fragment">Figma и AI-инструменты помогают создавать макеты, но не определяют за
+                            дизайнера, что удобно.</p>
+                    </div>
+                    <aside class="notes">Кратко расскажите о профессии, портфолио и навыках. Не требуется художественное
+                        образование для начала.</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 22 -->
+                <section>
+                    <h2>Путь пользователя</h2>
+                    <div class="lesson-content">
+                        <p>User Flow — схема действий, которые человек выполняет для достижения цели.</p>
+                        <div class="flowline">
+                            <div class="node">Хочу кино</div><span class="arrow">→</span>
+                            <div class="node">Каталог</div><span class="arrow">→</span>
+                            <div class="node">Карточка</div><span class="arrow">→</span>
+                            <div class="node">Сервис просмотра</div>
+                        </div>
+                        <p class="fragment">Если ссылки нет, пользователь должен понять это и иметь возможность
+                            продолжить выбор.</p>
+                    </div>
+                    <aside class="notes">Попросите добавить ветку отсутствия ссылки. Не путать отсутствие сведений с
+                        недоступностью фильма везде.</aside>
+                </section>
+                <section>
+                    <h2>Какие страницы нужны?</h2>
+                    <div class="lesson-content">
+                        <p>Одна страница может решать несколько задач. Не нужно создавать отдельную страницу для каждого
+                            действия.</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Цель</th>
+                                    <th>Страница</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="fragment">
+                                    <td>Найти фильм</td>
+                                    <td>Каталог</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Узнать о фильме</td>
+                                    <td>Карточка</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Получить подборку</td>
+                                    <td>Рекомендации</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Управлять оценками</td>
+                                    <td>Профиль</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <aside class="notes">Сверьте с реальным ТЗ. Главная и вход могут быть отдельными страницами,
+                        избранное только если согласовано.</aside>
+                </section>
+                <section>
+                    <h2>Навигация</h2>
+                    <div class="lesson-content">
+                        <p>Как понять, куда перейти за сохранёнными фильмами?</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Неясные названия</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="174" y="32">Раздел 1 Раздел 2 •••</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">Введите
+                                        значение</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="20" y="104"></rect>
+                                    <rect fill="#45627c" height="73" rx="5" width="98" x="27" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="200">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="213">2021</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="144" y="104"></rect>
+                                    <rect fill="#735e77" height="73" rx="5" width="98" x="151" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="151"
+                                        y="200">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="151" y="213">2016</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="268" y="104"></rect>
+                                    <rect fill="#927451" height="73" rx="5" width="98" x="275" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="275"
+                                        y="200">Солярис</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="275" y="213">1972</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Понятные разделы</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">⌕ Найти
+                                        фильм</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="20" y="104"></rect>
+                                    <rect fill="#45627c" height="73" rx="5" width="98" x="27" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="200">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="213">2021</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="144" y="104"></rect>
+                                    <rect fill="#735e77" height="73" rx="5" width="98" x="151" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="151"
+                                        y="200">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="151" y="213">2016</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="268" y="104"></rect>
+                                    <rect fill="#927451" height="73" rx="5" width="98" x="275" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="275"
+                                        y="200">Солярис</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="275" y="213">1972</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Навигация помогает найти раздел без угадывания.</p>
+                    </div>
+                    <aside class="notes">Спросите, как вернуться из карточки в каталог с сохранёнными фильтрами.</aside>
+                </section>
+                <section>
+                    <h2>Не только успешный результат</h2>
+                    <div class="lesson-content">
+                        <p>Что увидит зритель, если совпадений нет?</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Пустая страница</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">⌕ Найти
+                                        фильм</text><text fill="#edf3fb" font-size="14" font-weight="400" x="20"
+                                        y="110">Поиск: «абвг»</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Понятное состояние</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">⌕ Найти
+                                        фильм</text><text fill="#edf3fb" font-size="14" font-weight="400" x="20"
+                                        y="110">Поиск: «абвг»</text><text fill="#edf3fb" font-size="20"
+                                        font-weight="700" x="20" y="148">Ничего не найдено</text><text fill="#edf3fb"
+                                        font-size="13" font-weight="400" x="20" y="173">Попробуйте другое
+                                        название</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="110" x="20" y="190"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="29" y="209">Сбросить</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Сообщение объясняет результат и предлагает следующее действие.</p>
+                    </div>
+                    <aside class="notes">Объясните разницу пустого результата и ошибки. Спросите, что увидит новый
+                        пользователь.</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 30 -->
+                <section>
+                    <h2>Визуальная иерархия</h2>
+                    <div class="lesson-content">
+                        <p>Что здесь главное: название, описание или просмотр?</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Всё одинаково</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#45627c" height="150" rx="5" width="105" x="20" y="60"></rect><text
+                                        fill="#edf3fb" font-size="13" font-weight="400" x="143"
+                                        y="82">Интерстеллар</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="143" y="104">2014 · Фантастика</text><text fill="#edf3fb" font-size="12"
+                                        font-weight="400" x="143" y="129">Путешествие сквозь космос</text>
+                                    <rect fill="#283849" height="28" rx="5" width="142" x="143" y="160"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="600" x="152" y="179">Где
+                                        смотреть</text><text fill="#edf3fb" font-size="12" font-weight="400" x="143"
+                                        y="207">Добавить в список</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Главное выделено</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#45627c" height="150" rx="5" width="105" x="20" y="60"></rect><text
+                                        fill="#edf3fb" font-size="22" font-weight="700" x="143"
+                                        y="82">Интерстеллар</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="143" y="104">2014 · Фантастика</text><text fill="#edf3fb" font-size="12"
+                                        font-weight="400" x="143" y="129">Путешествие сквозь космос</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="142" x="143" y="160"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="152" y="179">Где
+                                        смотреть</text><text fill="#edf3fb" font-size="12" font-weight="400" x="143"
+                                        y="207">Добавить в список</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Размер, насыщенность и контраст выделяют название и основное действие.</p>
+                    </div>
+                    <aside class="notes">Спросите, какой элемент заметили первым. Главная кнопка должна соответствовать
+                        цели страницы.</aside>
+                </section>
+                <section>
+                    <h2>Сетка и отступы</h2>
+                    <div class="lesson-content">
+                        <p>Сетка — общие линии выравнивания элементов.</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Разные размеры и отступы</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">⌕ Найти
+                                        фильм</text>
+                                    <rect fill="#263344" height="110" rx="5" width="99" x="12" y="101"></rect>
+                                    <rect fill="#45627c" height="67" rx="5" width="85" x="19" y="108"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="19" y="191">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="19" y="204">2021</text>
+                                    <rect fill="#263344" height="100" rx="5" width="142" x="128" y="116"></rect>
+                                    <rect fill="#735e77" height="57" rx="5" width="128" x="135" y="123"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="135"
+                                        y="196">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="135" y="209">2016</text>
+                                    <rect fill="#263344" height="129" rx="5" width="94" x="289" y="94"></rect>
+                                    <rect fill="#927451" height="86" rx="5" width="80" x="296" y="101"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="296"
+                                        y="203">Солярис</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="296" y="216">1972</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Общая сетка</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">⌕ Найти
+                                        фильм</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="20" y="104"></rect>
+                                    <rect fill="#45627c" height="73" rx="5" width="98" x="27" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="200">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="213">2021</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="144" y="104"></rect>
+                                    <rect fill="#735e77" height="73" rx="5" width="98" x="151" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="151"
+                                        y="200">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="151" y="213">2016</text>
+                                    <rect fill="#263344" height="116" rx="5" width="112" x="268" y="104"></rect>
+                                    <rect fill="#927451" height="73" rx="5" width="98" x="275" y="111"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="275"
+                                        y="200">Солярис</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="275" y="213">1972</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Равные ширины, общая верхняя линия и одинаковые промежутки помогают
+                            сравнивать фильмы.</p>
+                    </div>
+                    <aside class="notes">Покажите на макете одинаковые края. Предложите базовый шаг 8 px, не как
+                        обязательное правило.</aside>
+                </section>
+                <section>
+                    <h2>Цвет и контраст</h2>
+                    <div class="lesson-content">
+                        <p>Контраст — различие между текстом и фоном.</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Текст сливается с фоном</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text><text fill="#edf3fb"
+                                        font-size="19" font-weight="400" x="20" y="70">Поиск фильма</text>
+                                    <rect fill="#283849" height="36" rx="5" width="360" x="20" y="84"></rect><text
+                                        fill="#455364" font-size="14" font-weight="400" x="30"
+                                        y="107">Интерстеллар</text>
+                                    <rect fill="#283849" height="42" rx="5" width="360" x="20" y="132"></rect><text
+                                        fill="#4c596a" font-size="12" font-weight="400" x="30" y="157">Не удалось
+                                        загрузить. Повторите.</text>
+                                    <rect fill="#394452" height="28" rx="5" width="110" x="20" y="187"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="29" y="206">Повторить</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Текст легко прочитать</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text><text fill="#edf3fb"
+                                        font-size="19" font-weight="400" x="20" y="70">Поиск фильма</text>
+                                    <rect fill="#283849" height="36" rx="5" width="360" x="20" y="84"></rect><text
+                                        fill="#edf3fb" font-size="14" font-weight="400" x="30"
+                                        y="107">Интерстеллар</text>
+                                    <rect fill="#442c35" height="42" rx="5" width="360" x="20" y="132"></rect><text
+                                        fill="#ffbdc5" font-size="12" font-weight="400" x="30" y="157">! Не удалось
+                                        загрузить. Повторите.</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="110" x="20" y="187"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="29" y="206">Повторить</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Ошибка должна быть понятна по тексту, а не только по цвету.</p>
+                    </div>
+                    <aside class="notes">Покажите контраст. Ориентир WCAG AA 4.5:1 для обычного текста, 3:1 для
+                        крупного; не нужно считать вручную.</aside>
+                </section>
+                <section>
+                    <h2>Типографика</h2>
+                    <div class="lesson-content">
+                        <p>Типографика — оформление текста и его уровней.</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Один размер для всего</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text><text fill="#edf3fb"
+                                        font-size="14" font-weight="400" x="20" y="75">Найди фильм на вечер</text><text
+                                        fill="#edf3fb" font-size="14" font-weight="400" x="20" y="103">Популярные
+                                        фильмы</text>
+                                    <rect fill="#263344" height="105" rx="5" width="105" x="20" y="117"></rect>
+                                    <rect fill="#45627c" height="62" rx="5" width="91" x="27" y="124"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="202">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="215">2021</text><text
+                                        fill="#edf3fb" font-size="14" font-weight="400" x="145" y="148">Дюна</text><text
+                                        fill="#edf3fb" font-size="14" font-weight="400" x="145" y="171">2021 ·
+                                        фантастика</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Разные уровни текста</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text><text fill="#edf3fb"
+                                        font-size="23" font-weight="700" x="20" y="75">Найди фильм на вечер</text><text
+                                        fill="#edf3fb" font-size="16" font-weight="600" x="20" y="103">Популярные
+                                        фильмы</text>
+                                    <rect fill="#263344" height="105" rx="5" width="105" x="20" y="117"></rect>
+                                    <rect fill="#45627c" height="62" rx="5" width="91" x="27" y="124"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="202">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="215">2021</text><text
+                                        fill="#edf3fb" font-size="18" font-weight="600" x="145" y="148">Дюна</text><text
+                                        fill="#a9b9ca" font-size="12" font-weight="400" x="145" y="171">2021 ·
+                                        фантастика</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Заголовок крупнее, название заметно, год остаётся вспомогательной
+                            информацией.</p>
+                    </div>
+                    <aside class="notes">Попросите назвать заголовок, подзаголовок и вспомогательный текст.</aside>
+                </section>
+                <section>
+                    <h2>Адаптивность</h2>
+                    <div class="lesson-content">
+                        <p>Как разместить каталог на узком экране?</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Уменьшили desktop</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#354357" height="221" rx="14" width="164" x="118" y="7"></rect>
+                                    <rect fill="#111923" height="205" rx="9" width="150" x="125" y="15"></rect><text
+                                        fill="#edf3fb" font-size="7" font-weight="400" x="137" y="36">CineMatch</text>
+                                    <rect fill="#283849" height="23" rx="5" width="130" x="135" y="46"></rect><text
+                                        fill="#edf3fb" font-size="6" font-weight="400" x="142" y="61">⌕ Поиск</text>
+                                    <rect fill="#45627c" height="62" rx="5" width="40" x="135" y="80"></rect><text
+                                        fill="#edf3fb" font-size="6" font-weight="400" x="136" y="153">Дюна</text>
+                                    <rect fill="#45627c" height="62" rx="5" width="40" x="179" y="80"></rect><text
+                                        fill="#edf3fb" font-size="6" font-weight="400" x="180" y="153">Прибытие</text>
+                                    <rect fill="#45627c" height="62" rx="5" width="40" x="223" y="80"></rect><text
+                                        fill="#edf3fb" font-size="6" font-weight="400" x="224" y="153">Солярис</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Перестроили сетку</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#354357" height="221" rx="14" width="164" x="118" y="7"></rect>
+                                    <rect fill="#111923" height="205" rx="9" width="150" x="125" y="15"></rect><text
+                                        fill="#edf3fb" font-size="13" font-weight="400" x="137" y="36">CineMatch</text>
+                                    <rect fill="#283849" height="23" rx="5" width="130" x="135" y="46"></rect><text
+                                        fill="#edf3fb" font-size="11" font-weight="400" x="142" y="61">⌕ Поиск</text>
+                                    <rect fill="#263344" height="125" rx="5" width="62" x="135" y="80"></rect>
+                                    <rect fill="#45627c" height="82" rx="5" width="48" x="142" y="87"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="142" y="185">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="142" y="198">2021</text>
+                                    <rect fill="#263344" height="125" rx="5" width="62" x="203" y="80"></rect>
+                                    <rect fill="#735e77" height="82" rx="5" width="48" x="210" y="87"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="210"
+                                        y="185">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="210" y="198">2016</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">На телефоне меняем число колонок, сохраняя читаемость и размеры действий.
+                        </p>
+                    </div>
+                    <aside class="notes">Обсудите 1440 и 390 px как тестовые ширины, не размеры всех устройств.</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 37 -->
+                <section>
+                    <h2>Зачем повторно использовать элементы?</h2>
+                    <div class="lesson-content">
+                        <p>Компонент — элемент, который используется повторно.</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Каждая кнопка оформлена отдельно</h4><svg
+                                    role="img" style="width:100%;display:block;font-family:Arial,sans-serif"
+                                    viewbox="0 0 400 235" xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">⌕ Найти
+                                        фильм</text>
+                                    <rect fill="#263344" height="88" rx="5" width="112" x="20" y="100"></rect>
+                                    <rect fill="#45627c" height="45" rx="5" width="98" x="27" y="107"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="168">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="181">2021</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="112" x="20" y="195"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="29" y="214">Открыть</text>
+                                    <rect fill="#263344" height="88" rx="5" width="112" x="144" y="100"></rect>
+                                    <rect fill="#735e77" height="45" rx="5" width="98" x="151" y="107"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="151"
+                                        y="168">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="151" y="181">2016</text>
+                                    <rect fill="#f1a87b" height="28" rx="5" width="112" x="144" y="195"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="153" y="214">Открыть</text>
+                                    <rect fill="#263344" height="88" rx="5" width="112" x="268" y="100"></rect>
+                                    <rect fill="#927451" height="45" rx="5" width="98" x="275" y="107"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="275"
+                                        y="168">Солярис</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="275" y="181">1972</text>
+                                    <rect fill="#9bd6a1" height="28" rx="5" width="112" x="268" y="195"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="277" y="214">Открыть</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Один компонент кнопки</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text>
+                                    <rect fill="#283849" height="30" rx="5" width="360" x="20" y="58"></rect><text
+                                        fill="#c4d3e4" font-size="13" font-weight="400" x="30" y="78">⌕ Найти
+                                        фильм</text>
+                                    <rect fill="#263344" height="88" rx="5" width="112" x="20" y="100"></rect>
+                                    <rect fill="#45627c" height="45" rx="5" width="98" x="27" y="107"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="27" y="168">Дюна</text><text
+                                        fill="#a9b9ca" font-size="10" font-weight="400" x="27" y="181">2021</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="112" x="20" y="195"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="29" y="214">Открыть</text>
+                                    <rect fill="#263344" height="88" rx="5" width="112" x="144" y="100"></rect>
+                                    <rect fill="#735e77" height="45" rx="5" width="98" x="151" y="107"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="151"
+                                        y="168">Прибытие</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="151" y="181">2016</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="112" x="144" y="195"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="153" y="214">Открыть</text>
+                                    <rect fill="#263344" height="88" rx="5" width="112" x="268" y="100"></rect>
+                                    <rect fill="#927451" height="45" rx="5" width="98" x="275" y="107"></rect><text
+                                        fill="#edf3fb" font-size="12" font-weight="400" x="275"
+                                        y="168">Солярис</text><text fill="#a9b9ca" font-size="10" font-weight="400"
+                                        x="275" y="181">1972</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="112" x="268" y="195"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="277" y="214">Открыть</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Одинаковые действия выглядят одинаково; изменение компонента применяется
+                            везде.</p>
+                    </div>
+                    <aside class="notes">Сопоставьте компонент с функцией Python: общая структура, разные входные
+                        данные; аналогия, не буквальное равенство.</aside>
+                </section>
+                <section>
+                    <h2>Что такое дизайн-система?</h2>
+                    <div class="lesson-content">
+                        <p>Дизайн-система — набор правил оформления и повторно используемых компонентов, с помощью
+                            которых создают согласованные интерфейсы.</p>
+                        <div class="flowline">
+                            <div class="node">Правила<br />Цвет, текст, отступы</div><span class="arrow">→</span>
+                            <div class="node">Компоненты<br />Кнопки, поля, карточки</div><span class="arrow">→</span>
+                            <div class="node">Страницы<br />Каталог, профиль</div>
+                        </div>
+                        <p class="fragment">Меняем правило цвета — все использующие его компоненты могут обновиться
+                            вместе.</p>
+                    </div>
+                    <aside class="notes">Различите дизайн-систему и библиотеку компонентов: библиотека реализует часть
+                        правил в коде.</aside>
+                </section>
+                <section class="design-system-slide">
+                    <h2>Material Design и MUI</h2>
+                    <div class="lesson-content">
+                        <div class="design-system-example">
+                            <img src="images/design-systems/mui.jpg" width="1626" height="914"
+                                alt="Шаблон Blog с сайта MUI. Над карточками с крупными фотографиями расположены категории и поле поиска." />
+                            <div>
+                                <p>MUI реализует Material Design от Google. В шаблоне Blog команда MUI показывает,
+                                    как на одном экране сочетаются поиск, категории и карточки с изображениями.</p>
+                                <p class="fragment"><strong>Для нас подходит.</strong> Подберём цвета, шрифт и
+                                    скругления в общей теме кинотеки.</p>
+                                <p><a href="https://mui.com/material-ui/getting-started/templates/#blog">Шаблон Blog от
+                                        MUI</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="design-system-slide">
+                    <h2>Ant Design</h2>
+                    <div class="lesson-content">
+                        <div class="design-system-example">
+                            <img src="images/design-systems/ant-design.png" width="3436" height="2382"
+                                alt="Панель Ant Design Pro в светлой теме. Слева меню, справа карточки показателей и график продаж." />
+                            <div>
+                                <p>Библиотека antd даёт таблицы с сортировкой и формы с проверкой ввода.
+                                    Удобна для админок и рабочих интерфейсов.</p>
+                                <p class="fragment"><strong>Для кинотеки.</strong> Пригодилась бы в панели
+                                    редактирования каталога. В первой версии зрителю нужны поиск и постеры,
+                                    поэтому сложные таблицы и формы пока не дают преимущества.</p>
+                                <p><a href="https://github.com/ant-design/ant-design-pro#ant-design-pro">Превью Ant
+                                        Design Pro</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="design-system-slide">
+                    <h2>Gravity UI</h2>
+                    <div class="lesson-content">
+                        <div class="design-system-example">
+                            <img src="images/design-systems/gravity-ui.jpg" width="2216" height="1442"
+                                alt="Пример панели Gravity UI в тёмной теме с боковой навигацией, карточками показателей и графиками." />
+                            <div>
+                                <p>UIKit даёт базовые компоненты и настройку темы. Отдельные библиотеки
+                                    добавляют таблицы, графики и сетку для панелей аналитики.</p>
+                                <p class="fragment"><strong>Для кинотеки.</strong> Хороший кандидат для экрана
+                                    статистики просмотров. Для каталога её инструменты аналитики нам пока
+                                    не нужны.</p>
+                                <p><a href="https://gravity-ui.com/">Галерея примеров Gravity UI</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="design-system-slide">
+                    <h2>IBM Carbon</h2>
+                    <div class="lesson-content">
+                        <div class="design-system-example">
+                            <img src="images/design-systems/carbon.png" width="1152" height="455"
+                                alt="Фрагмент страницы оформления заказа IBM Commerce Platform. Слева сводка заказа, справа прямоугольные поля формы." />
+                            <div>
+                                <p>Дизайн-система IBM для рабочих продуктов. В документации подробно описана
+                                    доступность, включая управление таблицами с клавиатуры.</p>
+                                <p class="fragment"><strong>Для кинотеки.</strong> Доступность полезна и здесь.
+                                    Если выберем мягкие формы для каталога, прямоугольным плиткам и кнопкам
+                                    Carbon понадобятся дополнительные настройки.</p>
+                                <p><a href="https://v10.carbondesignsystem.com/case-studies/ibm-commerce-platform/">Кейс
+                                        IBM Commerce Platform</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="design-system-slide">
+                    <h2>Для кинотеки берём MUI</h2>
+                    <div class="lesson-content">
+                        <ul>
+                            <li class="fragment"><strong>Каталог собирается из готовых компонентов.</strong>
+                                TextField для поиска, Chip для жанров, Card и CardMedia для постера и описания.</li>
+                            <li class="fragment"><strong>Общая тема свяжет экраны.</strong> Цвета, шрифт и скругления
+                                зададим для каталога и страницы фильма в одном месте.</li>
+                            <li class="fragment"><strong>Названия компонентов перейдут в React.</strong>
+                                Подпишем их в макете и возьмём за основу примеры из документации.</li>
+                        </ul>
+                        <p class="fragment"><a href="https://mui.com/material-ui/all-components/">Каталог
+                                компонентов</a>
+                            · <a href="https://mui.com/material-ui/customization/theming/">Настройка темы</a></p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Настраиваем тему, а не каждую кнопку</h2>
+                    <div class="lesson-content">
+                        <p>Тема задаёт общие параметры оформления компонентов.</p>
+                        <div
+                            style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center">
+                            <div>
+                                <h4 style="font-size:.85em;color:#ffb4b4">Разрозненные стили</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text><text fill="#edf3fb"
+                                        font-size="20" font-weight="700" x="20" y="73">Каталог</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="110" x="20" y="90"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="29" y="109">Найти</text>
+                                    <rect fill="#f1a87b" height="28" rx="5" width="110" x="145" y="90"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="154" y="109">Сохранить</text>
+                                    <rect fill="#9bd6a1" height="28" rx="5" width="110" x="270" y="90"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="279" y="109">Оценить</text>
+                                    <rect fill="#263344" height="65" rx="5" width="360" x="20" y="140"></rect><text
+                                        fill="#edf3fb" font-size="17" font-weight="400" x="30" y="164">Карточка
+                                        фильма</text><text fill="#edf3fb" font-size="12" font-weight="400" x="30"
+                                        y="187">Разные стили для каждой страницы</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="font-size:.85em;color:#b6e6c8">Единая тема</h4><svg role="img"
+                                    style="width:100%;display:block;font-family:Arial,sans-serif" viewbox="0 0 400 235"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect fill="#111923" height="235" rx="10" width="400" x="0" y="0"></rect>
+                                    <rect fill="#253244" height="34" rx="5" width="380" x="10" y="10"></rect><text
+                                        fill="#edf3fb" font-size="15" font-weight="700" x="20"
+                                        y="32">CineMatch</text><text fill="#edf3fb" font-size="12" font-weight="400"
+                                        x="172" y="32">Каталог Избранное Профиль</text><text fill="#edf3fb"
+                                        font-size="20" font-weight="700" x="20" y="73">Каталог</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="110" x="20" y="90"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="29" y="109">Найти</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="110" x="145" y="90"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="154" y="109">Сохранить</text>
+                                    <rect fill="#91c5ff" height="28" rx="5" width="110" x="270" y="90"></rect><text
+                                        fill="#101820" font-size="12" font-weight="600" x="279" y="109">Оценить</text>
+                                    <rect fill="#263344" height="65" rx="5" width="360" x="20" y="140"></rect><text
+                                        fill="#edf3fb" font-size="17" font-weight="400" x="30" y="164">Карточка
+                                        фильма</text><text fill="#edf3fb" font-size="12" font-weight="400" x="30"
+                                        y="187">Одна тема для всех страниц</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="fragment">Один акцентный цвет и общие правила упрощают перенос макета в React.</p>
+                    </div>
+                    <aside class="notes">Не изучаем код createTheme сегодня. Выбираем ограниченное число параметров.
+                    </aside>
+                </section>
+                <section>
+                    <h2>Из макета в React</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Элемент макета</th>
+                                    <th>Компонент MUI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="fragment">
+                                    <td>Верхнее меню</td>
+                                    <td>AppBar / Toolbar</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Поиск</td>
+                                    <td>TextField</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Карточка фильма</td>
+                                    <td>Card / CardMedia / CardContent</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Жанры</td>
+                                    <td>Chip / Select</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Действие</td>
+                                    <td>Button</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Сообщение</td>
+                                    <td>Alert</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="fragment">Названия нужны для передачи макета разработчику. Код будем писать на
+                            следующем уроке.</p>
+                    </div>
+                    <aside class="notes">Покажите реальные примеры компонентов в документации. Карточка фильма
+                        составная, не готовый специализированный компонент.</aside>
+                </section>
+                <section>
+                    <h2>Каркас, макет и прототип</h2>
+                    <div class="lesson-content">
+                        <div class="flowline">
+                            <div class="node">Каркас<br />Что где находится</div><span class="arrow">→</span>
+                            <div class="node">Макет<br />Как выглядит</div><span class="arrow">→</span>
+                            <div class="node">Прототип<br />Как переходить</div>
+                        </div>
+                        <p class="fragment">Каркас можно нарисовать на бумаге. Codex через Figma Bridge соберёт
+                            в Figma редактируемый макет из компонентов MUI.</p>
+                    </div>
+                </section>
+            </section>
+
+            <section>
+                <!-- lesson-time: 45 -->
+
+                <section>
+                    <h2>Практика 1. Подготовка инструментов</h2>
+
+                    <p>Сегодня мы превратим техническое задание в дизайн будущего приложения</p>
+
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Инструмент</th>
+                                    <th>Назначение</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="fragment">
+                                    <td>Figma</td>
+                                    <td>Создание макетов</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Material UI</td>
+                                    <td>Готовая дизайн-система</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Codex</td>
+                                    <td>ИИ-агент</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Figma Bridge</td>
+                                    <td>Связь ИИ с редактором</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="fragment mark">
+                        Наша задача не просто нарисовать сайт, а спроектировать интерфейс,
+                        который можно будет реализовать на следующем уроке
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Figma</h2>
+
+                    <p>
+                        <span class="mark">Figma</span> — графический редактор
+                        для проектирования пользовательских интерфейсов
+                        и создания интерактивных прототипов
+                    </p>
+
+                    <div class="compare">
+                        <div class="compare-block fragment">
+                            <h3>Графический редактор</h3>
+                            <ul>
+                                <li>Изображения</li>
+                                <li>Текст</li>
+                                <li>Фигуры</li>
+                                <li>Цвета</li>
+                            </ul>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Figma</h3>
+                            <ul>
+                                <li>Компоненты</li>
+                                <li>Адаптивные макеты</li>
+                                <li>Дизайн-системы</li>
+                                <li>Интерактивные прототипы</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        <a href="https://www.figma.com/downloads/">
+                            Скачать Figma Desktop
+                        </a>
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Основные сущности Figma</h2>
+
+                    <div class="lesson-content">
+                        <table>
+                            <tbody>
+                                <tr class="fragment">
+                                    <td><b>Page</b></td>
+                                    <td>Страница для организации макетов и компонентов</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td><b>Frame</b></td>
+                                    <td>Контейнер, содержащий элементы интерфейса</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td><b>Layer</b></td>
+                                    <td>Отдельный элемент макета</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td><b>Component</b></td>
+                                    <td>Переиспользуемый элемент интерфейса</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td><b>Instance</b></td>
+                                    <td>Экземпляр существующего компонента</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td><b>Variant</b></td>
+                                    <td>Одна из версий компонента</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Компонент и экземпляры</h2>
+
+                    <div style="display:flex; justify-content:center; gap:30px; align-items:center">
+                        <div style="border:2px solid #a78bfa; border-radius:12px; padding:25px">
+                            <small>Component</small>
+                            <div style="background:#527ac7; padding:12px 24px; border-radius:8px">
+                                Кнопка
+                            </div>
+                        </div>
+
+                        <span>→</span>
+
+                        <div style="display:grid; gap:12px">
+                            <div style="background:#527ac7; padding:12px 24px; border-radius:8px">
+                                Войти
+                            </div>
+                            <div style="background:#527ac7; padding:12px 24px; border-radius:8px">
+                                Найти фильм
+                            </div>
+                            <div style="background:#527ac7; padding:12px 24px; border-radius:8px">
+                                Сохранить
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        Вместо создания каждой кнопки с нуля мы используем
+                        экземпляры одного компонента
+                    </p>
+
+                    <p class="fragment mark">
+                        Изменения основного компонента могут распространяться
+                        на его экземпляры
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Auto Layout</h2>
+
+                    <p>
+                        <span class="mark">Auto Layout</span> — механизм автоматического
+                        расположения элементов внутри контейнера
+                    </p>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Ручное расположение</h3>
+
+                            <div style="position:relative; height:190px; border:1px solid #888">
+                                <div style="position:absolute; top:15px; left:20px; background:#527ac7; padding:8px">
+                                    Каталог
+                                </div>
+                                <div style="position:absolute; top:75px; left:65px; background:#527ac7; padding:8px">
+                                    Избранное
+                                </div>
+                                <div style="position:absolute; top:135px; left:30px; background:#527ac7; padding:8px">
+                                    Профиль
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Auto Layout</h3>
+
+                            <div
+                                style="display:flex; flex-direction:column; gap:12px; padding:16px; border:1px solid #888">
+                                <div style="background:#527ac7; padding:8px">Каталог</div>
+                                <div style="background:#527ac7; padding:8px">Избранное</div>
+                                <div style="background:#527ac7; padding:8px">Профиль</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        Во frontend похожие задачи решают Flexbox и Grid
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Подключаем дизайн-систему</h2>
+
+                    <p>
+                        Будем использовать существующую библиотеку
+                        Material UI вместо создания всех компонентов с нуля
+                    </p>
+
+                    <p>
+                        <a href="https://www.figma.com/community/search?query=Material%20UI%20for%20Figma">
+                            Material UI for Figma
+                        </a>
+                    </p>
+
+                    <ol class="lesson-content">
+                        <li>Открываем библиотеку в Figma Community</li>
+                        <li>Создаём редактируемую копию файла</li>
+                        <li>Открываем копию в Figma Desktop</li>
+                        <li>Изучаем существующие страницы и компоненты</li>
+                    </ol>
+
+                    <p class="fragment mark">
+                        Не изменяем исходные компоненты библиотеки без необходимости
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Codex</h2>
+
+                    <p>
+                        <span class="mark">Codex</span> — ИИ-агент,
+                        способный работать с файлами проекта,
+                        выполнять команды и использовать подключённые инструменты
+                    </p>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Обычный чат</h3>
+                            <p>Объясняет, что необходимо сделать</p>
+                            <p>Предлагает решение</p>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>ИИ-агент</h3>
+                            <p>Получает контекст проекта</p>
+                            <p>Использует инструменты</p>
+                            <p>Выполняет действия</p>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        Но как предоставить агенту возможность изменять макеты Figma?
+                    </p>
+                </section>
+
+                <section>
+                    <h2>MCP</h2>
+
+                    <p>
+                        <span class="mark">MCP (Model Context Protocol)</span> —
+                        открытый протокол взаимодействия ИИ-приложений
+                        с внешними инструментами и источниками данных
+                    </p>
+
+                    <div class="flowline">
+                        <div class="node">Codex</div>
+                        <span class="arrow">→</span>
+                        <div class="node">MCP Server</div>
+                        <span class="arrow">→</span>
+                        <div class="node">Внешний инструмент</div>
+                    </div>
+
+                    <div class="lesson-content fragment">
+                        <p>Через MCP агент может:</p>
+                        <ul>
+                            <li>Получать информацию</li>
+                            <li>Работать с файлами</li>
+                            <li>Взаимодействовать с базами данных</li>
+                            <li>Создавать и редактировать дизайн</li>
+                        </ul>
+                    </div>
+
+                    <p class="fragment mark">
+                        MCP предоставляет агенту инструменты,
+                        а агент самостоятельно решает, когда их использовать
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Figma Bridge</h2>
+
+                    <p>
+                        <span class="mark">Figma Bridge</span> — сторонний инструмент
+                        с открытым исходным кодом, соединяющий ИИ-агента
+                        с Figma через локальный MCP-сервер и плагин
+                    </p>
+
+                    <div class="flowline">
+                        <div class="node">Codex</div>
+                        <span class="arrow">⇄</span>
+                        <div class="node">Figma Bridge<br><small>MCP Server</small></div>
+                        <span class="arrow">⇄</span>
+                        <div class="node">Figma Plugin</div>
+                        <span class="arrow">⇄</span>
+                        <div class="node">Макет</div>
+                    </div>
+
+                    <div class="lesson-content fragment">
+                        <ul>
+                            <li>Чтение существующих компонентов</li>
+                            <li>Создание и изменение макетов</li>
+                            <li>Работа с изображениями и стилями</li>
+                            <li>Получение скриншотов результата</li>
+                        </ul>
+                    </div>
+
+                    <p class="fragment">
+                        <a href="https://github.com/Clovis500c/figma-bridge">
+                            Репозиторий Figma Bridge
+                        </a>
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Официальный MCP и Figma Bridge</h2>
+
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Figma MCP</th>
+                                    <th>Figma Bridge</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Разработчик</td>
+                                    <td>Figma</td>
+                                    <td>Сторонний проект</td>
+                                </tr>
+                                <tr>
+                                    <td>Подключение</td>
+                                    <td>Официальный сервер</td>
+                                    <td>Локальный сервер</td>
+                                </tr>
+                                <tr>
+                                    <td>Работа с макетом</td>
+                                    <td>Официальные инструменты</td>
+                                    <td>Plugin API</td>
+                                </tr>
+                                <tr>
+                                    <td>Квота официального MCP</td>
+                                    <td>Расходуется</td>
+                                    <td>Не расходуется</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="fragment">
+                        Figma Bridge позволяет работать с макетами
+                        без расходования квоты официального MCP
+                    </p>
+
+                    <p class="fragment mark">
+                        Ограничения самого Codex при этом сохраняются
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Установка инструментов</h2>
+
+                    <p>Для работы нам потребуется Node.js версии 20 или новее</p>
+
+                    <p>
+                        <a href="https://nodejs.org/">
+                            Скачать Node.js
+                        </a>
+                    </p>
+
+                    <div class="lesson-content">
+                        <p>Проверяем установку Node.js</p>
+                        <pre><code class="language-bash">node -v
+npm -v</code></pre>
+
+                        <p>Устанавливаем Codex CLI</p>
+                        <pre><code class="language-bash">npm install -g @openai/codex</code></pre>
+
+                        <p>Настраиваем Figma Bridge</p>
+                        <pre><code class="language-bash">npx @clovis500c/figma-bridge setup --client codex</code></pre>
+                    </div>
+
+                    <aside class="notes">
+                        Желательно выполнить установку до урока.
+                        После установки Codex может потребоваться перезапуск терминала.
+                        Если инструменты уже установлены, пропускаем этот слайд.
+                    </aside>
+                </section>
+
+                <section>
+                    <h2>Подключение плагина</h2>
+
+                    <ol class="lesson-content">
+                        <li>Открываем Figma Desktop</li>
+                        <li>Переходим в Plugins → Development</li>
+                        <li>Выбираем Import plugin from manifest</li>
+                        <li>Указываем manifest.json из папки Figma Bridge</li>
+                    </ol>
+
+                    <pre><code>%USERPROFILE%\.figma-bridge\plugin\manifest.json</code></pre>
+
+                    <p class="fragment">
+                        Точный путь к файлу выводится в терминале
+                        после выполнения команды setup
+                    </p>
+
+                    <p class="fragment mark">
+                        Импортировать плагин необходимо только при первоначальной настройке
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Запускаем Codex</h2>
+
+                    <p>
+                        Открываем терминал непосредственно
+                        в директории нашего проекта
+                    </p>
+
+                    <div class="lesson-content">
+                        <pre><code class="language-bash">cd /d D:\Work\CineMatch</code></pre>
+
+                        <p>Проверяем подключённые MCP-серверы</p>
+
+                        <pre><code class="language-bash">codex mcp list</code></pre>
+
+                        <p>Запускаем агента</p>
+
+                        <pre><code class="language-bash">codex</code></pre>
+                    </div>
+
+                    <p class="fragment">
+                        При первом запуске авторизуемся через аккаунт ChatGPT
+                    </p>
+
+                    <aside class="notes">
+                        Путь приведён в качестве примера для Windows CMD.
+                        Ученик использует фактическую директорию своего проекта.
+                    </aside>
+                </section>
+
+                <section>
+                    <h2>Зачем запускать из проекта?</h2>
+
+                    <div class="lesson-content">
+                        <pre><code>CineMatch/
+├── requirements.md
+├── references/
+├── design.md
+└── ...</code></pre>
+                    </div>
+
+                    <p class="fragment">
+                        Агент сможет прочитать техническое задание,
+                        изучить сохранённые референсы
+                        и использовать их при проектировании
+                    </p>
+
+                    <p class="fragment">
+                        Результаты работы также можно сохранить
+                        непосредственно в проекте
+                    </p>
+
+                    <p class="fragment mark">
+                        Нам не нужно повторно пересказывать ИИ всё техническое задание
+                    </p>
+
+                    <aside class="notes">
+                        Названия файлов условные.
+                        Используем реальные файлы, созданные учеником на первом уроке.
+                    </aside>
+                </section>
+
+                <section>
+                    <h2>Проверяем соединение</h2>
+
+                    <p>
+                        В открытом файле Figma запускаем
+                        Plugins → Development → Figma Bridge
+                    </p>
+
+                    <div
+                        style="border:1px solid #555; border-radius:12px; padding:20px; max-width:550px; margin:20px auto; background:#191b20">
+                        <div style="display:flex; justify-content:space-between; align-items:center">
+                            <b>Figma Bridge</b>
+                            <span style="color:#42d6a4; background:#163b32; padding:6px 16px; border-radius:20px">
+                                ● Live
+                            </span>
+                        </div>
+
+                        <hr style="opacity:.2">
+
+                        <small>MCP · localhost:3055</small>
+
+                        <div style="display:flex; justify-content:space-around; margin-top:20px">
+                            <div>0<br><small>Commands</small></div>
+                            <div>0<br><small>Errors</small></div>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        Live означает, что плагин подключён к локальному серверу
+                    </p>
+
+                    <p class="fragment mark">
+                        Не закрываем плагин во время работы агента
+                    </p>
+                </section>
+            </section>
+
+
+            <section>
+                <!-- lesson-time: 52 -->
+
+                <section>
+                    <h2>Практика 2. Анализ дизайн-системы</h2>
+
+                    <p>
+                        Прежде чем создавать новые элементы,
+                        необходимо изучить уже существующие
+                    </p>
+
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Элемент кинотеки</th>
+                                    <th>Компонент MUI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="fragment">
+                                    <td>Навигационная панель</td>
+                                    <td>AppBar / Toolbar</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Поиск фильма</td>
+                                    <td>TextField</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Карточка фильма</td>
+                                    <td>Card</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Жанр фильма</td>
+                                    <td>Chip</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Добавление в избранное</td>
+                                    <td>IconButton</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Оценка фильма</td>
+                                    <td>Rating</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Промпт 1. Анализ проекта</h2>
+
+                    <pre class="prompt" id="design-prompt-1">Используй исключительно локальный MCP-сервер FigmaBridge.
+
+Прочитай техническое задание и материалы проекта
+из текущей рабочей директории.
+
+Проанализируй существующую дизайн-систему MUI
+в открытом файле Figma.
+
+Определи:
+- необходимые страницы приложения;
+- необходимые компоненты интерфейса;
+- подходящие существующие компоненты MUI;
+- компоненты, которые потребуется создать самостоятельно;
+- доступные стили и цветовые переменные.
+
+Составь краткий план проектирования.
+
+Не изменяй файлы проекта и макеты Figma.
+Не используй официальный Figma MCP.
+Избегай полного обхода всех слоёв библиотеки.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-1').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+
+                <section>
+                    <h2>Проверяем предложения ИИ</h2>
+
+                    <p>Обсудим полученный план проектирования</p>
+
+                    <div class="lesson-content">
+                        <ul>
+                            <li class="fragment">Все ли требования ТЗ учтены?</li>
+                            <li class="fragment">Не появились ли лишние функции?</li>
+                            <li class="fragment">Какие компоненты уже существуют в MUI?</li>
+                            <li class="fragment">Какие элементы необходимо создать?</li>
+                            <li class="fragment">Можно ли будет реализовать этот интерфейс на React?</li>
+                        </ul>
+                    </div>
+
+                    <p class="fragment mark">
+                        ИИ предлагает решение, но ответственность за его выбор
+                        остаётся у дизайнера
+                    </p>
+                </section>
+            </section>
+
+
+            <section>
+                <!-- lesson-time: 57 -->
+
+                <section>
+                    <h2>Практика 3. Визуальная тема</h2>
+
+                    <p>
+                        <span class="mark">Визуальная тема</span> — набор согласованных
+                        правил оформления пользовательского интерфейса
+                    </p>
+
+                    <div class="lesson-content">
+                        <ul>
+                            <li>Цветовая палитра</li>
+                            <li>Типографика</li>
+                            <li>Фоны и поверхности</li>
+                            <li>Отступы</li>
+                            <li>Скругления</li>
+                            <li>Оформление интерактивных элементов</li>
+                        </ul>
+                    </div>
+
+                    <p class="fragment">
+                        Одно приложение может иметь несколько совершенно разных
+                        вариантов оформления при одинаковой функциональности
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Один интерфейс — разные темы</h2>
+
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:15px; font-size:.55em">
+
+                        <div style="background:#f4f5f8; color:#172033; border-radius:12px; padding:16px">
+                            <b>Light</b>
+                            <div style="background:#fff; border-radius:8px; padding:12px; margin-top:15px">
+                                <div
+                                    style="height:110px; background:linear-gradient(145deg,#7898b2,#243c57); border-radius:6px">
+                                </div>
+                                <p>Интерстеллар</p>
+                                <small>2014 · Фантастика</small>
+                                <div
+                                    style="background:#2864dc; color:white; border-radius:6px; padding:8px; margin-top:12px">
+                                    Подробнее
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background:#101624; color:#f4f5f8; border-radius:12px; padding:16px">
+                            <b>Midnight</b>
+                            <div style="background:#1c2638; border-radius:8px; padding:12px; margin-top:15px">
+                                <div
+                                    style="height:110px; background:linear-gradient(145deg,#7898b2,#243c57); border-radius:6px">
+                                </div>
+                                <p>Интерстеллар</p>
+                                <small>2014 · Фантастика</small>
+                                <div
+                                    style="background:#8caeff; color:#101624; border-radius:6px; padding:8px; margin-top:12px">
+                                    Подробнее
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background:#211b1b; color:#f5eee4; border-radius:12px; padding:16px">
+                            <b>Cinema</b>
+                            <div style="background:#352a28; border-radius:8px; padding:12px; margin-top:15px">
+                                <div
+                                    style="height:110px; background:linear-gradient(145deg,#7898b2,#243c57); border-radius:6px">
+                                </div>
+                                <p>Интерстеллар</p>
+                                <small>2014 · Фантастика</small>
+                                <div
+                                    style="background:#d6a05c; color:#211b1b; border-radius:6px; padding:8px; margin-top:12px">
+                                    Подробнее
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        Функциональность не изменилась, но изменилось
+                        визуальное восприятие приложения
+                    </p>
+
+                    <aside class="notes">
+                        Это условные примеры, а не утверждённые темы.
+                        Не навязываем ученику конкретный вариант.
+                    </aside>
+                </section>
+
+                <section>
+                    <h2>Design Tokens</h2>
+
+                    <p>
+                        <span class="mark">Design Tokens</span> —
+                        именованные значения параметров дизайн-системы
+                    </p>
+
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Токен</th>
+                                    <th>Значение</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>color.primary</td>
+                                    <td>
+                                        <span
+                                            style="display:inline-block; width:20px; height:20px; background:#90caf9; border-radius:4px"></span>
+                                        #90CAF9
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>color.background</td>
+                                    <td>#121212</td>
+                                </tr>
+                                <tr>
+                                    <td>spacing.medium</td>
+                                    <td>16 px</td>
+                                </tr>
+                                <tr>
+                                    <td>radius.card</td>
+                                    <td>12 px</td>
+                                </tr>
+                                <tr>
+                                    <td>font.family</td>
+                                    <td>Roboto</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="fragment">
+                        Вместо множества независимых значений
+                        мы используем общие параметры
+                    </p>
+
+                    <p class="fragment mark">
+                        На следующем уроке перенесём согласованные параметры
+                        в тему MUI
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Промпт 2. Генерация тем</h2>
+
+                    <pre class="prompt" id="design-prompt-2">На основе ТЗ, референсов и существующей дизайн-системы MUI
+предложи три визуально различающиеся темы приложения.
+
+Для каждой темы определи:
+- название и концепцию;
+- цветовую палитру;
+- типографику;
+- отступы и скругления;
+- преимущества и недостатки.
+
+Создай в Figma отдельную страницу Theme Concepts.
+
+На ней размести три компактных визуальных примера.
+В каждом используй одинаковые элементы:
+- навигационная панель;
+- поле поиска;
+- карточка фильма с реальным постером;
+- кнопка и жанровый Chip.
+
+Используй экземпляры существующих компонентов MUI.
+Сохрани одинаковую структуру во всех трёх вариантах.
+
+Все темы должны быть реализуемы через React MUI.
+Не создавай полноценные страницы приложения.
+Не выбирай тему самостоятельно.
+Используй только FigmaBridge.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-2').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+
+                <section>
+                    <h2>Выбираем визуальную тему</h2>
+
+                    <p>Сравним три предложенных варианта</p>
+
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Критерий</th>
+                                    <th>Тема 1</th>
+                                    <th>Тема 2</th>
+                                    <th>Тема 3</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Внешний вид</td>
+                                    <td>1–5</td>
+                                    <td>1–5</td>
+                                    <td>1–5</td>
+                                </tr>
+                                <tr>
+                                    <td>Читаемость</td>
+                                    <td>1–5</td>
+                                    <td>1–5</td>
+                                    <td>1–5</td>
+                                </tr>
+                                <tr>
+                                    <td>Соответствие продукту</td>
+                                    <td>1–5</td>
+                                    <td>1–5</td>
+                                    <td>1–5</td>
+                                </tr>
+                                <tr>
+                                    <td>Простота реализации</td>
+                                    <td>1–5</td>
+                                    <td>1–5</td>
+                                    <td>1–5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="fragment">
+                        Какой вариант ты бы выбрал и почему?
+                    </p>
+
+                    <p class="fragment">
+                        Какие элементы понравившихся тем можно объединить?
+                    </p>
+
+                    <p class="fragment mark">
+                        Выбираем тему до создания основных компонентов
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Промпт 3. Утверждение темы</h2>
+
+                    <pre class="prompt" id="design-prompt-3">Утверждаем визуальную тему: [название выбранной темы].
+
+Дополнительные изменения:
+[наши пожелания после обсуждения].
+
+Зафиксируй согласованные параметры:
+- основные и дополнительные цвета;
+- цвета фона, поверхностей и текста;
+- типографику;
+- размеры отступов;
+- скругления;
+- состояния интерактивных элементов.
+
+Создай или обнови файл design.md
+в текущей директории проекта.
+
+Используй выбранную тему во всех дальнейших макетах.
+
+Не изменяй исходную библиотеку MUI.
+Пока не создавай страницы приложения.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-3').innerText)">
+                        Копировать промпт
+                    </button>
+
+                    <p class="fragment">
+                        Перед отправкой подставляем выбранную тему и свои пожелания
+                    </p>
+                </section>
+            </section>
+
+
+            <section>
+                <!-- lesson-time: 65 -->
+
+                <section>
+                    <h2>Практика 4. Компоненты проекта</h2>
+
+                    <p>
+                        Стандартные компоненты MUI позволяют создавать
+                        более сложные элементы нашего приложения
+                    </p>
+
+                    <div class="flowline">
+                        <div class="node">
+                            Card<br>
+                            Typography<br>
+                            Chip<br>
+                            IconButton
+                        </div>
+
+                        <span class="arrow">→</span>
+
+                        <div class="node">
+                            MovieCard
+                        </div>
+
+                        <span class="arrow">→</span>
+
+                        <div class="node">
+                            Каталог<br>
+                            Избранное<br>
+                            Рекомендации
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        <span class="mark">Составной компонент</span> —
+                        переиспользуемый элемент интерфейса,
+                        собранный из более простых компонентов
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Декомпозиция карточки фильма</h2>
+
+                    <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:30px; align-items:center">
+
+                        <div
+                            style="width:220px; margin:auto; background:#182131; border-radius:12px; overflow:hidden; font-size:.6em">
+                            <div
+                                style="height:260px; background:linear-gradient(145deg,#9aaec0,#263748); display:flex; align-items:center; justify-content:center">
+                                Постер фильма
+                            </div>
+
+                            <div style="padding:15px; text-align:left">
+                                <div style="display:flex; justify-content:space-between">
+                                    <b>Интерстеллар</b>
+                                    <span style="color:#efa9bc">♡</span>
+                                </div>
+
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; margin-top:15px">
+                                    <small>2014</small>
+                                    <span style="background:#34425a; border-radius:20px; padding:4px 8px">
+                                        Фантастика
+                                    </span>
+                                    <small style="color:#e9c56c">★ 8.7</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lesson-content">
+                            <table>
+                                <tbody>
+                                    <tr class="fragment">
+                                        <td>Контейнер</td>
+                                        <td>Card</td>
+                                    </tr>
+                                    <tr class="fragment">
+                                        <td>Постер</td>
+                                        <td>Изображение</td>
+                                    </tr>
+                                    <tr class="fragment">
+                                        <td>Название</td>
+                                        <td>Typography</td>
+                                    </tr>
+                                    <tr class="fragment">
+                                        <td>Жанр</td>
+                                        <td>Chip</td>
+                                    </tr>
+                                    <tr class="fragment">
+                                        <td>Избранное</td>
+                                        <td>IconButton</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        Создаём компонент один раз, используем на разных страницах
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Состояния компонентов</h2>
+
+                    <p>
+                        <span class="mark">Состояние компонента</span> —
+                        вариант его отображения в зависимости
+                        от действий пользователя или состояния приложения
+                    </p>
+
+                    <div
+                        style="display:grid; grid-template-columns:repeat(2,1fr); gap:25px; margin:25px auto; max-width:700px">
+
+                        <div>
+                            <small>Default</small>
+                            <div style="background:#527ac7; border-radius:8px; padding:15px">
+                                В избранное
+                            </div>
+                        </div>
+
+                        <div class="fragment">
+                            <small>Hover</small>
+                            <div style="background:#3b5ea8; border-radius:8px; padding:15px">
+                                В избранное
+                            </div>
+                        </div>
+
+                        <div class="fragment">
+                            <small>Selected</small>
+                            <div style="background:#527ac7; border:2px solid #a5c6ff; border-radius:8px; padding:13px">
+                                ♥ В избранном
+                            </div>
+                        </div>
+
+                        <div class="fragment">
+                            <small>Disabled</small>
+                            <div style="background:#484848; color:#999; border-radius:8px; padding:15px">
+                                В избранное
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        В Figma разные состояния можно представить
+                        вариантами одного компонента
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Промпт 4. Карточка фильма</h2>
+
+                    <pre class="prompt" id="design-prompt-4">Используй согласованную визуальную тему и FigmaBridge.
+
+Создай страницу Project Components, если она ещё не существует.
+
+На ней создай переиспользуемый компонент MovieCard.
+
+Карточка должна содержать:
+- реальный постер фильма с пропорциями 2:3;
+- название фильма;
+- год выпуска;
+- жанр;
+- рейтинг;
+- кнопку добавления в избранное.
+
+Используй существующие экземпляры MUI Card,
+Typography, Chip и IconButton, где это возможно.
+
+Используй Auto Layout и понятные названия слоёв.
+Предусмотри обычное состояние и состояние избранного.
+
+Не изменяй исходную дизайн-систему MUI.
+Не создавай полноценные страницы приложения.
+
+Проверь результат и покажи скриншот карточки.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-4').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+
+                <section>
+                    <h2>Проверяем первый компонент</h2>
+
+                    <div class="lesson-content">
+                        <ul>
+                            <li class="fragment">Карточка соответствует выбранной теме?</li>
+                            <li class="fragment">Постер действительно отображается?</li>
+                            <li class="fragment">Название и рейтинг легко прочитать?</li>
+                            <li class="fragment">Понятно назначение кнопки избранного?</li>
+                            <li class="fragment">Использованы настоящие экземпляры MUI?</li>
+                            <li class="fragment">Можно ли изменить содержимое карточки?</li>
+                        </ul>
+                    </div>
+
+                    <p class="fragment mark">
+                        Сначала доводим один компонент до нужного качества,
+                        затем масштабируем решение на всё приложение
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Промпт 5. Остальные компоненты</h2>
+
+                    <pre class="prompt" id="design-prompt-5">Продолжи работу на странице Project Components.
+
+Используя утверждённую тему, техническое задание
+и существующие компоненты MUI, создай:
+
+- верхнюю навигационную панель;
+- карточку рекомендованного фильма;
+- панель поиска;
+- панель фильтрации;
+- компонент пользовательской оценки;
+- кнопку добавления в избранное;
+- карточку сервиса просмотра фильма;
+- заголовок раздела;
+- состояние загрузки;
+- состояние отсутствия результатов;
+- сообщение об ошибке.
+
+Используй экземпляры MUI внутри составных компонентов.
+Переиспользуй MovieCard там, где это возможно.
+
+Для интерактивных элементов предусмотрены необходимые
+состояния: Default, Hover, Selected и Disabled.
+
+Используй Auto Layout и свойства компонентов.
+Не изменяй исходную библиотеку MUI.
+Не создавай пока полноценные страницы приложения.
+Используй только FigmaBridge.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-5').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+            </section>
+
+
+            <section>
+                <!-- lesson-time: 73 -->
+
+                <section>
+                    <h2>Практика 5. Проектирование страниц</h2>
+
+                    <p>
+                        Теперь у нас есть визуальная тема
+                        и библиотека компонентов проекта
+                    </p>
+
+                    <div class="flowline">
+                        <div class="node">Дизайн-система</div>
+                        <span class="arrow">→</span>
+                        <div class="node">Компоненты проекта</div>
+                        <span class="arrow">→</span>
+                        <div class="node">Страницы приложения</div>
+                    </div>
+
+                    <p class="fragment">
+                        Страницы собираются из готовых компонентов,
+                        как конструктор
+                    </p>
+
+                    <p class="fragment mark">
+                        Не создаём заново карточку фильма
+                        для каждой страницы
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Определяем структуру страниц</h2>
+
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Страница</th>
+                                    <th>Главное действие пользователя</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="fragment">
+                                    <td>Главная</td>
+                                    <td>Найти интересный фильм</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Каталог</td>
+                                    <td>Поиск и фильтрация</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Страница фильма</td>
+                                    <td>Изучить информацию и оценить</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Избранное</td>
+                                    <td>Найти сохранённые фильмы</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Рекомендации</td>
+                                    <td>Выбрать подходящий фильм</td>
+                                </tr>
+                                <tr class="fragment">
+                                    <td>Профиль</td>
+                                    <td>Управлять своим аккаунтом</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="notes">
+                        Уточняем список страниц по фактическому ТЗ ученика.
+                    </aside>
+                </section>
+
+                <section>
+                    <h2>Промпт 6. Главная страница</h2>
+
+                    <pre class="prompt" id="design-prompt-6">Используя техническое задание, design.md,
+утверждённую визуальную тему и Project Components,
+создай макет главной страницы кинотеки.
+
+Создай отдельную страницу Figma с названием Screens.
+
+Ширина desktop-макета: 1440 px.
+
+Предусмотри:
+- верхнюю навигационную панель;
+- основной блок поиска и выбора фильма;
+- раздел популярных фильмов;
+- раздел персональных рекомендаций;
+- переход в каталог.
+
+Используй реальные постеры и правдоподобные данные.
+Переиспользуй экземпляры MovieCard и других компонентов.
+
+Соблюдай визуальную иерархию и единые отступы.
+Используй русский язык интерфейса.
+
+Не добавляй функциональность вне ТЗ.
+Не создавай видеоплеер.
+Используй только FigmaBridge.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-6').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+
+                <section>
+                    <h2>Промпт 7. Каталог</h2>
+
+                    <pre class="prompt" id="design-prompt-7">Создай на странице Screens макет каталога фильмов.
+
+Используй существующую главную страницу
+как визуальный образец.
+
+Ширина desktop-макета: 1440 px.
+
+Предусмотри:
+- поиск по названию;
+- фильтры согласно техническому заданию;
+- сортировку;
+- сетку карточек фильмов;
+- отображение активных фильтров;
+- сброс фильтров;
+- состояние отсутствия результатов.
+
+Используй экземпляры существующих компонентов проекта
+и стандартные компоненты MUI.
+
+Сохрани навигацию, цветовую палитру, типографику,
+скругления и систему отступов.
+
+Не изменяй утверждённую визуальную тему.
+Используй только FigmaBridge.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-7').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+
+                <section>
+                    <h2>Промпт 8. Страница фильма</h2>
+
+                    <pre class="prompt" id="design-prompt-8">Создай на странице Screens макет страницы фильма.
+
+Используй утверждённую визуальную тему
+и существующие компоненты проекта.
+
+Предусмотри:
+- реальный постер фильма;
+- название, год выпуска и жанры;
+- описание;
+- средний рейтинг;
+- пользовательскую оценку;
+- добавление в избранное;
+- ссылки на внешние сервисы просмотра;
+- раздел похожих фильмов.
+
+Сделай информацию о фильме и основные действия
+визуально приоритетными.
+
+Предусмотри состояние отсутствия информации
+о доступных сервисах просмотра.
+
+Кинотека не является стриминговой платформой.
+Не добавляй видеоплеер.
+
+Используй только FigmaBridge.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-8').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+
+                <section>
+                    <h2>Проверяем единообразие</h2>
+
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Неправильно</h3>
+
+                            <div style="display:grid; gap:12px; font-size:.65em">
+                                <div style="background:#eee; color:#111; padding:15px; border-radius:4px">
+                                    Главная
+                                </div>
+                                <div style="background:#192a48; padding:15px; border-radius:20px">
+                                    Каталог
+                                </div>
+                                <div style="background:#643547; padding:15px; border-radius:0">
+                                    Страница фильма
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="compare-block fragment">
+                            <h3>Правильно</h3>
+
+                            <div style="display:grid; gap:12px; font-size:.65em">
+                                <div style="background:#192a48; padding:15px; border-radius:12px">
+                                    Главная
+                                </div>
+                                <div style="background:#192a48; padding:15px; border-radius:12px">
+                                    Каталог
+                                </div>
+                                <div style="background:#192a48; padding:15px; border-radius:12px">
+                                    Страница фильма
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        Пользователь должен воспринимать все страницы
+                        как части одного приложения
+                    </p>
+                </section>
+            </section>
+
+
+            <section>
+                <!-- lesson-time: 81 -->
+
+                <section>
+                    <h2>Практика 6. Проверка дизайна</h2>
+
+                    <p>
+                        <span class="mark">Design Review</span> —
+                        проверка качества дизайн-решений
+                        перед передачей в разработку
+                    </p>
+
+                    <div class="lesson-content">
+                        <ul>
+                            <li class="fragment">Соответствие техническому заданию</li>
+                            <li class="fragment">Удобство пользовательских сценариев</li>
+                            <li class="fragment">Визуальная иерархия</li>
+                            <li class="fragment">Читаемость и контрастность</li>
+                            <li class="fragment">Единообразие компонентов</li>
+                            <li class="fragment">Возможность реализации во frontend</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Проверяем пользовательский сценарий</h2>
+
+                    <div class="flowline">
+                        <div class="node">Главная</div>
+                        <span class="arrow">→</span>
+                        <div class="node">Каталог</div>
+                        <span class="arrow">→</span>
+                        <div class="node">Фильм</div>
+                        <span class="arrow">→</span>
+                        <div class="node">Оценка</div>
+                    </div>
+
+                    <div class="lesson-content">
+                        <p class="fragment">Представь, что ты впервые открыл приложение</p>
+
+                        <ul>
+                            <li class="fragment">Как найти интересующий фильм?</li>
+                            <li class="fragment">Как узнать подробную информацию?</li>
+                            <li class="fragment">Как сохранить фильм?</li>
+                            <li class="fragment">Как поставить оценку?</li>
+                            <li class="fragment">Как вернуться в каталог?</li>
+                        </ul>
+                    </div>
+
+                    <p class="fragment mark">
+                        Если действие непонятно без объяснения дизайнера,
+                        возможно, интерфейс необходимо изменить
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Промпт 9. Ревью дизайна</h2>
+
+                    <pre class="prompt" id="design-prompt-9">Проведи ревью созданного дизайна приложения.
+
+Сравни макеты с техническим заданием и design.md.
+
+Проверь:
+- соответствие функциональным требованиям;
+- визуальную иерархию;
+- читаемость и контрастность;
+- единообразие страниц;
+- использование экземпляров MUI;
+- переиспользование компонентов проекта;
+- Auto Layout;
+- понятность пользовательских сценариев;
+- наличие необходимых состояний интерфейса;
+- возможность реализации на React и MUI.
+
+Выдели критические проблемы и небольшие улучшения.
+
+Не изменяй дизайн самостоятельно.
+Сначала представь краткий список замечаний.
+Используй только FigmaBridge.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-9').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+
+                <section>
+                    <h2>Developer Handoff</h2>
+
+                    <p>
+                        <span class="mark">Developer Handoff</span> —
+                        передача макетов и дизайн-спецификаций
+                        разработчику для реализации интерфейса
+                    </p>
+
+                    <div class="flowline">
+                        <div class="node">Figma</div>
+                        <span class="arrow">+</span>
+                        <div class="node">design.md</div>
+                        <span class="arrow">+</span>
+                        <div class="node">ТЗ</div>
+                        <span class="arrow">→</span>
+                        <div class="node">Frontend</div>
+                    </div>
+
+                    <p class="fragment">
+                        Разработчик должен понимать не только внешний вид страницы,
+                        но и поведение её элементов
+                    </p>
+
+                    <p class="fragment mark">
+                        Хороший дизайн можно реализовать без необходимости
+                        угадывать решения дизайнера
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Промпт 10. Передача в разработку</h2>
+
+                    <pre class="prompt" id="design-prompt-10">Подготовь результаты проектирования
+для последующей реализации на React, TypeScript и MUI.
+
+Обнови файл design.md в директории проекта.
+
+Зафиксируй:
+- ссылку на файл Figma;
+- утверждённую визуальную тему;
+- цветовые значения HEX;
+- типографику;
+- отступы и скругления;
+- список стандартных компонентов MUI;
+- список составных компонентов проекта;
+- структуру созданных страниц;
+- состояния интерактивных элементов;
+- правила адаптивности;
+- пользовательские сценарии;
+- незавершённые макеты и оставшиеся задачи.
+
+Не придумывай отсутствующие решения.
+Отдельно отметь то, что ещё требует согласования.
+
+Не начинай frontend-разработку.
+Не изменяй техническое задание без согласования.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-10').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+            </section>
+
+
+            <section>
+                <!-- lesson-time: 85 -->
+
+                <section>
+                    <h2>Подведение итогов</h2>
+
+                    <p>Сегодня мы прошли путь UI/UX-дизайнера</p>
+
+                    <div class="lesson-content">
+                        <ol>
+                            <li class="fragment">Изучили техническое задание</li>
+                            <li class="fragment">Проанализировали дизайн-систему</li>
+                            <li class="fragment">Выбрали визуальную тему</li>
+                            <li class="fragment">Создали переиспользуемые компоненты</li>
+                            <li class="fragment">Спроектировали основные страницы</li>
+                            <li class="fragment">Проверили дизайн</li>
+                            <li class="fragment">Подготовили материалы для разработчика</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Вопросы для закрепления</h2>
+
+                    <div class="lesson-content">
+                        <ol>
+                            <li>Чем UI отличается от UX?</li>
+                            <li>Зачем нужна дизайн-система?</li>
+                            <li>Чем компонент отличается от экземпляра?</li>
+                            <li>Какую задачу решает Auto Layout?</li>
+                            <li>Что такое MCP?</li>
+                            <li>Как Codex взаимодействует с Figma?</li>
+                            <li>Почему мы выбрали MUI?</li>
+                            <li>Что необходимо передать frontend-разработчику?</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Домашнее задание</h2>
+
+                    <p>
+                        Самостоятельно продолжи проектирование
+                        приложения с помощью Codex и Figma Bridge
+                    </p>
+
+                    <div class="lesson-content">
+                        <ol>
+                            <li>Заверши компоненты проекта</li>
+                            <li>Доработай основные страницы</li>
+                            <li>Создай оставшиеся страницы согласно ТЗ</li>
+                            <li>Подготовь мобильные макеты</li>
+                            <li>Проверь пользовательские сценарии</li>
+                            <li>Исправь найденные недостатки</li>
+                            <li>Актуализируй design.md</li>
+                        </ol>
+                    </div>
+
+                    <p class="fragment mark">
+                        Не начинай программировать frontend
+                        до следующего урока
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Промпт для домашней работы</h2>
+
+                    <pre class="prompt" id="design-prompt-homework">Продолжи проектирование кинотеки.
+
+Прочитай техническое задание и design.md.
+Изучи существующие макеты через FigmaBridge.
+
+Определи, какие компоненты и страницы ещё не созданы.
+
+Предложи последовательный план завершения дизайна.
+
+Используй утверждённую визуальную тему,
+существующие компоненты MUI и Project Components.
+
+После завершения desktop-макетов подготовь
+мобильные версии основных страниц шириной 390 px.
+
+Не меняй согласованные решения без моего разрешения.
+Не добавляй функциональность вне технического задания.
+
+Выполняй работу поэтапно.
+После каждого этапа показывай результат
+и ожидай моего подтверждения.
+
+В конце обнови design.md.
+Не начинай frontend-разработку.</pre>
+
+                    <button
+                        onclick="navigator.clipboard.writeText(document.getElementById('design-prompt-homework').innerText)">
+                        Копировать промпт
+                    </button>
+                </section>
+
+                <section>
+                    <h2>Результат второго урока</h2>
+
+                    <div class="flowline">
+                        <div class="node">
+                            Урок 1<br>
+                            <small>Техническое задание</small>
+                        </div>
+
+                        <span class="arrow">→</span>
+
+                        <div class="node" style="border-color:#90caf9">
+                            Урок 2<br>
+                            <small>Дизайн приложения</small>
+                        </div>
+
+                        <span class="arrow">→</span>
+
+                        <div class="node">
+                            Урок 3<br>
+                            <small>Frontend</small>
+                        </div>
+                    </div>
+
+                    <p class="fragment">
+                        На следующем уроке превратим статические макеты
+                        в работающее веб-приложение
+                    </p>
+
+                    <h3 class="fragment mark">
+                        React + TypeScript + Material UI
+                    </h3>
+                </section>
+            </section>
+
+        </div>
+    </div>
+    <script src="/utils/lib/js/head.min.js"></script>
+    <script src="/utils/js/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            dependencies: [
+                { src: '/utils/lib/js/classList.js', condition: function () { return !document.body.classList; } },
+                { src: '/utils/plugin/markdown/marked.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/markdown/markdown.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } },
+                { src: '/utils/plugin/zoom-js/zoom.js', async: true },
+                { src: '/utils/plugin/notes/notes.js', async: true }
+            ]
+        });
+        Reveal.configure({ slideNumber: 'c/t' });
+    </script>
+</body>
+
+</html>
