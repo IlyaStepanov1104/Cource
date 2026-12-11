@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <title>ЕГЭ 27 — кластеризация, урок 2</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+        name="viewport" />
+    <link href="/utils/css/reveal.css" rel="stylesheet" />
+    <link href="/utils/lib/css/animate.css" rel="stylesheet" />
+    <link href="/utils/css/theme/night.css" id="theme" rel="stylesheet" />
+    <link href="/utils/lib/css/zenburn.css" rel="stylesheet" />
+    <link href="/utils/css/custom-base.css" rel="stylesheet" />
+    <link href="css-custom/custom.css" rel="stylesheet" />
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? '/utils/css/print/pdf.css'
+            : '/utils/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section>
+                <h1>Задание 27 ЕГЭ</h1>
+                <p>Пространственная кластеризация · урок 2 из 2</p>
+                <p>60 минут · Python</p>
+            </section>
+            <section>
+                <section>
+                    <h2>От энергии к координатам</h2>
+                    <div class="lesson-time">0</div>
+                    <p>В демоверсии мы сортировали частицы по энергии и выделяли группы на числовой прямой</p>
+                    <p class="fragment">Сегодня группы определяются расположением звёзд на плоскости</p>
+                </section>
+                <section>
+                    <h2>Что остаётся прежним?</h2>
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Демоверсия</h3>
+                            <p>Близость по энергии</p>
+                            <p>\(d=|E_1-E_2|\)</p>
+                        </div>
+                        <div class="compare-block">
+                            <h3>Звёзды</h3>
+                            <p>Близость по координатам</p>
+                            <p>\(d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</p>
+                        </div>
+                    </div>
+                    <p class="fragment">Сначала выделяем группы, затем считаем характеристики внутри каждой группы</p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <h2>Как увидеть кластеры?</h2>
+                    <div class="lesson-time">5</div><svg viewBox="0 0 500 250" style="width:75%;max-height:300px">
+                        <path d="M35 15 V230 H480" stroke="#aaa" fill="none" />
+                        <circle cx="65" cy="180" r="7" fill="#ddd" />
+                        <circle cx="90" cy="160" r="7" fill="#ddd" />
+                        <circle cx="115" cy="185" r="7" fill="#ddd" />
+                        <circle cx="135" cy="145" r="7" fill="#ddd" />
+                        <circle cx="160" cy="170" r="7" fill="#ddd" />
+                        <circle cx="185" cy="135" r="7" fill="#ddd" />
+                        <circle cx="210" cy="155" r="7" fill="#ddd" />
+                        <circle cx="320" cy="90" r="7" fill="#ddd" />
+                        <circle cx="345" cy="65" r="7" fill="#ddd" />
+                        <circle cx="370" cy="100" r="7" fill="#ddd" />
+                        <circle cx="395" cy="70" r="7" fill="#ddd" />
+                        <circle cx="420" cy="95" r="7" fill="#ddd" />
+                        <circle cx="445" cy="55" r="7" fill="#ddd" />
+                    </svg>
+                    <p class="fragment">Если вывести координаты на график, можно увидеть промежутки между группами</p>
+                </section>
+                <section>
+                    <h2>Matplotlib</h2>
+                    <p>Библиотека для построения графиков. Нам нужна точечная диаграмма</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>import matplotlib.pyplot as plt
+plt.scatter([1, 2, 3], [4, 5, 6], s=5)
+plt.axis(&quot;equal&quot;)
+plt.grid()
+plt.show()</code></pre>
+                    </div>
+                    <p class="fragment">scatter принимает списки координат x и y; s задаёт размер точки. axis("equal")
+                        сохраняет масштаб, show показывает график</p>
+                </section>
+                <section>
+                    <h2>Разделение по x</h2><svg viewBox="0 0 500 250" style="width:75%;max-height:300px">
+                        <path d="M35 15 V230 H480" stroke="#aaa" fill="none" />
+                        <circle cx="65" cy="180" r="7" fill="#f5a623" />
+                        <circle cx="90" cy="160" r="7" fill="#f5a623" />
+                        <circle cx="115" cy="185" r="7" fill="#f5a623" />
+                        <circle cx="135" cy="145" r="7" fill="#f5a623" />
+                        <circle cx="160" cy="170" r="7" fill="#f5a623" />
+                        <circle cx="185" cy="135" r="7" fill="#f5a623" />
+                        <circle cx="210" cy="155" r="7" fill="#f5a623" />
+                        <circle cx="320" cy="90" r="7" fill="#66b5ef" />
+                        <circle cx="345" cy="65" r="7" fill="#66b5ef" />
+                        <circle cx="370" cy="100" r="7" fill="#66b5ef" />
+                        <circle cx="395" cy="70" r="7" fill="#66b5ef" />
+                        <circle cx="420" cy="95" r="7" fill="#66b5ef" />
+                        <circle cx="445" cy="55" r="7" fill="#66b5ef" />
+                        <path class="fragment" d="M265 15 V230" stroke="white" stroke-dasharray="6 6" />
+                    </svg>
+                    <p class="fragment">Если диапазоны x не пересекаются, достаточно выбрать порог в промежутке</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>left = [p for p in points if p[0] &lt; t]
+right = [p for p in points if p[0] &gt;= t]</code></pre>
+                    </div>
+                </section>
+                <section>
+                    <h2>Когда одного порога мало</h2><svg viewBox="0 0 500 250" style="width:75%;max-height:300px">
+                        <path d="M35 15 V230 H480" stroke="#aaa" fill="none" />
+                        <circle cx="65" cy="100" r="7" fill="#f5a623" />
+                        <circle cx="100" cy="70" r="7" fill="#f5a623" />
+                        <circle cx="135" cy="95" r="7" fill="#f5a623" />
+                        <circle cx="170" cy="65" r="7" fill="#f5a623" />
+                        <circle cx="205" cy="90" r="7" fill="#f5a623" />
+                        <circle cx="240" cy="60" r="7" fill="#f5a623" />
+                        <circle cx="160" cy="210" r="7" fill="#66b5ef" />
+                        <circle cx="195" cy="180" r="7" fill="#66b5ef" />
+                        <circle cx="230" cy="205" r="7" fill="#66b5ef" />
+                        <circle cx="265" cy="175" r="7" fill="#66b5ef" />
+                        <circle cx="300" cy="200" r="7" fill="#66b5ef" />
+                        <circle cx="335" cy="170" r="7" fill="#66b5ef" />
+                        <path class="fragment" d="M35 165 L370 115" stroke="white" stroke-dasharray="6 6" />
+                    </svg>
+                    <p class="fragment">Диапазоны x пересекаются. Можно разделить по y, если есть горизонтальный
+                        промежуток, или подобрать наклонную границу</p>
+                    <p class="fragment">Но вручную подбирать границы для каждой новой задачи неудобно</p>
+                </section>
+                <section>
+                    <h2>Проверяем результат</h2>
+                    <p>Количество групп должно совпадать с условием. Каждая звезда должна попасть ровно в одну группу
+                    </p>
+                    <p class="fragment">Размеры прямоугольников проверяем с учётом возможного поворота: размах x и y сам
+                        по себе не доказывает нарушение условия</p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <h2>Вспомним графы</h2>
+                    <div class="lesson-time">15</div>
+                    <p>Представим каждую звезду вершиной графа. Соединим две вершины, если расстояние между ними не
+                        больше выбранного порога</p><svg viewBox="0 0 500 160" style="width:80%">
+                        <g stroke="#aaa" stroke-width="3">
+                            <path d="M50 80 L100 45 L150 90 L200 50 M100 45 L150 90 M320 80 L370 45 L420 90"
+                                fill="none" />
+                        </g>
+                        <g fill="#f5a623">
+                            <circle cx="50" cy="80" r="10" />
+                            <circle cx="100" cy="45" r="10" />
+                            <circle cx="150" cy="90" r="10" />
+                            <circle cx="200" cy="50" r="10" />
+                        </g>
+                        <g fill="#66b5ef">
+                            <circle cx="320" cy="80" r="10" />
+                            <circle cx="370" cy="45" r="10" />
+                            <circle cx="420" cy="90" r="10" />
+                        </g>
+                    </svg>
+                    <p class="fragment">Обход из любой оранжевой вершины найдёт всю оранжевую группу, но не синюю</p>
+                </section>
+                <section>
+                    <h2>Почему нужен обход?</h2>
+                    <p>Пусть точки лежат на прямой: 0, 1, 2, 3. Порог равен 1,1</p>
+                    <p class="fragment">Из 0 напрямую достижима только 1. Из 1 достижима 2, а из 2 — 3</p>
+                    <p class="fragment">Все четыре точки образуют одну компоненту связности, хотя крайние точки далеко
+                        друг от друга</p>
+                </section>
+                <section>
+                    <h2>Алгоритм выделения группы</h2>
+                    <ol>
+                        <li>Берём любую необработанную точку</li>
+                        <li class="fragment">Добавляем её в очередь или стек</li>
+                        <li class="fragment">Находим всех её необработанных соседей и добавляем их в группу</li>
+                        <li class="fragment">Повторяем для каждого нового соседа</li>
+                        <li class="fragment">Когда стек пуст, начинаем следующий кластер</li>
+                    </ol>
+                </section>
+                <section>
+                    <h2>Livecoding: компоненты</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>from math import dist
+
+def split_clusters(points, eps):
+    remaining = points.copy()
+    clusters = []
+    # TODO: внешний цикл по remaining
+    # TODO: стек и поиск соседей
+    return clusters</code></pre>
+                    </div>
+                    <p class="fragment">Расстояние считаем только по первым двум полям: dist(a[:2], b[:2])</p>
+                </section>
+                <section>
+                    <h2>Как подобрать eps?</h2>
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Слишком малый</h3>
+                            <p>Одна группа распадается на части</p>
+                        </div>
+                        <div class="compare-block">
+                            <h3>Слишком большой</h3>
+                            <p>Разные группы соединяются</p>
+                        </div>
+                    </div>
+                    <p class="fragment">Подбираем порог по графику, проверяем количество групп и их форму. Метод не
+                        гарантирует правильное разбиение для любых прямоугольников</p>
+                </section>
+                <section>
+                    <h2>Аномалии и сложность</h2>
+                    <p>Одиночная компонента может быть выбросом, но удаляем её только тогда, когда это допускает условие
+                    </p>
+                    <p class="fragment">Перебор соседей требует до \(O(n^2)\) сравнений. Для больших файлов простые
+                        границы по графику часто быстрее</p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <h2>Центр и антицентр</h2>
+                    <div class="lesson-time">25</div>
+                    <p>Для каждой точки считаем сумму расстояний до всех точек её группы</p>
+                    <p>\(S(a)=\sum_{b\in C}d(a,b)\)</p>
+                    <div class="compare">
+                        <div class="compare-block">
+                            <h3>Центр</h3>
+                            <p>Минимальная сумма</p>
+                        </div>
+                        <div class="compare-block">
+                            <h3>Антицентр</h3>
+                            <p>Максимальная сумма</p>
+                        </div>
+                    </div>
+                    <p class="fragment">Оба должны быть исходными точками, если так определено условием</p>
+                </section>
+                <section>
+                    <h2>Переиспользуем функцию</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def distance(a, b):
+    return dist(a[:2], b[:2])
+
+def center(cluster):
+    return min(cluster, key=lambda a: sum(
+        distance(a, b) for b in cluster))</code></pre>
+                    </div>
+                    <p class="fragment">Для антицентра заменяем min на max. Нельзя заменять сумму расстояний суммой
+                        квадратов</p>
+                </section>
+                <section>
+                    <h2>Дополнительные характеристики</h2>
+                    <p>После выделения кластеров задача превращается в обычный перебор и фильтрацию</p>
+                    <p class="fragment">Найти самый большой кластер: max(clusters, key=len)</p>
+                    <p class="fragment">Найти ближайшую подходящую звезду: сначала отфильтровать, затем применить min по
+                        расстоянию</p>
+                    <p class="fragment">Найти диаметр подмножества: перебрать пары и взять максимальное расстояние</p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <h2>Практика · ФИПИ 577eeD</h2>
+                    <div class="lesson-time">30</div>
+                    <p><a href="https://ege.fipi.ru/bank/index.php?proj=B9ACA5BBB2E19E434CD6BEC25284C67F">Условие и
+                            файлы A, B (копия банка)</a></p>
+                    <p>Два кластера в A, три в B. Размеры прямоугольников 6 × 5,5. Центр — исходная звезда с минимальной
+                        суммой расстояний</p>
+                    <p class="fragment">Сначала решаем файл A, затем переиспользуем функции для B</p>
+                </section>
+                <section>
+                    <h2>Что записано в строке?</h2>
+                    <pre>5,01788  8,32466  G2V
+4,289251 6,955186 VII</pre>
+                    <p>Первые два поля — координаты. Последнее — тип звезды</p>
+                    <p class="fragment">G2V: G — жёлтая, 2 — подкласс, V — карлик. VII — белый карлик без спектрального
+                        класса</p>
+                </section>
+                <section>
+                    <h2>Читаем файл</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def read_stars(filename):
+    stars = []
+    for line in open(filename):
+        x, y, tag = line.replace(&quot;,&quot;, &quot;.&quot;).split()
+        stars.append((float(x), float(y), tag))
+    return stars</code></pre>
+                    </div>
+                    <p class="fragment">Если фактический файл содержит заголовок, пропускаем его. Проверяем первые
+                        строки и количество записей</p>
+                </section>
+                <section>
+                    <h2>Как фильтровать звёзды?</h2>
+                    <table>
+                        <tr>
+                            <th>Тип</th>
+                            <th>Код</th>
+                        </tr>
+                        <tr>
+                            <td>Бело-голубой яркий гигант</td>
+                            <td>B?II</td>
+                        </tr>
+                        <tr>
+                            <td>Жёлтый карлик</td>
+                            <td>G?V</td>
+                        </tr>
+                        <tr>
+                            <td>Оранжевый карлик</td>
+                            <td>K?V</td>
+                        </tr>
+                    </table>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def is_type(star, color, luminosity):
+    tag = star[2]
+    return (tag[0] == color and
+            tag[2:] == luminosity)</code></pre>
+                    </div>
+                    <p class="fragment">Сравниваем класс светимости целиком: endswith("V") ошибочно захватит IV</p>
+                </section>
+                <section>
+                    <h2>Файл A: выделяем группы</h2>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>stars = read_stars(&quot;4_27_A.txt&quot;)
+plt.scatter([p[0] for p in stars],
+            [p[1] for p in stars], s=5)
+plt.axis(&quot;equal&quot;)
+plt.show()</code></pre>
+                    </div>
+                    <p class="fragment">По реальному графику выбираем границу или eps. Проверяем, что получилось две
+                        группы</p>
+                </section>
+                <section>
+                    <h2>Файл A: первое число</h2>
+                    <p>В меньшем по численности кластере считаем бело-голубых ярких гигантов не дальше 1,5 от его центра
+                    </p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>small = min(clusters, key=len)
+c = center(small)
+a1 = 0
+# TODO: перебрать small и проверить
+# тип B?II и distance(p, c) &lt;= 1.5</code></pre>
+                    </div>
+                    <p class="fragment">Центр вычисляется по всем звёздам кластера, а не только по гигантам</p>
+                </section>
+                <section>
+                    <h2>Файл A: второе число</h2>
+                    <p>Вычисляем расстояние между центрами двух кластеров</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>c1 = center(clusters[0])
+c2 = center(clusters[1])
+a2 = distance(c1, c2)
+print(a1, int(a2 * 10000))</code></pre>
+                    </div>
+                    <p class="fragment">Первое число — количество, поэтому его не умножаем на 10000</p>
+                </section>
+                <section>
+                    <h2>Файл B: три кластера</h2>
+                    <p>Читаем второй файл и заново определяем границы групп. Порог из A не обязан подходить для B</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>stars = read_stars(&quot;4_27_B.txt&quot;)
+# TODO: визуализация и разбиение
+assert len(clusters) == 3
+centers = [center(c) for c in clusters]</code></pre>
+                    </div>
+                </section>
+                <section>
+                    <h2>Файл B: первое число</h2>
+                    <p>Для каждого кластера ищем самого далёкого от его центра жёлтого карлика. Затем выбираем
+                        наибольшее расстояние среди всех кластеров</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>b1 = 0
+for cluster, c in zip(clusters, centers):
+    # TODO: перебрать звёзды G?V
+    # TODO: обновить b1</code></pre>
+                    </div>
+                </section>
+                <section>
+                    <h2>Файл B: второе число</h2>
+                    <p>Считаем оранжевых карликов в каждой группе отдельно и выбираем наибольшее количество</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>b2 = 0
+for cluster in clusters:
+    # TODO: посчитать K?V
+    # TODO: обновить b2
+print(int(b1 * 10000), b2)</code></pre>
+                    </div>
+                    <p class="fragment">Не объединяем звёзды разных кластеров в один счётчик</p>
+                </section>
+                <section>
+                    <h2>Если осталось время · ФИПИ eAFDD5</h2>
+                    <p><a href="https://ege.fipi.ru/bank/index.php?proj=B9ACA5BBB2E19E434CD6BEC25284C67F">Условие и
+                            архив файлов</a>
+                    </p>
+                    <p>Файл A: координаты ближайшего красного гиганта к центру меньшего кластера</p>
+                    <p class="fragment">Файл B: расстояние между центрами групп с минимальным и максимальным числом
+                        оранжевых гигантов; максимальное расстояние между жёлтыми карликами одной группы</p>
+                    <p class="fragment">Какие функции можно оставить без изменений?</p>
+                </section>
+            </section>
+            <section>
+                <section>
+                    <h2>Итоги</h2>
+                    <div class="lesson-time">55</div>
+                    <ol>
+                        <li>Читаем условие и определяем признаки близости</li>
+                        <li>Строим график, выделяем группы и проверяем разбиение</li>
+                        <li>Считаем центры по всем точкам</li>
+                        <li>Фильтруем объекты и вычисляем требуемые величины</li>
+                        <li>Проверяем порядок чисел и масштабирование</li>
+                    </ol>
+                </section>
+                <section>
+                    <h2>Домашнее задание</h2>
+                    <p><a href="https://ege.fipi.ru/bank/index.php?proj=B9ACA5BBB2E19E434CD6BEC25284C67F">ФИПИ 0D9B7c —
+                            условие</a></p>
+                    <p>Решить оба файла: ближайший оранжевый субкарлик в большем кластере; расстояние между центрами по
+                        числу жёлто-белых ярких гигантов; диаметр белых ярких гигантов внутри одной группы</p>
+                    <p class="fragment">Если eAFDD5 не успели разобрать, решить его файл A дополнительно</p>
+                </section>
+            </section>
+        </div>
+    </div>
+    <script src="/utils/lib/js/head.min.js"></script>
+    <script src="/utils/js/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            dependencies: [
+                { src: '/utils/lib/js/classList.js', condition: function () { return !document.body.classList; } },
+                { src: '/utils/plugin/markdown/marked.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/markdown/markdown.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } },
+                { src: '/utils/plugin/zoom-js/zoom.js', async: true },
+                { src: '/utils/plugin/notes/notes.js', async: true }
+            ]
+        });
+        Reveal.configure({ slideNumber: 'c/t' });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script>if (typeof renderMathInElement === 'function') { renderMathInElement(document.querySelector('.slides'), { delimiters: [{ left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true }], throwOnError: false }); Reveal.layout(); }</script>
+</body>
+
+</html>
