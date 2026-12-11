@@ -1,5 +1,6 @@
 import heapq
 from collections import defaultdict
+from pathlib import Path
 
 def read_graph(file):
     graph = defaultdict(list)
@@ -32,6 +33,6 @@ def dijkstra(graph, source):
 
     return dist
 
-graph = read_graph('D:/Work/Cource/practice/33-dijkstra-continued/demo_23.txt')
+graph = read_graph(Path(__file__).with_name('demo_23.txt'))
 dist = dijkstra(graph, 1)
 print(int(dist[100]))
