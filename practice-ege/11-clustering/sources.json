@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "file": "4_27_A.txt",
+      "source": "https://ege.kowalt.ru/files/shared/fa30d0ac2e1afb250e71cec53cd476c41f0f0253226b541e2f135e565c8a73e8.txt",
+      "sha256": "fa30d0ac2e1afb250e71cec53cd476c41f0f0253226b541e2f135e565c8a73e8"
+    },
+    {
+      "file": "4_27_B.txt",
+      "source": "https://ege.kowalt.ru/files/shared/8cc31c1d7abd43953d79a85c4de775efc04bb6631ca8f4ddb969284ae936e991.txt",
+      "sha256": "8cc31c1d7abd43953d79a85c4de775efc04bb6631ca8f4ddb969284ae936e991"
+    },
+    {
+      "file": "1_27_A.txt",
+      "source": "https://ege.kowalt.ru/files/shared/713e29fbf8b06d242f1bc0d596c4867a048d9500ef7dbd8385b44fb281d781d0.txt",
+      "sha256": "713e29fbf8b06d242f1bc0d596c4867a048d9500ef7dbd8385b44fb281d781d0"
+    },
+    {
+      "file": "1_27_B.txt",
+      "source": "https://ege.kowalt.ru/files/shared/01f3cfdf9901bbbd5ee8fd41b295776be682920d44231af675102fdb873f6122.txt",
+      "sha256": "01f3cfdf9901bbbd5ee8fd41b295776be682920d44231af675102fdb873f6122"
+    },
+    {
+      "file": "0D9B7c_A.txt",
+      "source": "https://ege.kowalt.ru/files/shared/cd57946202e17a6facf4b6d0d7df9660bcb1e686499c36f75ea77dee3fb50c06.txt",
+      "sha256": "cd57946202e17a6facf4b6d0d7df9660bcb1e686499c36f75ea77dee3fb50c06"
+    },
+    {
+      "file": "0D9B7c_B.txt",
+      "source": "https://ege.kowalt.ru/files/shared/06ffc0dab40fec13eb5a6a3581dcd0ad810403e4c46ba2dd9696d4f47236b17d.txt",
+      "sha256": "06ffc0dab40fec13eb5a6a3581dcd0ad810403e4c46ba2dd9696d4f47236b17d"
+    }
+  ]
+}

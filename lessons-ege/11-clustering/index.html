@@ -199,19 +199,54 @@ def split_clusters(points, eps):
                     <p class="fragment">Расстояние считаем только по первым двум полям: dist(a[:2], b[:2])</p>
                 </section>
                 <section>
-                    <h2>Как подобрать eps?</h2>
-                    <div class="compare">
-                        <div class="compare-block">
-                            <h3>Слишком малый</h3>
-                            <p>Одна группа распадается на части</p>
-                        </div>
-                        <div class="compare-block">
-                            <h3>Слишком большой</h3>
-                            <p>Разные группы соединяются</p>
-                        </div>
+                    <h2>Подбираем порог по числу групп</h2>
+                    <p>Точки на прямой: 0, 1, 2, 3, 10, 11. Нужно получить две группы.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Порог <code>eps</code></th>
+                                <th>Группы</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td>0,5</td>
+                                <td>{0}, {1}, {2}, {3}, {10}, {11}</td>
+                                <td>6</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>1</td>
+                                <td>{0, 1, 2, 3}, {10, 11}</td>
+                                <td><strong>2</strong></td>
+                            </tr>
+                            <tr class="fragment">
+                                <td>8</td>
+                                <td>{0, 1, 2, 3, 10, 11}</td>
+                                <td>1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment">При увеличении порога появляются новые связи. Группы могут объединиться,
+                        поэтому их число не растёт.</p>
+                </section>
+                <section>
+                    <h2>Лайвкодинг: перебор порогов</h2>
+                    <p>Программа перебирает значения <code>eps</code>, строит кластеры и сравнивает их число с
+                        заданным <code>n</code>.</p>
+                    <div class="code-block fragment">
+                        <pre class="python size-m"><code>def load_clusters(filename, n):
+    stars = read_stars(filename)
+    show_clusters([stars])
+    for eps in (0.5, 0.75, 1, 1.25, 1.5, 2, 3):
+        clusters = split_clusters(stars, eps)
+        # TODO: при len(clusters) == n показать группы
+        # TODO: вернуть подтверждённое разбиение
+    return None</code></pre>
                     </div>
-                    <p class="fragment">Подбираем порог по графику, проверяем количество групп и их форму. Метод не
-                        гарантирует правильное разбиение для любых прямоугольников</p>
+                    <p class="fragment">При совпадении числа групп проверяем график, размеры и непересечение
+                        прямоугольников. Если подходящего разбиения нет, пробуем другой диапазон порогов
+                        или разделяем точки вручную.</p>
                 </section>
                 <section>
                     <h2>Аномалии и сложность</h2>
@@ -322,15 +357,14 @@ def center(cluster):
                 </section>
                 <section>
                     <h2>Файл A: выделяем группы</h2>
+                    <p>Ищем порог, при котором программа выделяет два кластера.</p>
                     <div class="code-block fragment">
-                        <pre class="python size-m"><code>stars = read_stars(&quot;4_27_A.txt&quot;)
-plt.scatter([p[0] for p in stars],
-            [p[1] for p in stars], s=5)
-plt.axis(&quot;equal&quot;)
-plt.show()</code></pre>
+                        <pre class="python size-m"><code>clusters = load_clusters(&quot;4_27_A.txt&quot;, 2)
+assert clusters is not None
+print([len(cluster) for cluster in clusters])</code></pre>
                     </div>
-                    <p class="fragment">По реальному графику выбираем границу или eps. Проверяем, что получилось две
-                        группы</p>
+                    <p class="fragment">На графике проверяем разбиение и убеждаемся, что в кластеры попали
+                        все звёзды исходного файла.</p>
                 </section>
                 <section>
                     <h2>Файл A: первое число</h2>
@@ -360,9 +394,8 @@ print(a1, int(a2 * 10000))</code></pre>
                     <h2>Файл B: три кластера</h2>
                     <p>Читаем второй файл и заново определяем границы групп. Порог из A не обязан подходить для B</p>
                     <div class="code-block fragment">
-                        <pre class="python size-m"><code>stars = read_stars(&quot;4_27_B.txt&quot;)
-# TODO: визуализация и разбиение
-assert len(clusters) == 3
+                        <pre class="python size-m"><code>clusters = load_clusters(&quot;4_27_B.txt&quot;, 3)
+assert clusters is not None
 centers = [center(c) for c in clusters]</code></pre>
                     </div>
                 </section>
@@ -394,10 +427,13 @@ print(int(b1 * 10000), b2)</code></pre>
                     <p><a href="https://ege.fipi.ru/bank/index.php?proj=B9ACA5BBB2E19E434CD6BEC25284C67F">Условие и
                             архив файлов</a>
                     </p>
-                    <p>Файл A: координаты ближайшего красного гиганта к центру меньшего кластера</p>
-                    <p class="fragment">Файл B: расстояние между центрами групп с минимальным и максимальным числом
-                        оранжевых гигантов; максимальное расстояние между жёлтыми карликами одной группы</p>
-                    <p class="fragment">Какие функции можно оставить без изменений?</p>
+                    <p>Файл A (2 кластера). Ищем среди всех звёзд файла красного гиганта <code>M?III</code>,
+                        ближайшего к центру меньшего кластера.</p>
+                    <p class="fragment">Файл B (3 кластера). Находим расстояние между центрами групп с минимумом и
+                        максимумом оранжевых гигантов <code>K?III</code> и максимальное расстояние между жёлтыми
+                        карликами <code>G?V</code> одного кластера.</p>
+                    <p class="fragment">В A берём модули координат. В обоих файлах умножаем результаты на 10&nbsp;000
+                        и отбрасываем дробную часть.</p>
                 </section>
             </section>
             <section>
@@ -416,8 +452,13 @@ print(int(b1 * 10000), b2)</code></pre>
                     <h2>Домашнее задание</h2>
                     <p><a href="https://ege.fipi.ru/bank/index.php?proj=B9ACA5BBB2E19E434CD6BEC25284C67F">ФИПИ 0D9B7c —
                             условие</a></p>
-                    <p>Решить оба файла: ближайший оранжевый субкарлик в большем кластере; расстояние между центрами по
-                        числу жёлто-белых ярких гигантов; диаметр белых ярких гигантов внутри одной группы</p>
+                    <p>Файл A (2 кластера). Найти координаты оранжевого субкарлика <code>K?VI</code>,
+                        ближайшего к центру большего кластера.</p>
+                    <p>Файл B (3 кластера). Найти расстояние между центрами групп с минимумом и максимумом
+                        жёлто-белых ярких гигантов <code>F?II</code> и максимальное расстояние между белыми яркими
+                        гигантами <code>A?II</code> одного кластера.</p>
+                    <p class="fragment">В A берём модули координат. В обоих файлах умножаем результаты на 10&nbsp;000
+                        и отбрасываем дробную часть.</p>
                     <p class="fragment">Если eAFDD5 не успели разобрать, решить его файл A дополнительно</p>
                 </section>
             </section>
