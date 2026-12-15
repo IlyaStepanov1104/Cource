@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Frontend-разработчик · урок 3</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+        name="viewport" />
+    <link href="/utils/css/reveal.css" rel="stylesheet" />
+    <link href="/utils/lib/css/animate.css" rel="stylesheet" />
+    <link href="/utils/css/theme/night.css" id="theme" rel="stylesheet" />
+    <link href="/utils/lib/css/zenburn.css" rel="stylesheet" />
+    <link href="/utils/css/custom-base.css" rel="stylesheet" />
+    <link href="css-custom/custom.css" rel="stylesheet" />
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? '/utils/css/print/pdf.css'
+            : '/utils/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <style>
+        .lesson-content {
+            font-size: .76em;
+            line-height: 1.35
+        }
+
+        .lesson-content table {
+            font-size: .79em;
+            margin: .5em auto
+        }
+
+        .lesson-content li {
+            margin: .28em 0
+        }
+
+        .flowline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45em;
+            margin: 1em 0
+        }
+
+        .node {
+            flex: 1;
+            border: 2px solid #7998ad;
+            border-radius: 10px;
+            padding: .65em .3em;
+            font-size: .86em;
+            background: rgba(110, 150, 180, .12)
+        }
+
+        .arrow {
+            color: #aaa
+        }
+
+        .prompt {
+            white-space: pre-wrap;
+            text-align: left;
+            padding: 1em !important;
+            font-size: .72em !important;
+            line-height: 1.45 !important;
+            box-shadow: none !important;
+            border: 1px solid #777
+        }
+
+        .lesson-content .opinion {
+            margin-top: .7em
+        }
+
+        .lesson-content .compare-block {
+            font-size: .9em
+        }
+    </style>
+    <style>
+        .demo-ui {
+            background: #10141c;
+            color: #f2f5fa;
+            border: 1px solid #536176;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: left;
+            font-size: .7em;
+            max-width: 760px;
+            margin: 12px auto
+        }
+
+        .demo-nav {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            gap: 10px
+        }
+
+        .demo-nav span {
+            font-size: .7em;
+            font-weight: normal
+        }
+
+        .demo-search {
+            border: 1px solid #77869a;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 10px 0;
+            color: #d0d9e5
+        }
+
+        .demo-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .demo-cards.movie-examples {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .demo-cards>div {
+            background: #1b2432;
+            padding: 8px;
+            border-radius: 8px
+        }
+
+        .poster {
+            height: 70px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            color: white
+        }
+
+        .demo-cards small {
+            display: block;
+            font-size: .7em
+        }
+
+        .reveal .demo-button {
+            display: inline-block;
+            background: #9bc7ff;
+            color: #10141c;
+            padding: 8px 16px;
+            border-radius: 12px
+        }
+
+        .swatches {
+            display: flex;
+            gap: 8px;
+            justify-content: center
+        }
+
+        .swatches span {
+            padding: 22px 12px;
+            border: 1px solid #68768a;
+            border-radius: 8px;
+            flex: 1
+        }
+
+        .type-demo {
+            text-align: left;
+            background: #1b2432;
+            padding: 20px;
+            border-radius: 12px
+        }
+
+        .responsive-demo {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            align-items: start
+        }
+
+        .mobile .demo-cards {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .mobile .demo-cards>div:last-child {
+            display: none
+        }
+
+        .mobile .demo-nav span {
+            display: none
+        }
+
+        .responsive-demo .demo-ui {
+            font-size: .52em
+        }
+
+        .responsive-demo .poster {
+            height: 45px
+        }
+    </style>
+    <style>
+        .copytext {
+            white-space: pre-wrap !important;
+            overflow-wrap: anywhere;
+            font-size: .68em !important;
+            line-height: 1.35 !important;
+            padding: 16px !important;
+            text-align: left;
+            background: #202733;
+            border: 1px solid #63758a;
+            width: 95% !important;
+            box-sizing: border-box
+        }
+
+        .reveal button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #9bc7ff;
+            color: #142033;
+            border: 0;
+            font-size: 18px
+        }
+
+        .reveal pre code {
+            max-height: 430px
+        }
+
+        .reveal pre.web-example {
+            font-size: 21px
+        }
+
+        .reveal .compare pre {
+            width: 100%
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section>
+                <h1>Frontend-разработчик</h1>
+                <p>От макета к работающему интерфейсу</p>
+                <p>Проектный блок · урок 3 из 8 · 90 минут</p>
+            </section>
+            <section><!-- lesson-time: 0 -->
+                <section>
+                    <h2>Проверка домашней работы</h2>
+                    <div class="lesson-content">
+                        <p class="">Открой макеты Figma и документацию проекта</p>
+                        <p class="fragment">Покажи изменения после урока: какие страницы завершены, что предложил ИИ,
+                            что ты изменил сам</p>
+                        <p class="fragment">Объясни выбор темы, компонентов и пользовательских сценариев</p>
+                    </div>
+                    <aside class="notes">0–5 мин</aside>
+                </section>
+                <section>
+                    <h2>Проверяем дизайн</h2>
+                    <div class="lesson-content">
+                        <p class="">Пройди путь: поиск → фильм → оценка → рекомендации</p>
+                        <p class="fragment">Проверь мобильный макет, пустую выдачу и отсутствие ссылки на просмотр</p>
+                        <p class="fragment">Сверь макеты с актуальным ТЗ. Не реализуем неподтверждённые функции</p>
+                    </div>
+                    <aside class="notes">5–10 мин</aside>
+                </section>
+                <section>
+                    <h2>Готовность к разработке</h2>
+                    <div class="lesson-content">
+                        <p class="">Нужны согласованные требования, макеты и design.md</p>
+                        <p class="fragment">Если часть макетов отсутствует, фиксируем пробелы и начинаем с каталога</p>
+                        <p class="fragment">Какие элементы повторяются на разных страницах?</p>
+                    </div>
+                    <aside class="notes">10–15 мин</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 15 -->
+                <section>
+                    <h2>Что делает frontend-разработчик</h2>
+                    <div class="lesson-content">
+                        <div class="flowline">
+                            <div class="node">ТЗ + Figma</div><span class="arrow">→</span>
+                            <div class="node">Frontend</div><span class="arrow">→</span>
+                            <div class="node">Браузер</div>
+                        </div>
+                        <p class="">Макет показывает внешний вид. Frontend превращает его в интерфейс, который реагирует
+                            на действия</p>
+                        <p class="fragment">Сегодня Codex напишет код по ТЗ и макету. Мы проверим, как интерфейс выглядит и работает в браузере.</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>Frontend и Backend</h2>
+                    <div class="lesson-content">
+                        <div class="flowline">
+                            <div class="node">Пользователь</div><span class="arrow">→</span>
+                            <div class="node">Frontend</div><span class="arrow">→</span>
+                            <div class="node">Backend</div><span class="arrow">→</span>
+                            <div class="node">База данных</div>
+                        </div>
+                        <p class="">Frontend отображает данные и принимает действия пользователя</p>
+                        <p class="fragment">Backend выполняет серверные правила, БД хранит данные</p>
+                        <p class="fragment">Сегодня берём список фильмов из файлов проекта. Этого хватит, чтобы проверить поиск и переходы по каталогу.</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>HTML — структура страницы</h2>
+                    <div class="lesson-content">
+                        <p>HTML задаёт, из каких элементов состоит страница. В каталоге это заголовок, поле поиска и карточки фильмов.</p>
+                        <pre class="web-example"><code class="html">&lt;h1&gt;Каталог фильмов&lt;/h1&gt;
+&lt;button&gt;Найти фильм&lt;/button&gt;</code></pre>
+                        <p class="fragment">Браузер показывает первый элемент как заголовок, а второй как кнопку, которую можно нажать.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>CSS — оформление страницы</h2>
+                    <div class="lesson-content">
+                        <p>CSS задаёт, как выглядят элементы и где они расположены.</p>
+                        <p><span class="demo-button">Найти фильм</span></p>
+                        <p class="fragment">Для кнопки из макета CSS задаёт цвет, отступы внутри и скругление углов.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>JavaScript — реакция на действия</h2>
+                    <div class="lesson-content">
+                        <p>JavaScript задаёт, что происходит, когда пользователь нажимает кнопку или вводит текст.</p>
+                        <div class="flowline">
+                            <div class="node">Нажимаем<br>«Найти фильм»</div><span class="arrow">→</span>
+                            <div class="node">На странице появляется<br>«Ищем фильмы…»</div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>От кнопки к каталогу фильмов</h2>
+                    <div class="lesson-content">
+                        <p>В каталоге два фильма, «Дюна» и «Интерстеллар». Заранее опишем, что должен увидеть пользователь при разных запросах.</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Запрос</th>
+                                    <th scope="col">Карточки</th>
+                                    <th scope="col">Сообщение</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Пустой</td>
+                                    <td>Дюна, Интерстеллар</td>
+                                    <td>Скрыто</td>
+                                </tr>
+                                <tr>
+                                    <td>дюн</td>
+                                    <td>Дюна</td>
+                                    <td>Скрыто</td>
+                                </tr>
+                                <tr>
+                                    <td>аватар</td>
+                                    <td>Нет карточек</td>
+                                    <td>«Ничего не найдено»</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="fragment">Эти три примера можно дать ИИ как требования, а затем проверить в браузере.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Почему React?</h2>
+                    <div class="lesson-content">
+                        <p>React помогает собирать страницы из компонентов. Компонент — часть интерфейса, которую можно использовать снова.</p>
+                        <div class="demo-ui">
+                            <div class="demo-cards movie-examples">
+                                <div><strong>Дюна</strong><small>2021</small></div>
+                                <div><strong>Интерстеллар</strong><small>2014</small></div>
+                            </div>
+                        </div>
+                        <p class="fragment">Просим Codex сделать одну карточку фильма. Каталог использует её для разных фильмов.</p>
+                        <p class="fragment">Готовые кнопки и поля поиска возьмём из Material UI, как в макете.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Что даёт Next.js</h2>
+                    <div class="lesson-content">
+                        <p>Next.js — фреймворк для сайтов на React. Он связывает страницы с адресами и даёт команды для запуска и сборки проекта.</p>
+                        <ul>
+                            <li><code>npm run dev</code> запускает сайт на компьютере, чтобы посмотреть его в браузере.</li>
+                            <li><code>npm run build</code> собирает сайт для публикации.</li>
+                        </ul>
+                        <p class="fragment">Сегодня каталог и страницы фильмов работают на тестовых данных из проекта.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Библиотека и фреймворк</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col"></th>
+                                    <th scope="col">Библиотека · React</th>
+                                    <th scope="col">Фреймворк · Next.js</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Что даёт</th>
+                                    <td>Инструменты для конкретной задачи</td>
+                                    <td>Структуру и правила для приложения в целом</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Пример в кинотеке</th>
+                                    <td>Собираем каталог из карточек <code>MovieCard</code>.</td>
+                                    <td>Создаём <code>app/catalog/page.tsx</code>, и каталог открывается по адресу <code>/catalog</code>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="fragment">Next.js использует React для отображения интерфейса страниц.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>App Router — адреса страниц</h2>
+                    <div class="lesson-content">
+                        <p>App Router определяет адрес страницы по тому, где лежит её файл <code>page.tsx</code> внутри папки <code>app</code>.</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Файл</th>
+                                    <th scope="col">Адрес в браузере</th>
+                                    <th scope="col">Страница</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>app/page.tsx</code></td>
+                                    <td><code>/</code></td>
+                                    <td>Главная</td>
+                                </tr>
+                                <tr>
+                                    <td><code>app/catalog/page.tsx</code></td>
+                                    <td><code>/catalog</code></td>
+                                    <td>Каталог</td>
+                                </tr>
+                                <tr>
+                                    <td><code>app/movies/[id]/page.tsx</code></td>
+                                    <td><code>/movies/42</code></td>
+                                    <td>Фильм с номером 42</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="fragment"><code>[id]</code> — часть адреса, которая меняется. Один файл страницы подходит для разных фильмов.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>React Router — маршруты в коде</h2>
+                    <div class="lesson-content">
+                        <p>Те же страницы кинотеки можно связать с адресами в коде. В <code>path</code> пишем адрес, а в <code>element</code> указываем, какую страницу показать.</p>
+                        <pre class="web-example"><code class="html">&lt;BrowserRouter&gt;
+  &lt;Routes&gt;
+    &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+    &lt;Route path="/catalog" element={&lt;Catalog /&gt;} /&gt;
+    &lt;Route path="/movies/:id" element={&lt;MoviePage /&gt;} /&gt;
+  &lt;/Routes&gt;
+&lt;/BrowserRouter&gt;</code></pre>
+                        <p class="fragment">Для адреса <code>/movies/42</code> откроется <code>MoviePage</code>, а значение <code>id</code> будет <code>42</code>.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>От макета к интерфейсу с Codex</h2>
+                    <div class="lesson-content">
+                        <ol>
+                            <li>Даём Codex ТЗ, макет Figma и пример поведения, например что показать при пустой выдаче.</li>
+                            <li>Смотрим план и проверяем, совпадает ли он с тем, о чём договорились.</li>
+                            <li>Запускаем сайт и проверяем в браузере внешний вид и действия пользователя.</li>
+                        </ol>
+                        <p class="fragment">Если что-то расходится с макетом или ТЗ, описываем шаги и ожидаемый результат. Например, после очистки поиска должны вернуться все фильмы.</p>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 30 -->
+                <section>
+                    <h2>Практика 1. Подготовка</h2>
+                    <div class="lesson-content">
+                        <p class="">Открываем проект CineMatch в терминале</p>
+                        <p class="fragment">Проверяем Node.js и npm. Используем актуальную LTS-версию Node.js.</p>
+                        <p class="fragment">Открываем Figma Desktop, запускаем Figma Bridge и Codex из корня проекта</p>
+                        <pre><code>node -v
+npm -v
+codex mcp list
+codex</code></pre>
+                    </div>
+                    <aside class="notes">30–35 мин. Проверить доступность Codex и Bridge заранее</aside>
+                </section>
+                <section>
+                    <h2>Промпт 1. План реализации</h2>
+                    <div class="lesson-content">
+                        <pre id="p1"
+                            class="copytext">Прочитай README.md и документацию в docs/, включая requirements.md, architecture.md, roadmap.md, design.md и decisions.md, если они существуют. Изучи утверждённые макеты через локальный FigmaBridge, не используй официальный MCP. Если Bridge недоступен, используй сохранённые макеты и явно отметь пробелы.
+Предложи краткий план frontend на Next.js с App Router, TypeScript и MUI. Укажи согласованные страницы, компоненты и адреса страниц, а также тестовые данные. Если в документации указан другой стек, отметь расхождение в плане. Не изменяй файлы до моего подтверждения. Не додумывай несогласованные требования.</pre>
+                        <button onclick="copyPrompt('p1',this)">Копировать промпт</button>
+                    </div>
+                    <aside class="notes">Запустить в той же сессии Codex, проверить результат перед следующим шагом
+                    </aside>
+                </section>
+                <section>
+                    <h2>Практика 2. Структура проекта</h2>
+                    <div class="lesson-content">
+                        <pre><code>CineMatch/
+├── docs/
+├── README.md
+└── frontend/
+    ├── src/
+    │   ├── app/
+    │   │   ├── layout.tsx
+    │   │   └── page.tsx
+    │   ├── components/
+    │   ├── data/
+    │   └── theme/
+    └── package.json</code></pre>
+                        <p>В <code>app/</code> лежат страницы и общая разметка сайта. Карточку фильма и другие общие элементы храним в <code>components/</code>.</p>
+                    </div>
+                    <aside class="notes">35–42 мин. Структура предложена, существующие файлы сохраняем</aside>
+                </section>
+                <section>
+                    <h2>Промпт 2. Инициализация</h2>
+                    <div class="lesson-content">
+                        <pre id="p2"
+                            class="copytext">Реализуй согласованный план подготовки проекта. Настрой frontend/ на Next.js с App Router и TypeScript. Сохрани существующие материалы и переиспользуй подходящий код. Настрой MUI для App Router, перенеси общую тему из design.md и добавь согласованные страницы и навигацию в src/app/. Проверь npm run build. Сообщи команды запуска и изменённые файлы. API кинотеки и БД не создавай.</pre>
+                        <button onclick="copyPrompt('p2',this)">Копировать промпт</button>
+                    </div>
+                    <aside class="notes">Запустить в той же сессии Codex, проверить результат перед следующим шагом
+                    </aside>
+                </section>
+                <section>
+                    <h2>Запускаем приложение</h2>
+                    <div class="lesson-content">
+                        <pre><code>cd frontend
+npm run dev</code></pre>
+                        <p>Открой адрес, который Next.js напечатал в терминале.</p>
+                        <p class="fragment">Попроси Codex изменить заголовок и проверь изменение в браузере</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 42 -->
+                <section>
+                    <h2>Практика 3. Карточка и каталог</h2>
+                    <div class="lesson-content">
+                        <p class="">Сначала реализуем один компонент MovieCard, затем сетку карточек</p>
+                        <p class="fragment">Проверяем соответствие Figma и поведение на разных размерах экрана</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>Промпт 3. Компоненты и каталог</h2>
+                    <div class="lesson-content">
+                        <pre id="p3"
+                            class="copytext">Используй утверждённый макет каталога и MovieCard через FigmaBridge или сохранённые изображения. Реализуй переиспользуемые MovieCard, MovieGrid, навигацию и поиск на MUI. Перенеси согласованные токены темы. Создай типизированный тестовый каталог из 8–12 фильмов с постерами (при отсутствии разрешённых изображений используй локальные заглушки). Реализуй поиск без учёта регистра, согласованные фильтры и пустую выдачу. Не подключай внешние API. Проверь сборку и покажи результат.</pre>
+                        <button onclick="copyPrompt('p3',this)">Копировать промпт</button>
+                    </div>
+                    <aside class="notes">Запустить в той же сессии Codex, проверить результат перед следующим шагом
+                    </aside>
+                </section>
+                <section>
+                    <h2>Проверяем каталог</h2>
+                    <div class="lesson-content">
+                        <p class="">Введи «Интерстеллар» и проверь результат</p>
+                        <p class="fragment">Введи несуществующее название, очисти поиск</p>
+                        <p class="fragment">Проверь карточки, отступы, постеры и адаптивность</p>
+                        <p class="fragment">Если результат отличается от ожидаемого, сообщи Codex запрос, фактическое поведение и что должно происходить</p>
+                    </div>
+                    <aside class="notes">42–60 мин. Ученик показывает поиск в браузере и сравнивает результат с требованиями</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 60 -->
+                <section>
+                    <h2>Практика 4. Страницы и действия</h2>
+                    <div class="lesson-content">
+                        <div class="flowline">
+                            <div class="node">Каталог</div><span class="arrow">→</span>
+                            <div class="node">Страница фильма</div><span class="arrow">→</span>
+                            <div class="node">Оценка</div><span class="arrow">→</span>
+                            <div class="node">Рекомендации</div>
+                        </div>
+                        <p class="">Проверяем переходы и отображение данных, не серверную логику</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>Промпт 4. Страница фильма</h2>
+                    <div class="lesson-content">
+                        <pre id="p4"
+                            class="copytext">Реализуй страницу фильма по утверждённому макету. Используй динамический маршрут App Router и выбирай фильм из тестового каталога по идентификатору в адресе. Покажи постер, описание и согласованные поля, оценку 1–10 и состояние отсутствия сведений о просмотре. Предусмотри неизвестный ID. Реализуй демонстрационное изменение оценки в памяти приложения и повторную замену оценки. Соблюдай согласованные правила доступа: не имитируй настоящую безопасность, явно обозначь тестовый режим. Избранное реализуй только если оно утверждено. Проверь переходы и сборку.</pre>
+                        <button onclick="copyPrompt('p4',this)">Копировать промпт</button>
+                    </div>
+                    <aside class="notes">Запустить в той же сессии Codex, проверить результат перед следующим шагом
+                    </aside>
+                </section>
+                <section>
+                    <h2>Промпт 5. Остальные страницы</h2>
+                    <div class="lesson-content">
+                        <pre id="p5"
+                            class="copytext">По актуальному ТЗ и макетам реализуй оставшиеся согласованные страницы: главную, вход/регистрацию, личный кабинет и рекомендации в предусмотренном месте. Используй общие компоненты и тестовые данные. Формы авторизации только демонстрационные: не сохраняй пароли, не создавай настоящие аккаунты. Рекомендации показывай как тестовую подборку, без ML. Не добавляй неподтверждённые функции. Если времени мало, сначала обеспечь основной сценарий и перечисли незавершённое.</pre>
+                        <button onclick="copyPrompt('p5',this)">Копировать промпт</button>
+                    </div>
+                    <aside class="notes">Запустить в той же сессии Codex, проверить результат перед следующим шагом
+                    </aside>
+                </section>
+                <section>
+                    <h2>Проверяем сценарий</h2>
+                    <div class="lesson-content">
+                        <p class="">Открываем каталог → находим фильм → открываем страницу</p>
+                        <p class="fragment">Проверяем демонстрационную оценку и повторное изменение</p>
+                        <p class="fragment">Проверяем неизвестный фильм и переходы назад</p>
+                    </div>
+                    <aside class="notes">60–80 мин. При нехватке времени промпт 5 переносится домой</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 80 -->
+                <section>
+                    <h2>Практика 5. Ревью</h2>
+                    <div class="lesson-content">
+                        <pre id="p6"
+                            class="copytext">Проведи ревью frontend по актуальному ТЗ и утверждённым макетам. Проверь TypeScript, сборку npm run build, маршруты, поиск, пустую выдачу, неизвестный ID, адаптивность и переиспользование компонентов. Не утверждай, что проверил браузер, если не запускал его. Исправь только подтверждённые ошибки, не меняй дизайн без согласования. Обнови roadmap.md по фактически выполненным задачам и README с командами запуска. Отдельно перечисли тестовые заглушки и незавершённые функции. Не создавай Backend или БД.</pre>
+                        <button onclick="copyPrompt('p6',this)">Копировать промпт</button>
+                    </div>
+                    <aside class="notes">Запустить в той же сессии Codex, проверить результат перед следующим шагом
+                    </aside>
+                </section>
+                <section>
+                    <h2>Контрольная точка</h2>
+                    <div class="lesson-content">
+                        <p class="">Сборка проходит без ошибок</p>
+                        <p class="fragment">На тестовых данных можем найти фильм и открыть его страницу</p>
+                        <p class="fragment">Оставшиеся задачи зафиксированы</p>
+                    </div>
+                    <aside class="notes">80–85 мин</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 85 -->
+                <section>
+                    <h2>Вопросы для закрепления</h2>
+                    <div class="lesson-content">
+                        <p class="">Чем макет отличается от frontend?</p>
+                        <p class="fragment">Что в каталоге задают HTML, CSS и JavaScript?</p>
+                        <p class="fragment">Почему удобно использовать одну карточку для всех фильмов?</p>
+                        <p class="fragment">Как проверить поиск по известному и неизвестному названию?</p>
+                        <p class="fragment">Что передать Codex, если поиск работает не по ТЗ?</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>Домашнее задание</h2>
+                    <div class="lesson-content">
+                        <p class="">С помощью Codex заверши согласованные страницы и состояния</p>
+                        <p class="fragment">Проверь соответствие Figma, адаптивность, поиск и переходы</p>
+                        <p class="fragment">Попроси Codex внести одно согласованное изменение и проверь его в браузере</p>
+                        <p class="fragment">Сохрани список исправлений, команды запуска и результат сборки</p>
+                        <p class="fragment">Не подключай БД, Backend или реальные API до соответствующего урока</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>Следующий урок</h2>
+                    <div class="lesson-content">
+                        <div class="flowline">
+                            <div class="node">Frontend на тестовых данных</div><span class="arrow">→</span>
+                            <div class="node">PostgreSQL</div><span class="arrow">→</span>
+                            <div class="node">Backend</div>
+                        </div>
+                        <p class="">Научимся проектировать таблицы, связи и хранить данные кинотеки</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+            </section>
+        </div>
+    </div>
+    <script>async function copyPrompt(id, button) { const text = document.getElementById(id).textContent; try { await navigator.clipboard.writeText(text) } catch (e) { const a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); if (!document.execCommand('copy')) { a.remove(); return } a.remove() } button.textContent = 'Скопировано'; setTimeout(() => button.textContent = 'Копировать промпт', 1500) }</script>
+    <script src="/utils/lib/js/head.min.js"></script>
+    <script src="/utils/js/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            dependencies: [
+                { src: '/utils/lib/js/classList.js', condition: function () { return !document.body.classList; } },
+                { src: '/utils/plugin/markdown/marked.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/markdown/markdown.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } },
+                { src: '/utils/plugin/zoom-js/zoom.js', async: true },
+                { src: '/utils/plugin/notes/notes.js', async: true }
+            ]
+        });
+        Reveal.configure({ slideNumber: 'c/t' });
+    </script>
+</body>
+
+</html>
