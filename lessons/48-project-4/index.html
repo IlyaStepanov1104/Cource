@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <title>CineMatch | Урок 4 · инженер баз данных · по актуальному репозиторию</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+        name="viewport" />
+    <link href="/utils/css/reveal.css" rel="stylesheet" />
+    <link href="/utils/lib/css/animate.css" rel="stylesheet" />
+    <link href="/utils/css/theme/night.css" id="theme" rel="stylesheet" />
+    <link href="/utils/lib/css/zenburn.css" rel="stylesheet" />
+    <link href="/utils/css/custom-base.css" rel="stylesheet" />
+    <link href="css-custom/custom.css" rel="stylesheet" />
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? '/utils/css/print/pdf.css'
+            : '/utils/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <style>
+        .lesson-content {
+            font-size: .76em;
+            line-height: 1.35
+        }
+
+        .lesson-content table {
+            font-size: .79em;
+            margin: .5em auto
+        }
+
+        .lesson-content li {
+            margin: .28em 0
+        }
+
+        .flowline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45em;
+            margin: 1em 0
+        }
+
+        .node {
+            flex: 1;
+            border: 2px solid #7998ad;
+            border-radius: 10px;
+            padding: .65em .3em;
+            font-size: .86em;
+            background: rgba(110, 150, 180, .12)
+        }
+
+        .arrow {
+            color: #aaa
+        }
+
+        .prompt {
+            white-space: pre-wrap;
+            text-align: left;
+            padding: 1em !important;
+            font-size: .72em !important;
+            line-height: 1.45 !important;
+            box-shadow: none !important;
+            border: 1px solid #777
+        }
+
+        .lesson-content .opinion {
+            margin-top: .7em
+        }
+
+        .lesson-content .compare-block {
+            font-size: .9em
+        }
+    </style>
+    <style>
+        .demo-ui {
+            background: #10141c;
+            color: #f2f5fa;
+            border: 1px solid #536176;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: left;
+            font-size: .7em;
+            max-width: 760px;
+            margin: 12px auto
+        }
+
+        .demo-nav {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            gap: 10px
+        }
+
+        .demo-nav span {
+            font-size: .7em;
+            font-weight: normal
+        }
+
+        .demo-search {
+            border: 1px solid #77869a;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 10px 0;
+            color: #d0d9e5
+        }
+
+        .demo-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .demo-cards>div {
+            background: #1b2432;
+            padding: 8px;
+            border-radius: 8px
+        }
+
+        .poster {
+            height: 70px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            color: white
+        }
+
+        .demo-cards small {
+            display: block;
+            font-size: .7em
+        }
+
+        .demo-button {
+            display: inline-block;
+            background: #9bc7ff;
+            color: #10141c;
+            padding: 8px 16px;
+            border-radius: 12px
+        }
+
+        .swatches {
+            display: flex;
+            gap: 8px;
+            justify-content: center
+        }
+
+        .swatches span {
+            padding: 22px 12px;
+            border: 1px solid #68768a;
+            border-radius: 8px;
+            flex: 1
+        }
+
+        .type-demo {
+            text-align: left;
+            background: #1b2432;
+            padding: 20px;
+            border-radius: 12px
+        }
+
+        .responsive-demo {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            align-items: start
+        }
+
+        .mobile .demo-cards {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .mobile .demo-cards>div:last-child {
+            display: none
+        }
+
+        .mobile .demo-nav span {
+            display: none
+        }
+
+        .responsive-demo .demo-ui {
+            font-size: .52em
+        }
+
+        .responsive-demo .poster {
+            height: 45px
+        }
+    </style>
+    <style>
+        .copytext {
+            white-space: pre-wrap !important;
+            overflow-wrap: anywhere;
+            font-size: .68em !important;
+            line-height: 1.35 !important;
+            padding: 16px !important;
+            text-align: left;
+            background: #202733;
+            border: 1px solid #63758a;
+            width: 95% !important;
+            box-sizing: border-box
+        }
+
+        .reveal button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #9bc7ff;
+            color: #142033;
+            border: 0;
+            font-size: 18px
+        }
+
+        .reveal pre code {
+            max-height: 430px
+        }
+
+        .reveal .compare pre {
+            width: 100%
+        }
+    </style>
+    <style>
+        .repo-ref {
+            font-size: .57em;
+            color: #a6bad1;
+            text-align: right;
+            margin: .25em .4em
+        }
+
+        .repo-ref a {
+            color: #99caf6
+        }
+
+        .cmatch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 15px 0
+        }
+
+        .cmatch-panel {
+            background: #172231;
+            border: 1px solid #536a82;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: left;
+            min-width: 0
+        }
+
+        .cmatch-panel h4 {
+            margin: .1em 0 .45em;
+            color: #b9daef;
+            font-size: .95em
+        }
+
+        .cmatch-panel p {
+            margin: .25em 0
+        }
+
+        .cmatch-panel code {
+            font-size: .86em
+        }
+
+        .cmatch-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px 0
+        }
+
+        .cmatch-flow .cmatch-box {
+            flex: 1;
+            background: #192a3a;
+            border: 1.6px solid #6588ac;
+            border-radius: 12px;
+            padding: 14px 9px;
+            text-align: center;
+            font-size: .9em
+        }
+
+        .cmatch-flow .cmatch-arrow {
+            font-size: 1.2em;
+            color: #e3c277
+        }
+
+        .cmatch-sub {
+            font-size: .78em;
+            color: #acc3d8
+        }
+
+        .cmatch-question {
+            background: rgba(255, 196, 106, .10);
+            border-left: 4px solid #ffc46a;
+            padding: 10px 18px;
+            text-align: left;
+            border-radius: 8px;
+            margin: .6em 0
+        }
+
+        .cmatch-erd {
+            display: grid;
+            grid-template-columns: 1fr .82fr 1fr;
+            gap: 12px;
+            align-items: center;
+            margin: 15px 0
+        }
+
+        .cmatch-erd .cmatch-table {
+            background: #182435;
+            border: 1.5px solid #7498b7;
+            border-radius: 8px;
+            padding: 11px;
+            text-align: left;
+            font-size: .8em
+        }
+
+        .cmatch-erd .cmatch-join {
+            background: #34291a;
+            border-color: #ffc46a
+        }
+
+        .cmatch-erd .cmatch-mid {
+            text-align: center;
+            color: #ffc46a;
+            font-size: .85em
+        }
+
+        .cmatch-erd .cmatch-table strong {
+            display: block;
+            color: #a9d0ef
+        }
+
+        .cmatch-erd .cmatch-table small {
+            display: block;
+            color: #b4c5d6
+        }
+
+        .cmatch-note {
+            font-size: .68em;
+            color: #becfe0
+        }
+
+        .reveal .lesson-content .cmatch-columns table {
+            font-size: .8em
+        }
+
+        .reveal .lesson-content .cmatch-table td,
+        .reveal .lesson-content .cmatch-table th {
+            padding: 7px
+        }
+
+        .reveal .lesson-content .cmatch-command {
+            margin: .2em 0
+        }
+
+        .reveal .lesson-content code {
+            overflow-wrap: anywhere
+        }
+
+        .reveal section .lesson-content {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .reveal .lesson-content pre code {
+            font-size: .86em;
+            line-height: 1.3
+        }
+
+        .reveal .lesson-content pre {
+            margin: .42em auto
+        }
+
+        .reveal .lesson-content a {
+            color: #9ed1fa
+        }
+
+        .reveal .lesson-content .copytext {
+            font-size: .65em !important;
+            line-height: 1.3 !important;
+            max-height: 420px;
+            overflow: auto
+        }
+
+        .reveal .lesson-content .cmatch-highlight {
+            color: #ffc46a;
+            font-weight: 700
+        }
+
+        @media (max-width:800px) {
+            .cmatch-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+    <meta
+        content="Урок 4 CineMatch по состоянию публичного GitHub репозитория raufg777/CineMatch: PostgreSQL, связи OtO/OtM/MtM, миграция mock-данных Next.js"
+        name="description" />
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section>
+                <h1>Инженер баз данных</h1>
+                <p>От тестовых данных к PostgreSQL</p>
+                <p>Проектный блок · урок 4 из 8 · 90 минут</p>
+            </section>
+            <section><!-- lesson-time: 0 -->
+                <section>
+                    <h2>Проверка домашней работы</h2>
+                    <div class="lesson-content">
+                        <p>Запусти <strong>реальный проект из репозитория</strong>, а не учебный пример</p>
+                        <pre><code class="bash">cd frontend
+npm ci
+npm run dev</code></pre>
+                        <p class="fragment">Открой <code>http://localhost:3000</code> и покажи главную, каталог и
+                            страницу фильма</p>
+                        <p class="fragment">Запусти <code>npm run build</code>, расскажи об одной задаче, которую решал
+                            Codex</p>
+                    </div>
+                    <aside class="notes">0–5 мин. Next.js 16 App Router, не Vite; npm ci запускается в frontend.</aside>
+                </section>
+                <section>
+                    <h2>Проверяем основной сценарий</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-flow">
+                            <div class="cmatch-box">Каталог<br /><small>/catalog</small></div><b
+                                class="cmatch-arrow">→</b>
+                            <div class="cmatch-box">Фильм<br /><small>/movies/interstellar</small></div><b
+                                class="cmatch-arrow">→</b>
+                            <div class="cmatch-box">Оценка 8/10<br /><small>Сохранить</small></div><b
+                                class="cmatch-arrow">→</b>
+                            <div class="cmatch-box">Кабинет<br /><small>/account</small></div>
+                        </div>
+                        <p>Поменяй оценку и проверь её в личном кабинете</p>
+                        <p class="fragment">Проверь избранное, папку «Посмотреть позже» и выбор любимых жанров</p>
+                        <p class="fragment">Какие сценарии удалось реализовать самостоятельно, а какие потребовали
+                            помощи Codex?</p>
+                    </div>
+                    <aside class="notes">5–15 мин. Демонстрация домашней работы и обсуждение результатов.</aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 15 -->
+                <section>
+                    <h2>Откуда берутся данные?</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-grid">
+                            <div class="cmatch-panel">
+                                <h4>Каталог</h4><code>frontend/mocks/films.json</code>
+                                <p>12 фильмов</p>
+                            </div>
+                            <div class="cmatch-panel">
+                                <h4>Пользователи</h4><code>frontend/mocks/users.json</code>
+                                <p>3 тестовых пользователя</p>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="cmatch-grid">
+                            <div class="cmatch-panel">
+                                <h4>Жанры</h4><code>frontend/mocks/genres.json</code>
+                                <p>Справочник названий жанров</p>
+                            </div>
+                            <div class="cmatch-panel">
+                                <h4>Текущая сессия</h4><code>sessionStorage</code>
+                                <p>Изменения живут в браузере; начальные данные берутся из JSON</p>
+                            </div>
+                        </div>
+                        <p class="fragment">Сегодня проектируем место, где эти данные смогут храниться постоянно</p>
+                    </div>
+                    <aside class="notes">Переход к теории после завершения проверки домашней работы.</aside>
+                </section>
+                <section>
+                    <h2>Зачем мы вынесли моки в отдельную директорию?</h2>
+                    <div class="lesson-content">
+                        <div class="compare">
+                            <div class="compare-block">
+                                <h4>Данные внутри компонентов</h4>
+                                <ul>
+                                    <li>Разбросаны по проекту</li>
+                                    <li>Сложнее найти сущности и связи</li>
+                                    <li>Сложнее перенести в БД</li>
+                                </ul>
+                            </div>
+                            <div class="compare-block">
+                                <h4>Отдельная директория</h4>
+                                <pre><code class="plaintext">frontend/
+├── mocks/
+│   ├── films.json
+│   ├── genres.json
+│   ├── users.json
+│   └── demo/
+└── src/</code></pre>
+                            </div>
+                        </div>
+                        <p class="fragment">Теперь JSON-файлы помогут спроектировать таблицы, определить связи и
+                            наполнить PostgreSQL тестовыми данными</p>
+                        <p class="fragment"><span class="mark">Разделение ответственности</span> — принцип, при котором
+                            разные части программы отвечают за разные задачи</p>
+                        <p class="fragment">Мы заранее подготовили проект к следующему этапу разработки</p>
+                    </div>
+                    <aside class="notes">Переход к теории после завершения проверки домашней работы.</aside>
+                </section>
+                <section>
+                    <h2>Инженер баз данных</h2>
+                    <div class="lesson-content">
+                        <div class="flowline">
+                            <div class="node">Требования</div><span class="arrow">→</span>
+                            <div class="node">Модель данных</div><span class="arrow">→</span>
+                            <div class="node">PostgreSQL</div>
+                        </div>
+                        <p class="">Инженер БД проектирует хранение данных, связи, ограничения и способы эффективного
+                            доступа</p>
+                        <p class="fragment">Backend реализует правила приложения и обращается к БД</p>
+                        <p class="fragment">Сегодня создаём хранилище, а не API</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>Зачем нужна база данных?</h2>
+                    <div class="lesson-content">
+                        <div class="compare">
+                            <div class="compare-block">
+                                <h4>Сейчас: демосессия</h4>
+                                <pre><code class="ts">ratings: { "interstellar": 8 }</code></pre>
+                                <p>Изменения локальны для браузера; другие устройства их не увидят</p>
+                            </div>
+                            <div class="compare-block">
+                                <h4>После Backend + PostgreSQL</h4>
+                                <table>
+                                    <tr>
+                                        <th>user_id</th>
+                                        <th>movie_id</th>
+                                        <th>value</th>
+                                    </tr>
+                                    <tr>
+                                        <td>demo-viewer</td>
+                                        <td>interstellar</td>
+                                        <td>8</td>
+                                    </tr>
+                                    <tr>
+                                        <td>demo-rating-1</td>
+                                        <td>interstellar</td>
+                                        <td>9</td>
+                                    </tr>
+                                </table>
+                                <p>Данные хранятся на сервере и доступны приложению через API</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>БД и СУБД</h2>
+                    <div class="lesson-content">
+                        <p class="">База данных — сами данные и их структура</p>
+                        <p class="fragment">СУБД — программа, управляющая хранением, чтением, изменением и защитой
+                            данных</p>
+                        <p class="fragment">PostgreSQL — реляционная СУБД (все хранится в виде таблиц)</p>
+                        <p class="fragment">SQL — язык запросов, а не сама СУБД</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>Цепочка данных в CineMatch</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-flow">
+                            <div class="cmatch-box">Браузер<br /><small>Next.js UI</small></div><b
+                                class="cmatch-arrow">→ HTTP →</b>
+                            <div class="cmatch-box">Backend<br /><small>FastAPI (урок 5)</small></div><b
+                                class="cmatch-arrow">→ SQL →</b>
+                            <div class="cmatch-box">PostgreSQL<br /><small>урок 4</small></div>
+                        </div>
+                        <p>Сейчас Next.js использует локальные JSON и <code>sessionStorage</code>. Путь через FastAPI
+                            пока <strong>не реализован</strong></p>
+                        <p class="fragment">Правило: браузер не хранит секреты БД и не подключается к PostgreSQL
+                            напрямую</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Реляционная модель</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <tr>
+                                <th>id</th>
+                                <th>title</th>
+                                <th>release_year</th>
+                            </tr>
+                            <tr>
+                                <td><code>interstellar</code></td>
+                                <td>Интерстеллар</td>
+                                <td>2014</td>
+                            </tr>
+                            <tr>
+                                <td><code>inception</code></td>
+                                <td>Начало</td>
+                                <td>2010</td>
+                            </tr>
+                        </table>
+                        <p>Таблица <code>movies</code> — фильмы, строка — один фильм, столбцы — его свойства</p>
+                        <p class="fragment">В текущих JSON идентификаторы фильмов — <strong>строковые slug</strong>,
+                            например <code>interstellar</code>, а не числа 10 и 11</p>
+                        <p class="fragment">Для совместимости удобно сохранить существующие ID в БД. Названия колонок
+                            согласуем отдельно</p>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 25 -->
+                <section>
+                    <h2>Типы данных</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <tr>
+                                <th>Тип PostgreSQL</th>
+                                <th>Поле CineMatch</th>
+                                <th>Пример</th>
+                            </tr>
+                            <tr>
+                                <td><code>TEXT</code></td>
+                                <td><code>movies.id</code></td>
+                                <td>interstellar</td>
+                            </tr>
+                            <tr>
+                                <td><code>TEXT</code></td>
+                                <td><code>movies.title</code></td>
+                                <td>Интерстеллар</td>
+                            </tr>
+                            <tr>
+                                <td><code>INTEGER</code></td>
+                                <td>год выпуска</td>
+                                <td>2014</td>
+                            </tr>
+                            <tr>
+                                <td><code>NUMERIC(3,1)</code></td>
+                                <td>внешний рейтинг</td>
+                                <td>8.7</td>
+                            </tr>
+                            <tr>
+                                <td><code>DATE</code></td>
+                                <td>дата выхода, если известна</td>
+                                <td>2014-11-07</td>
+                            </tr>
+                            <tr>
+                                <td><code>BOOLEAN</code></td>
+                                <td>флаг для примера</td>
+                                <td>true / false</td>
+                            </tr>
+                        </table>
+                        <p>Тип ограничивает допустимые значения. <code>NULL</code> показывает отсутствие необязательных
+                            сведений</p>
+                        <p class="cmatch-note">Важно: во frontend поле называется <code>year</code>. Если БД использует
+                            <code>release_year</code>, Backend преобразует его при формировании ответа API
+                        </p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Первичный ключ (PK)</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <tr>
+                                <th>id (PK)</th>
+                                <th>title</th>
+                            </tr>
+                            <tr>
+                                <td><code>dune</code></td>
+                                <td>Дюна</td>
+                            </tr>
+                            <tr>
+                                <td><code>dune-part-two</code></td>
+                                <td>Дюна: Часть вторая</td>
+                            </tr>
+                        </table>
+                        <p>Название фильма и год не гарантируют уникальность. <strong>PRIMARY KEY</strong> однозначно
+                            идентифицирует запись и не допускает <code>NULL</code></p>
+                        <pre><code class="sql">CREATE TABLE movies (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL
+);</code></pre>
+                        <p class="fragment">Ключ может быть текстовым. Для новых справочников можно использовать
+                            автоматически создаваемый числовой <code>IDENTITY</code></p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Внешний ключ (FK)</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-grid">
+                            <div class="cmatch-panel">
+                                <h4>movies</h4>
+                                <table>
+                                    <tr>
+                                        <th>id (PK)</th>
+                                        <th>title</th>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>Интерстеллар</td>
+                                    </tr>
+                                    <tr>
+                                        <td>inception</td>
+                                        <td>Начало</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="cmatch-panel">
+                                <h4>ratings</h4>
+                                <table>
+                                    <tr>
+                                        <th>movie_id (FK)</th>
+                                        <th>value</th>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>8</td>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>9</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p><strong>FOREIGN KEY</strong> требует, чтобы связанная строка действительно существовала</p>
+                        <p class="fragment">Оценка с <code>movie_id = 'no-such-film'</code> будет отклонена</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Как определить тип связи?</h2>
+                    <div class="lesson-content">
+                        <p>Спросим: <strong>сколько записей справа может соответствовать одной записи слева</strong> и
+                            наоборот?</p>
+                        <table>
+                            <tr>
+                                <th>Связь</th>
+                                <th>Читаем</th>
+                                <th>Пример</th>
+                            </tr>
+                            <tr>
+                                <td>One-to-One (OtO)</td>
+                                <td>один ↔ максимум один</td>
+                                <td>Аккаунт → отдельная таблица настроек (учебный вариант)</td>
+                            </tr>
+                            <tr>
+                                <td>One-to-Many (OtM)</td>
+                                <td>один → много</td>
+                                <td>Фильм → оценки или ссылки на просмотр</td>
+                            </tr>
+                            <tr>
+                                <td>Many-to-Many (MtM)</td>
+                                <td>много ↔ много</td>
+                                <td>Фильмы ↔ жанры, пользователи ↔ фильмы</td>
+                            </tr>
+                        </table>
+                        <div class="cmatch-question fragment">Один фильм оценивают три пользователя. Это OtM или MtM?
+                            Зависит от того, рассматриваем ли мы <em>оценку</em> как отдельную сущность</div>
+                    </div>
+                </section>
+                <section>
+                    <h2>One-to-One (OtO)</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-erd" style="grid-template-columns:1fr .4fr 1fr">
+                            <div class="cmatch-table"><strong>users</strong><small>id (PK) · email</small>
+                                <p>demo-viewer</p>
+                            </div>
+                            <div class="cmatch-mid">1 ⟷ 0..1</div>
+                            <div class="cmatch-table"><strong>profile_settings</strong><small>user_id (PK, FK) ·
+                                    theme</small>
+                                <p>demo-viewer · dark</p>
+                            </div>
+                        </div>
+                        <p><strong>OtO:</strong> одной записи таблицы <code>users</code> соответствует не больше одной
+                            записи <code>profile_settings</code></p>
+                        <p class="fragment">Зачем: если настройки выделены в отдельную сущность. Но в текущем CineMatch
+                            отдельная таблица настроек <strong>не требуется</strong></p>
+                        <p class="cmatch-question fragment">Каким ограничением запрещаем две строки настроек для одного
+                            пользователя?</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>OtO: реализация в SQL</h2>
+                    <div class="lesson-content">
+                        <p>Внешний ключ обеспечивает существование пользователя. Первичный ключ на <code>user_id</code>
+                            запрещает вторую строку</p>
+                        <pre><code class="sql">CREATE TABLE profile_settings (
+  user_id TEXT PRIMARY KEY REFERENCES users(id),
+  theme TEXT NOT NULL
+);</code></pre>
+                        <p class="fragment">Другой вариант: <code>id</code> как PK и
+                            <code>user_id UNIQUE NOT NULL REFERENCES users(id)</code>
+                        </p>
+                        <p class="fragment">Связь <code>1 → 0..1</code> не требует, чтобы настройки существовали для
+                            каждого пользователя</p>
+                        <p class="cmatch-note">Учебный пример, не включаем в итоговую схему без отдельного требования
+                        </p>
+                    </div>
+                </section>
+                <section>
+                    <h2>One-to-Many (OtM)</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-erd" style="grid-template-columns:1fr .4fr 1fr">
+                            <div class="cmatch-table"><strong>movies</strong><small>id (PK)</small>
+                                <p>interstellar</p>
+                            </div>
+                            <div class="cmatch-mid">1 ⟶ 0..N</div>
+                            <div class="cmatch-table"><strong>ratings</strong><small>movie_id (FK)</small>
+                                <p>interstellar → 8</p>
+                                <p>interstellar → 9</p>
+                                <p>interstellar → 9</p>
+                            </div>
+                        </div>
+                        <p><strong>OtM:</strong> у одного фильма может быть много оценок. Каждая оценка относится ровно
+                            к одному фильму</p>
+                        <p class="fragment">Внешний ключ размещается <strong>на стороне «многие»</strong>:
+                            <code>ratings.movie_id</code>
+                        </p>
+                    </div>
+                </section>
+                <section>
+                    <h2>OtM: реализация в SQL</h2>
+                    <div class="lesson-content">
+                        <p>В CineMatch у фильма также может быть несколько ссылок на площадки просмотра</p>
+                        <pre><code class="sql">CREATE TABLE watch_links (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  movie_id TEXT NOT NULL REFERENCES movies(id),
+  service_name TEXT NOT NULL,
+  url TEXT NOT NULL,
+  region CHAR(2) NOT NULL DEFAULT 'RU'
+);</code></pre>
+                        <p class="fragment"><code>movie_id</code> повторяется: для одного фильма допустимо несколько
+                            строк</p>
+                        <p class="fragment">Если сделать <code>movie_id UNIQUE</code>, каждая запись фильма получит не
+                            больше одной ссылки, то есть связь станет OtO</p>
+                        <p class="cmatch-note">В mock-файле ссылки ведут на главные страницы сервисов. Это
+                            демонстрационные значения, а не проверенные ссылки на фильмы</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Many-to-Many (MtM)</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-erd">
+                            <div class="cmatch-table"><strong>movies</strong>
+                                <p><code>interstellar</code><br /><code>inception</code></p>
+                            </div>
+                            <div class="cmatch-table cmatch-join"><strong>movie_genres</strong><small>movie_id ·
+                                    genre_id</small>
+                                <p>interstellar · 1</p>
+                                <p>interstellar · 2</p>
+                                <p>inception · 1</p>
+                            </div>
+                            <div class="cmatch-table"><strong>genres</strong>
+                                <p><code>1</code> Фантастика<br /><code>2</code> Драма</p>
+                            </div>
+                        </div>
+                        <p><strong>MtM:</strong> у фильма несколько жанров, один жанр относится ко многим фильмам</p>
+                        <p class="fragment">Реализуем промежуточную таблицу <code>movie_genres</code> с двумя внешними
+                            ключами</p>
+                        <p class="cmatch-question fragment">Почему <code>genres = ["Фантастика", "Драма"]</code> в JSON
+                            удобно, но в реляционной модели правильнее выделить связь?</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>MtM: реализация в SQL</h2>
+                    <div class="lesson-content">
+                        <p>Промежуточная таблица хранит <strong>пары</strong>, а составной PK запрещает дубликаты</p>
+                        <pre><code class="sql">CREATE TABLE movie_genres (
+  movie_id TEXT NOT NULL REFERENCES movies(id),
+  genre_id BIGINT NOT NULL REFERENCES genres(id),
+  PRIMARY KEY (movie_id, genre_id)
+);</code></pre>
+                        <p class="fragment">Один <code>movie_id</code> встречается много раз, один <code>genre_id</code>
+                            тоже</p>
+                        <p class="fragment">Но одинаковая пара <code>(interstellar, 1)</code> может существовать только
+                            один раз</p>
+                        <p class="cmatch-note">В реальном films.json хранятся массивы названий жанров, например
+                            «Фантастика», «Драма», «Приключения»</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>MtM: ещё три связи CineMatch</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <tr>
+                                <th>Связь</th>
+                                <th>Промежуточная таблица</th>
+                                <th>Зачем</th>
+                            </tr>
+                            <tr>
+                                <td>users ↔ movies</td>
+                                <td><code>favorites</code></td>
+                                <td>Сохранять избранные фильмы</td>
+                            </tr>
+                            <tr>
+                                <td>users ↔ movies</td>
+                                <td><code>watch_later</code></td>
+                                <td>Отдельный список «Посмотреть позже»</td>
+                            </tr>
+                            <tr>
+                                <td>users ↔ genres</td>
+                                <td><code>user_genres</code></td>
+                                <td>Выбранные любимые жанры</td>
+                            </tr>
+                        </table>
+                        <p>Одни и те же две сущности могут иметь <strong>разные отношения</strong>: избранное и
+                            «Посмотреть позже» независимы</p>
+                        <p class="fragment">В таблицах списков достаточно составного PK
+                            <code>(user_id, movie_id)</code>, если у записи нет дополнительных свойств
+                        </p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Проверим понимание связей</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <tr>
+                                <th>Пара сущностей</th>
+                                <th>Тип связи</th>
+                                <th>Таблица / FK</th>
+                            </tr>
+                            <tr>
+                                <td>Фильм → оценки</td>
+                                <td class="fragment">OtM</td>
+                                <td class="fragment"><code>ratings.movie_id</code></td>
+                            </tr>
+                            <tr>
+                                <td>Пользователь → оценки</td>
+                                <td class="fragment">OtM</td>
+                                <td class="fragment"><code>ratings.user_id</code></td>
+                            </tr>
+                            <tr>
+                                <td>Пользователь ↔ фильмы в избранном</td>
+                                <td class="fragment">MtM</td>
+                                <td class="fragment"><code>favorites</code></td>
+                            </tr>
+                            <tr>
+                                <td>Пользователь ↔ любимые жанры</td>
+                                <td class="fragment">MtM</td>
+                                <td class="fragment"><code>user_genres</code></td>
+                            </tr>
+                            <tr>
+                                <td>Фильм → ссылки на просмотр</td>
+                                <td class="fragment">OtM</td>
+                                <td class="fragment"><code>watch_links.movie_id</code></td>
+                            </tr>
+                            <tr>
+                                <td>Пользователь → отдельные настройки</td>
+                                <td class="fragment">OtO</td>
+                                <td class="fragment"><code>profile_settings.user_id PK + FK</code>, только пример</td>
+                            </tr>
+                        </table>
+                        <p>Определи тип связи самостоятельно, затем открой ответы</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>ER-диаграмма</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-erd">
+                            <div class="cmatch-table"><strong>users</strong><small>id PK</small></div>
+                            <div class="cmatch-table cmatch-join"><strong>ratings</strong><small>user_id PK,
+                                    FK<br />movie_id PK, FK<br />value</small></div>
+                            <div class="cmatch-table"><strong>movies</strong><small>id PK (TEXT)</small></div>
+                        </div>
+                        <div class="cmatch-erd">
+                            <div class="cmatch-table"><strong>movies</strong><small>id PK</small></div>
+                            <div class="cmatch-table cmatch-join"><strong>movie_genres</strong><small>movie_id PK,
+                                    FK<br />genre_id PK, FK</small></div>
+                            <div class="cmatch-table"><strong>genres</strong><small>id PK<br />name UNIQUE</small></div>
+                        </div>
+                        <p><strong>ER-диаграмма</strong> показывает сущности, их ключи и связи. Здесь только два
+                            фрагмента, полная модель добавит избранное, «Посмотреть позже», предпочтения и ссылки</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Из mock-файлов в таблицы</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-grid">
+                            <div class="cmatch-panel">
+                                <h4>Было в films.json</h4>
+                                <pre><code class="json">{
+  "id": "interstellar",
+  "genres": ["Фантастика", "Драма"]
+}</code></pre>
+                            </div>
+                            <div class="cmatch-panel">
+                                <h4>Станет в БД</h4>
+                                <table>
+                                    <tr>
+                                        <th>movies.id</th>
+                                        <th>title</th>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>Интерстеллар</td>
+                                    </tr>
+                                </table>
+                                <table>
+                                    <tr>
+                                        <th>movie_genres.movie_id</th>
+                                        <th>genre_id</th>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>2</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p class="fragment">Frontend может по-прежнему получать массив жанров: <strong>Backend соберёт
+                                данные из связанных таблиц</strong></p>
+                        <p class="cmatch-question fragment">Нужно ли менять интерфейс, если внутренняя структура БД
+                            стала другой?</p>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 32 -->
+                <section>
+                    <h2>Ограничения целостности</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <tr>
+                                <th>Ограничение</th>
+                                <th>Что защищает в CineMatch</th>
+                            </tr>
+                            <tr>
+                                <td><code>NOT NULL</code></td>
+                                <td>Фильм не может быть без названия</td>
+                            </tr>
+                            <tr>
+                                <td><code>UNIQUE</code></td>
+                                <td>Один email или название жанра не повторяется</td>
+                            </tr>
+                            <tr>
+                                <td><code>CHECK</code></td>
+                                <td>Оценка только целое от 1 до 10</td>
+                            </tr>
+                            <tr>
+                                <td><code>FOREIGN KEY</code></td>
+                                <td>Не оценим несуществующий фильм</td>
+                            </tr>
+                            <tr>
+                                <td><code>PRIMARY KEY (user_id,movie_id)</code></td>
+                                <td>Нет двух текущих оценок одного пользователя одного фильма</td>
+                            </tr>
+                        </table>
+                        <p class="fragment">Проверки на Frontend удобны пользователю, но <strong>БД должна обеспечивать
+                                целостность независимо от интерфейса</strong></p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Одна оценка на фильм</h2>
+                    <div class="lesson-content">
+                        <p>Требование: одна <strong>актуальная</strong> оценка пользователя для каждого фильма. При
+                            повторном сохранении значение обновляется</p>
+                        <pre><code class="sql">CREATE TABLE ratings (
+  user_id TEXT NOT NULL REFERENCES users(id),
+  movie_id TEXT NOT NULL REFERENCES movies(id),
+  value SMALLINT NOT NULL CHECK (value BETWEEN 1 AND 10),
+  PRIMARY KEY (user_id, movie_id)
+);</code></pre>
+                        <p class="fragment"><code>(demo-viewer, interstellar, 8)</code> допустимо; второй
+                            <code>INSERT</code> с той же парой отклонится
+                        </p>
+                        <p class="fragment">На этапе Backend применим <code>INSERT ... ON CONFLICT ... DO UPDATE</code>,
+                            чтобы заменить оценку</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Нормализация</h2>
+                    <div class="lesson-content">
+                        <div class="compare">
+                            <div class="compare-block">
+                                <h4>Неудачно</h4>
+                                <table>
+                                    <tr>
+                                        <th>movie_id</th>
+                                        <th>genre_1</th>
+                                        <th>genre_2</th>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>Фантастика</td>
+                                        <td>Драма</td>
+                                    </tr>
+                                    <tr>
+                                        <td>inception</td>
+                                        <td>Фантастика</td>
+                                        <td>Триллер</td>
+                                    </tr>
+                                </table>
+                                <p>Число жанров ограничено колонками; названия повторяются</p>
+                            </div>
+                            <div class="compare-block">
+                                <h4>Лучше</h4>
+                                <table>
+                                    <tr>
+                                        <th>movie_id</th>
+                                        <th>genre_id</th>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>interstellar</td>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>inception</td>
+                                        <td>1</td>
+                                    </tr>
+                                </table>
+                                <p>Отдельный справочник genres и таблица связей</p>
+                            </div>
+                        </div>
+                        <p>Нормализация уменьшает дублирование данных и ошибки обновления. Не нужно механически выносить
+                            каждое поле в отдельную таблицу</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Индекс</h2>
+                    <div class="lesson-content">
+                        <p>Представь каталог из миллиона фильмов. Чтобы найти оценки «Интерстеллара», без индекса СУБД
+                            может просматривать слишком много строк</p>
+                        <pre><code class="sql">CREATE INDEX idx_ratings_movie ON ratings(movie_id);</code></pre>
+                        <p>Индекс — вспомогательная структура для ускорения поиска; занимает место и замедляет часть
+                            записей</p>
+                        <p class="fragment">PK автоматически создаёт индекс, но для <code>ratings.movie_id</code>
+                            отдельный индекс может понадобиться</p>
+                        <p class="fragment">Индекс не обязан ускорять любое условие. Решение проверяют через
+                            <code>EXPLAIN ANALYZE</code> на достаточном объёме данных
+                        </p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Транзакция</h2>
+                    <div class="lesson-content">
+                        <p>Если добавление фильма и двух связей с жанрами оборвётся на середине, база может оказаться в
+                            некорректном состоянии</p>
+                        <pre><code class="sql">BEGIN;
+-- INSERT INTO movies ...
+-- INSERT INTO movie_genres ...
+COMMIT;
+-- при ошибке: ROLLBACK;</code></pre>
+                        <p><strong>Транзакция</strong> объединяет несколько операций: либо применяются все, либо ни одна
+                        </p>
+                        <p class="fragment">Для безопасных экспериментов с ограничениями используем
+                            <code>BEGIN ... ROLLBACK</code>
+                        </p>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 37 -->
+                <section>
+                    <h2>SQL и CRUD</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Действие</th>
+                                    <th>SQL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Create</td>
+                                    <td>INSERT</td>
+                                </tr>
+                                <tr>
+                                    <td>Read</td>
+                                    <td>SELECT</td>
+                                </tr>
+                                <tr>
+                                    <td>Update</td>
+                                    <td>UPDATE</td>
+                                </tr>
+                                <tr>
+                                    <td>Delete</td>
+                                    <td>DELETE</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="">CRUD — четыре базовые операции над данными</p>
+                        <p class="fragment">CREATE TABLE создаёт структуру, а INSERT добавляет строки</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+                <section>
+                    <h2>SELECT: поиск фильмов</h2>
+                    <div class="lesson-content">
+                        <p>Поиск из текущего каталога: регистр не важен, достаточно части названия</p>
+                        <pre><code class="sql">SELECT id, title, release_year
+FROM movies
+WHERE title ILIKE '%интер%'
+ORDER BY title;</code></pre>
+                        <p><code>ILIKE</code> — поиск без учёта регистра в PostgreSQL, <code>%</code> означает любое
+                            число символов</p>
+                        <p class="fragment">На этапе Backend этот запрос будет принимать параметр, а не строковую
+                            конкатенацию из ввода пользователя</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>INSERT, UPDATE, DELETE</h2>
+                    <div class="lesson-content">
+                        <p><strong>INSERT</strong> добавляет запись, <strong>UPDATE</strong> меняет,
+                            <strong>DELETE</strong> удаляет
+                        </p>
+                        <pre><code class="sql">INSERT INTO movies (id, title, release_year)
+VALUES ('sample-film', 'Учебный фильм', 2025);
+
+UPDATE movies SET title='Исправленное название'
+WHERE id='sample-film';
+
+DELETE FROM movies WHERE id='sample-film';</code></pre>
+                        <p class="fragment">Операции с <code>WHERE</code> ограничивают затронутые строки. Без него
+                            UPDATE/DELETE могут изменить всю таблицу</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>JOIN: соединяем таблицы</h2>
+                    <div class="lesson-content">
+                        <p>Сейчас фильм и его оценка находятся в разных JSON. В БД соединяем таблицы по ID</p>
+                        <pre><code class="sql">SELECT m.title, r.user_id, r.value
+FROM ratings AS r
+JOIN movies AS m ON m.id = r.movie_id
+WHERE r.movie_id = 'interstellar'
+ORDER BY r.user_id;</code></pre>
+                        <table>
+                            <tr>
+                                <th>title</th>
+                                <th>user_id</th>
+                                <th>value</th>
+                            </tr>
+                            <tr>
+                                <td>Интерстеллар</td>
+                                <td>demo-viewer</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <td>Интерстеллар</td>
+                                <td>demo-rating-1</td>
+                                <td>9</td>
+                            </tr>
+                            <tr>
+                                <td>Интерстеллар</td>
+                                <td>demo-rating-2</td>
+                                <td>9</td>
+                            </tr>
+                        </table>
+                    </div>
+                </section>
+                <section>
+                    <h2>Агрегация: средний рейтинг</h2>
+                    <div class="lesson-content">
+                        <p>Оценка CineMatch вычисляется из строк таблицы <code>ratings</code>, а не копируется из
+                            <code>externalRating</code>
+                        </p>
+                        <pre><code class="sql">SELECT movie_id, ROUND(AVG(value), 1) AS average_rating
+FROM ratings
+WHERE movie_id = 'interstellar'
+GROUP BY movie_id;</code></pre>
+                        <p>Для трёх тестовых оценок <strong>8, 9, 9</strong> запрос даст <strong>8,7</strong></p>
+                        <p class="fragment"><code>GROUP BY</code> группирует, <code>AVG</code> считает среднее,
+                            <code>ROUND</code> округляет
+                        </p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Ученик пишет SQL самостоятельно</h2>
+                    <div class="lesson-content">
+                        <p>Дано: таблицы <code>movies</code>, <code>ratings</code>, <code>genres</code>,
+                            <code>movie_genres</code>
+                        </p>
+                        <div class="cmatch-grid">
+                            <div class="cmatch-panel">
+                                <h4>Задание A</h4>
+                                <p>Вывести фильмы жанра «Фантастика»</p>
+                                <p class="fragment cmatch-sub">Подсказка: два JOIN, WHERE по названию жанра</p>
+                            </div>
+                            <div class="cmatch-panel">
+                                <h4>Задание B</h4>
+                                <p>Найти фильмы, которым <code>demo-viewer</code> ещё не ставил оценку</p>
+                                <p class="fragment cmatch-sub">Подсказка: NOT EXISTS или LEFT JOIN</p>
+                            </div>
+                        </div>
+                        <p>Сначала предложи запрос сам, затем сравни с вариантом Codex</p>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 45 -->
+                <section>
+                    <h2>Практика 1. Проектируем модель</h2>
+                    <div class="lesson-content">
+                        <p>Перед созданием схемы сравним <strong>три источника правды</strong></p>
+                        <div class="cmatch-grid">
+                            <div class="cmatch-panel">
+                                <h4>Документы</h4>
+                                <p><code>docs/requirements.md</code>, <code>docs/architecture.md</code>,
+                                    <code>docs/decisions.md</code>
+                                </p>
+                            </div>
+                            <div class="cmatch-panel">
+                                <h4>Работающий Frontend</h4>
+                                <p><code>frontend/src/entities/movie/model.ts</code><br /><code>frontend/src/features/demo-session/session.tsx</code><br /><code>frontend/mocks/*.json</code>
+                                </p>
+                            </div>
+                        </div>
+                        <p>Ученик должен обосновать сущности и связи. Codex лишь предлагает вариант структуры</p>
+                        <p class="cmatch-question fragment">Нужно ли хранить среднюю оценку как отдельное поле в movies?
+                            Почему?</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Запускаем Codex</h2>
+                    <div class="lesson-content">
+                        <p>Запускаем Codex из <strong>корня существующего репозитория</strong> (не из
+                            <code>frontend/</code>)
+                        </p>
+                        <pre><code class="bash">cd /d D:\Work\CineMatch
+git status
+codex</code></pre>
+                        <p class="cmatch-note">Путь пример для Windows CMD. Подставь локальное расположение проекта</p>
+                        <p class="fragment">Перед изменениями проверь, нет ли незакоммиченной работы. Если есть, сначала
+                            сохрани её</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Промпт 1. Проектирование</h2>
+                    <div class="lesson-content">
+                        <pre class="copytext"
+                            id="p1">Мы проводим урок 4 «Инженер БД» для существующего проекта CineMatch. Работаем в корне репозитория https://github.com/raufg777/CineMatch .
+Сначала ТОЛЬКО ПРОАНАЛИЗИРУЙ, ничего не изменяй.
+Прочитай: README.md, docs/requirements.md, docs/architecture.md, docs/decisions.md, docs/roadmap.md, docs/design.md; frontend/package.json; frontend/src/entities/movie/model.ts; frontend/src/features/demo-session/session.tsx; frontend/mocks/films.json, genres.json, users.json и frontend/mocks/README.md.
+Учитывай, что Frontend уже создан на Next.js 16 (App Router) + React + TypeScript + MUI и использует mocks/sessionStorage. Не предлагай Vite, не переписывай Frontend.
+Предложи PostgreSQL-модель для реальных сущностей: movies, genres, movie_genres, users, ratings, favorites, watch_later, user_genres, watch_links. Если нужны другие таблицы, отдельно аргументируй; не добавляй учебную profile_settings в реальную схему.
+Сохрани существующие строковые ID фильмов (например interstellar) или предложи обоснованный план миграции ID. Для каждой таблицы покажи поля, типы, PK, FK, UNIQUE, CHECK, NULL, связи OtO/OtM/MtM и поведение ON DELETE. Отметь, что averageRating производна от оценок, а externalRating независим.
+Сопоставь JSON-поля year, genres[], services[], ratings{}, favorites[], watchLater[] со структурой БД. Тестовые ссылки на сервисы не выдавай за проверенные ссылки на фильм.
+Покажи полную ER-диаграмму Mermaid и список открытых решений. ОСТАНОВИСЬ и попроси согласовать модель, не создавая SQL, контейнеры, API или ML.</pre>
+                        <button onclick="copyPrompt('p1',this)">Копировать промпт</button>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 52 -->
+                <section>
+                    <h2>Практика 2. Docker и PostgreSQL</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-flow">
+                            <div class="cmatch-box">Docker Desktop</div><b class="cmatch-arrow">→</b>
+                            <div class="cmatch-box">Контейнер<br /><small>PostgreSQL 16</small></div><b
+                                class="cmatch-arrow">→</b>
+                            <div class="cmatch-box">Volume<br /><small>данные сохраняются</small></div>
+                        </div>
+                        <p><strong>Docker</strong> — средство запуска изолированных контейнеров. <strong>Образ</strong>
+                            — шаблон, <strong>контейнер</strong> — экземпляр, <strong>volume</strong> — отдельное
+                            хранилище</p>
+                        <p><strong>Docker Compose</strong> — YAML-конфигурация сервисов, портов и томов</p>
+                        <p class="fragment">В ветке main на начало урока нет готовой директории <code>db/</code> и
+                            compose-файла. Мы добавляем их, не ломая существующий frontend</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Проверяем окружение</h2>
+                    <div class="lesson-content">
+                        <p>На компьютере должны работать Docker Desktop, терминал и Codex</p>
+                        <pre><code class="bash">docker --version
+docker compose version
+docker info</code></pre>
+                        <p>Если команда <code>docker info</code> выдаёт ошибку, проверь, запущен ли Docker Engine</p>
+                        <p class="fragment">Сервис с PostgreSQL нельзя публиковать в интернет; для локальной разработки
+                            привяжем порт к <code>127.0.0.1</code></p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Промпт 2. Запуск PostgreSQL</h2>
+                    <div class="lesson-content">
+                        <pre class="copytext"
+                            id="p2">Мы согласовали модель БД CineMatch на предыдущем шаге. Проверь существующие файлы и git status, не меняй Frontend.
+Добавь локальный PostgreSQL 16 через Docker Compose для разработки в корне репозитория. Используй bind 127.0.0.1:5432 (если порт занят, предложи альтернативу), named volume, healthcheck, переменные из .env и пример .env.example без секретов. Убедись, что .env не попадает в Git; не перезаписывай чужие настройки.
+Покажи docker compose config, запусти БД, проверь docker compose ps и подключение к ней через psql. Сохрани команды запуска и остановки в README.md. Не удаляй данные, volume и существующие контейнеры. Если запуск невозможен, честно сообщи причину и покажи ручные команды. Не создавай Backend.</pre>
+                        <button onclick="copyPrompt('p2',this)">Копировать промпт</button>
+                    </div>
+                </section>
+                <section>
+                    <h2>Подключение к БД</h2>
+                    <div class="lesson-content">
+                        <p>Команды после создания compose-файла (имена сервиса и пользователя уточняем по фактической
+                            конфигурации)</p>
+                        <pre><code class="bash">docker compose up -d
+docker compose ps
+docker compose exec db psql -U cinematch -d cinematch</code></pre>
+                        <p><strong>psql</strong> — терминальный клиент PostgreSQL</p>
+                        <pre><code class="sql">\dt
+\d movies
+\d ratings
+\q</code></pre>
+                        <p class="cmatch-note">Эти команды внутри psql начинаются с обратной косой черты, это не SQL</p>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 60 -->
+                <section>
+                    <h2>Практика 3. Создаём схему</h2>
+                    <div class="lesson-content">
+                        <p><strong>DDL</strong> (Data Definition Language) — SQL-команды создания и изменения структуры
+                            таблиц: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></p>
+                        <p><strong>Миграция</strong> — сохранённое в репозитории изменение структуры БД, применяемое в
+                            известном порядке</p>
+                        <p>Сегодня создаём <code>db/</code> для схемы, а <code>docs/database.md</code> — для
+                            ER-диаграммы и решений</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Промпт 3. Реализация схемы</h2>
+                    <div class="lesson-content">
+                        <pre class="copytext"
+                            id="p3">Реализуй в существующем CineMatch ТОЛЬКО согласованную схему PostgreSQL из этапа проектирования. Сначала коротко перечисли утверждённые таблицы и ограничения и проверь, что ответ не противоречит docs/requirements.md и docs/decisions.md.
+Размести SQL в db/migrations/ или db/schema.sql с понятным порядком применения. Сохрани строковые ID из frontend/mocks/films.json, если моделью не согласовано другое. ratings: SMALLINT, CHECK 1..10, одна запись на (user_id,movie_id). favorites, watch_later, movie_genres, user_genres: составные PK без дублей. Поясни FK, ON DELETE и необходимые индексы. Для пользователя не храни пароли в открытом виде; решение о хеше и способе авторизации остаётся за будущим Backend.
+Примени схему к локальной БД без DROP существующих таблиц, проверь через psql. В docs/database.md сохрани ER-диаграмму и таблицу «поле frontend → колонка БД». Не меняй frontend и не реализуй API или рекомендации.</pre>
+                        <button onclick="copyPrompt('p3',this)">Копировать промпт</button>
+                    </div>
+                </section>
+                <section>
+                    <h2>Проверяем структуру</h2>
+                    <div class="lesson-content">
+                        <pre><code class="sql">\dt
+\d movies
+\d ratings</code></pre>
+                        <p class="">Сравни реальные столбцы и ограничения с утверждённой ER-диаграммой</p>
+                        <p class="fragment">Объясни, почему оценка хранится отдельно от фильма</p>
+                    </div>
+                    <aside class="notes"></aside>
+                </section>
+            </section>
+            <section><!-- lesson-time: 70 -->
+                <section>
+                    <h2>Практика 4. Тестовые данные</h2>
+                    <div class="lesson-content">
+                        <p><strong>Seed</strong> — воспроизводимая загрузка начальных тестовых данных в БД</p>
+                        <p>Используем существующие <code>frontend/mocks/films.json</code>, <code>users.json</code>,
+                            <code>genres.json</code>, а не сочиняем новый каталог
+                        </p>
+                        <p class="fragment">Критерий успеха: <code>interstellar</code> сохранён, его три оценки — 8, 9,
+                            9; средняя — 8,7</p>
+                        <p class="fragment">Не копируем пароль из демовхода в таблицу users в открытом виде</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Промпт 4. Наполнение</h2>
+                    <div class="lesson-content">
+                        <pre class="copytext"
+                            id="p4">Создай воспроизводимый db/seed.sql для уже согласованной схемы CineMatch, используя реальные тестовые данные проекта: frontend/mocks/films.json, frontend/mocks/genres.json, frontend/mocks/users.json.
+Нужно перенести фильмы (в файле сейчас 12), жанры, тестовых пользователей, предпочитаемые жанры, избранное, «Посмотреть позже» и оценки. Для фильма interstellar проверь оценки 8,9,9 и среднюю 8.7. Поле year сопоставь с согласованным полем года БД; genres[] — с movie_genres; ratings{} — с ratings. Сохрани строковые ID в связях.
+Не переноси демонстрационный пароль в чистом виде. Не выдавай ссылки на главные страницы Кинопоиска/Okko за подтверждённые ссылки на просмотр конкретного фильма: либо пометь их явно как тестовые, либо не переноси до проверки.
+Сделай повторный запуск seed безопасным, без удаления пользовательских данных. Выполни seed, выведи количество строк и результаты проверочных SELECT. Не изменяй frontend.</pre>
+                        <button onclick="copyPrompt('p4',this)">Копировать промпт</button>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 77 -->
+                <section>
+                    <h2>Практика 5. Проверяем запросы</h2>
+                    <div class="lesson-content">
+                        <p>Попроси ученика написать самостоятельно:</p>
+                        <ol>
+                            <li>Найти фильм, содержащий <code>интер</code> в названии</li>
+                            <li>Вывести все жанры фильма <code>interstellar</code></li>
+                            <li>Вычислить среднюю оценку CineMatch для <code>interstellar</code></li>
+                        </ol>
+                        <p class="fragment">Затем сопоставьте свои запросы с результатом Codex и выполните их через
+                            <code>psql</code>
+                        </p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Проверяем ограничения</h2>
+                    <div class="lesson-content">
+                        <table>
+                            <tr>
+                                <th>Попытка</th>
+                                <th>Ожидаемый результат</th>
+                            </tr>
+                            <tr>
+                                <td>Оценить фильм на 11</td>
+                                <td>CHECK отклоняет</td>
+                            </tr>
+                            <tr>
+                                <td>Записать 7.5</td>
+                                <td>Проверить приведение типа: SMALLINT может округлить 7.5 до 8. Backend должен
+                                    отклонять дробный ввод до отправки SQL</td>
+                            </tr>
+                            <tr>
+                                <td>Вставить вторую оценку для пары</td>
+                                <td>PK / UNIQUE отклоняет</td>
+                            </tr>
+                            <tr>
+                                <td>Оценить <code>nonexistent</code></td>
+                                <td>FK отклоняет</td>
+                            </tr>
+                            <tr>
+                                <td>Повторить пару фильм–жанр</td>
+                                <td>Составной PK отклоняет</td>
+                            </tr>
+                        </table>
+                        <p>Все эксперименты проводим внутри <code>BEGIN ... ROLLBACK</code>, не повреждая исходные
+                            данные</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Промпт 5. SQL и ревью</h2>
+                    <div class="lesson-content">
+                        <pre class="copytext"
+                            id="p5">Проверь реальную схему PostgreSQL CineMatch и создай db/queries.sql с запросами по фактическим именам таблиц:
+1) найти «Интерстеллар» по части названия без учёта регистра;
+2) показать жанры фильма;
+3) получить фильмы жанра «Фантастика»;
+4) вывести три оценки interstellar и среднее значение 8.7;
+5) получить оценки пользователя demo-viewer;
+6) показать его избранное, список «Посмотреть позже» и предпочтения;
+7) найти фильмы, которым demo-viewer ещё не ставил оценку.
+Тесты ограничений выполняй в транзакциях с ROLLBACK: оценка 11, повтор пары пользователь–фильм, неизвестный movie_id, дубли в movie_genres. Отдельно изучи вставку 7.5 в SMALLINT: PostgreSQL может округлить значение, поэтому нельзя гарантировать запрет дробной оценки только типом столбца. Зафиксируй необходимость проверки в будущем FastAPI до приведения типа. Проверь сохранность данных после обычного рестарта контейнера, не удаляя volume. Запиши проверенные команды и результаты в docs/database.md; обнови README.md, docs/architecture.md, docs/roadmap.md по факту. Не утверждай, что что-то запустил, если это не было выполнено. Backend, ML и изменение frontend исключены. В конце представь короткий отчёт с оставшимися вопросами.</pre>
+                        <button onclick="copyPrompt('p5',this)">Копировать промпт</button>
+                    </div>
+                </section>
+            </section>
+            <section><!-- lesson-time: 85 -->
+                <section>
+                    <h2>Контрольная точка</h2>
+                    <div class="lesson-content">
+                        <p>Ученик должен показать:</p>
+                        <ol>
+                            <li>Контейнер PostgreSQL запущен и доступен через psql</li>
+                            <li>Таблицы соответствуют документам и существующим mock-полям</li>
+                            <li>ER-диаграмма содержит OtO (как учебный тип), OtM и MtM</li>
+                            <li>Три оценки «Интерстеллара» дают среднюю 8,7</li>
+                            <li>Ограничения БД отклоняют ошибочные записи</li>
+                        </ol>
+                        <p class="cmatch-note">Если часть реализации не успели выполнить, отмечаем это честно и
+                            переносим в домашнюю работу</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Вопросы для закрепления</h2>
+                    <div class="lesson-content">
+                        <p class="fragment">В чём разница между <code>frontend/mocks/films.json</code> и таблицей
+                            <code>movies</code>?
+                        </p>
+                        <p class="fragment">Почему для фильма <code>interstellar</code> лучше оставить его существующий
+                            строковый ID?</p>
+                        <p class="fragment">Как ограничение <code>PRIMARY KEY(user_id,movie_id)</code> связано с
+                            правилом одной оценки?</p>
+                        <p class="fragment">В чём разница между <code>ratings</code> и <code>movie_genres</code>, если в
+                            обоих по два FK?</p>
+                        <p class="fragment">Почему избранное и «Посмотреть позже» — две разные таблицы?</p>
+                        <p class="fragment">Почему Frontend не должен подключаться к PostgreSQL напрямую?</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Домашнее задание</h2>
+                    <div class="lesson-content">
+                        <p>1. Заверши схему и seed из существующих mocks, если не успели на уроке</p>
+                        <p>2. <strong>Самостоятельно</strong> напиши SQL: фильмы по жанру, средняя оценка, фильмы без
+                            оценки пользователя</p>
+                        <p>3. Проверь ограничения, повторный запуск seed и сохранение после рестарта контейнера</p>
+                        <p>4. Обнови <code>docs/database.md</code>, <code>README.md</code>, <code>docs/roadmap.md</code>
+                            и отправь изменения в Git</p>
+                        <p class="cmatch-question">На следующем уроке нужно объяснить хотя бы один JOIN и одну связь MtM
+                            без помощи Codex</p>
+                    </div>
+                </section>
+                <section>
+                    <h2>Следующий урок</h2>
+                    <div class="lesson-content">
+                        <div class="cmatch-flow">
+                            <div class="cmatch-box">Next.js<br /><small>реальный frontend</small></div><b
+                                class="cmatch-arrow">→ HTTP →</b>
+                            <div class="cmatch-box">Python FastAPI<br /><small>урок 5</small></div><b
+                                class="cmatch-arrow">→ SQL →</b>
+                            <div class="cmatch-box">PostgreSQL<br /><small>результат урока 4</small></div>
+                        </div>
+                        <p>Backend получит запросы пользователя, проверит данные, обратится к PostgreSQL и вернёт JSON
+                        </p>
+                        <p class="fragment">До пятого урока текущий frontend продолжает работать на тестовых данных</p>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+    <script>async function copyPrompt(id, button) { const text = document.getElementById(id).textContent; try { await navigator.clipboard.writeText(text) } catch (e) { const a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); if (!document.execCommand('copy')) { a.remove(); return } a.remove() } button.textContent = 'Скопировано'; setTimeout(() => button.textContent = 'Копировать промпт', 1500) }</script>
+    <script src="/utils/lib/js/head.min.js"></script>
+    <script src="/utils/js/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            dependencies: [
+                { src: '/utils/lib/js/classList.js', condition: function () { return !document.body.classList; } },
+                { src: '/utils/plugin/markdown/marked.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/markdown/markdown.js', condition: function () { return !!document.querySelector('[data-markdown]'); } },
+                { src: '/utils/plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } },
+                { src: '/utils/plugin/zoom-js/zoom.js', async: true },
+                { src: '/utils/plugin/notes/notes.js', async: true }
+            ]
+        });
+        Reveal.configure({ slideNumber: 'c/t' });
+    </script>
+</body>
+
+</html>
